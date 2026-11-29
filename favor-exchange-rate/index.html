@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BD70WD6GVM');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favor Exchange Rate — Who Owes Who?</title>
+<meta name="description" content="Who owes who? Log the favors you and a friend did for each other, and this free tool scores them by effort, time and awkwardness, shows who is ahead, and turns the balance into coffees or hours of help. Free, no sign-up.">
+<meta name="keywords" content="favor exchange rate, who owes who favors, favor calculator, favors between friends, how to split favors fairly, IOU favors tracker">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Favor Exchange Rate — Who Owes Who?">
+<meta property="og:description" content="Log the favors you and a friend did for each other. This free tool scores them, shows who is ahead, and turns the balance into coffees or hours of help — plus a fair way to even it out.">
+<meta property="og:url" content="https://tool.maliksubhan.top/favor-exchange-rate/">
+<meta property="og:image" content="https://tool.maliksubhan.top/og-favor-exchange.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Favor Exchange Rate — Who Owes Who?">
+<meta name="twitter:description" content="Who owes who? Score your favors, see who is ahead, and even it out in coffees or hours of help. Free, no sign-up.">
+<meta name="twitter:image" content="https://tool.maliksubhan.top/og-favor-exchange.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Favor Exchange Rate","url":"https://tool.maliksubhan.top/favor-exchange-rate/","description":"Log favors in both directions between two people, score each one by effort, inconvenience, time and awkwardness, see who is ahead, convert the balance into coffees or hours of moving help, and get a fair suggestion to even it out. Free, no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #fdf7ef; color: #1c1917; line-height: 1.6; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 56px; }
+  .crumbs { font-size: 13px; color: #a8a29e; margin-bottom: 12px; }
+  .crumbs a { color: #a8a29e; text-decoration: none; }
+  .crumbs a:hover { color: #d97706; }
+  header.hero-band { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); border-radius: 20px; padding: 36px 28px 28px; text-align: center; color: #fff; box-shadow: 0 12px 32px rgba(234, 88, 12, 0.25); }
+  header.hero-band h1 { font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+  header.hero-band p { color: #fff7ed; margin-top: 10px; font-size: 16px; max-width: 640px; margin-left: auto; margin-right: auto; }
+  .hero { width: 100%; max-width: 720px; border-radius: 16px; margin: 20px auto 0; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .card { background: #fff; border: 1px solid #fde68a; border-radius: 16px; padding: 28px; box-shadow: 0 4px 24px rgba(180, 83, 9, 0.07); margin-top: 24px; }
+  .card h2 { font-size: 21px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+  .card h2 span { color: #d97706; }
+  .card p { color: #57534e; font-size: 15px; }
+  .side-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .side-head input.name { font-size: 20px; font-weight: 800; border: 2px solid transparent; border-radius: 12px; padding: 6px 12px; width: 200px; max-width: 100%; color: #1c1917; background: #fffbeb; }
+  .side-head input.name:focus { border-color: #d97706; outline: none; background: #fff; }
+  .side-total { margin-left: auto; text-align: right; }
+  .side-total .pts { font-size: 26px; font-weight: 800; color: #d97706; line-height: 1.1; }
+  .side-total .lbl { font-size: 12px; color: #a8a29e; }
+  .field { margin-top: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; color: #44403c; margin-bottom: 6px; }
+  .field input, .field select { padding: 11px 12px; font-size: 15px; border: 2px solid #e7e5e4; border-radius: 12px; font-family: inherit; background: #fff; color: #1c1917; }
+  .field input:focus, .field select:focus { border-color: #d97706; outline: none; }
+  .field input[type=number] { width: 110px; }
+  .hint { font-size: 13px; color: #a8a29e; margin-top: 4px; }
+  .btn { background: #d97706; color: #fff; border: none; border-radius: 999px; padding: 12px 24px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3); }
+  .btn:hover { background: #b45309; }
+  .btn-light { background: #f5f5f4; color: #1c1917; box-shadow: none; }
+  .btn-light:hover { background: #e7e5e4; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .quickgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+  .quick { border: 2px solid #fde68a; border-radius: 16px; padding: 10px; cursor: pointer; text-align: center; background: #fffbeb; transition: transform .1s ease, border-color .1s ease; }
+  .quick:hover { transform: translateY(-2px); border-color: #d97706; }
+  .quick img { width: 100%; height: 96px; object-fit: cover; border-radius: 10px; display: block; }
+  .quick .nm { font-weight: 700; font-size: 14px; margin-top: 8px; }
+  .quick .w { font-size: 12px; color: #78716c; }
+  .addrow { background: #fffbeb; border: 2px dashed #fcd34d; border-radius: 16px; padding: 16px; margin-top: 16px; }
+  .addrow .grid { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .addrow .field { margin-top: 0; }
+  .addrow .field input[type=text] { width: 220px; max-width: 100%; }
+  .addrow select { width: 92px; }
+  .favorlist { margin-top: 16px; }
+  .favorrow { display: flex; gap: 10px; align-items: center; padding: 12px 4px; border-bottom: 1px solid #f5f5f4; font-size: 15px; flex-wrap: wrap; }
+  .favorrow:last-child { border-bottom: none; }
+  .favorrow .nm { flex: 1; min-width: 140px; font-weight: 600; }
+  .favorrow .meta { color: #78716c; font-size: 13px; }
+  .favorrow .pts { font-weight: 800; color: #d97706; white-space: nowrap; }
+  .favorrow button.rm { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #e7e5e4; background: #fff; color: #a8a29e; font-weight: 700; cursor: pointer; line-height: 1; font-size: 14px; }
+  .favorrow button.rm:hover { border-color: #dc2626; color: #dc2626; }
+  .empty { color: #a8a29e; font-size: 14px; margin-top: 12px; }
+  .verdict { text-align: center; padding: 20px 10px 8px; }
+  .verdict .big { font-size: 40px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+  .verdict .big.amber { color: #d97706; }
+  .verdict .big.green { color: #15803d; }
+  .verdict p { color: #44403c; font-size: 16px; margin-top: 8px; }
+  .totals { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .totals .stat { flex: 1 1 140px; background: #fffbeb; border-radius: 14px; padding: 16px 10px; text-align: center; }
+  .totals .num { font-size: 26px; font-weight: 800; color: #1c1917; }
+  .totals .num.amber { color: #d97706; }
+  .totals .lbl { font-size: 13px; color: #78716c; margin-top: 2px; }
+  .settle { margin-top: 18px; }
+  .settle .item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f4; align-items: baseline; }
+  .settle .item:last-child { border-bottom: none; }
+  .settle .dot { font-size: 18px; line-height: 1; min-width: 24px; text-align: center; }
+  .settle .t { font-weight: 700; }
+  .settle .d { color: #57534e; font-size: 14px; }
+  .note { margin-top: 12px; font-size: 13px; color: #a8a29e; }
+  .scoretable { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15px; }
+  .scoretable th, .scoretable td { border: 1px solid #fde68a; padding: 10px 12px; text-align: left; }
+  .scoretable th { background: #fffbeb; }
+  .formula { background: #fffbeb; border-radius: 14px; padding: 16px 18px; margin-top: 14px; font-size: 16px; font-weight: 700; text-align: center; }
+  .formula small { display: block; font-weight: 400; color: #78716c; font-size: 13px; margin-top: 4px; }
+  section.info h2 { font-size: 21px; margin-bottom: 8px; font-weight: 800; }
+  section.info ol, section.info ul { margin-left: 20px; color: #44403c; }
+  section.info li { margin-bottom: 6px; }
+  .faq h3 { font-size: 16px; margin-top: 16px; font-weight: 700; }
+  .faq p { color: #44403c; }
+  .src { font-size: 13px; color: #a8a29e; }
+  .src a { color: #a8a29e; }
+  footer { text-align: center; color: #a8a29e; font-size: 13px; margin-top: 44px; }
+  footer a { color: #a8a29e; }
+  .tags { text-align: center; color: #a8a29e; font-size: 13px; margin-top: 12px; }
+  #results { display: none; }
+  @media (max-width: 600px) {
+    header.hero-band h1 { font-size: 26px; }
+    .card { padding: 20px; }
+    .verdict .big { font-size: 30px; }
+    .addrow .field input[type=text] { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumbs"><a href="/">← All free tools</a></p>
+  <header class="hero-band">
+    <h1>🤝 Favor Exchange Rate — Who Owes Who?</h1>
+    <p><b>You drove them to the airport. They watched your cat. Who is ahead?</b> Log the favors you did for each other, score each one honestly, and see who owes who — in plain points, in coffees, and in hours of help.</p>
+    <img class="hero" src="images/hero.png" alt="Two friends helping each other with moving boxes and an airport pickup, cat watching">
+  </header>
+
+  <div class="card">
+    <div class="side-head">
+      <input class="name" id="nameA" value="You" maxlength="20" aria-label="First person's name">
+      <span style="font-size:20px;font-weight:800;color:#a8a29e">did for</span>
+      <input class="name" id="nameB" value="Alex" maxlength="20" aria-label="Second person's name">
+      <div class="side-total"><div class="pts" id="totalA">0 pts</div><div class="lbl">favors done by <span class="nmA">You</span></div></div>
+    </div>
+    <p style="margin-top:10px">Tap a quick favor below, or add your own. Score each one 1–5 — be honest, the points only work if you are.</p>
+    <div class="quickgrid" id="quickA"></div>
+    <div class="addrow">
+      <div class="grid">
+        <div class="field"><label for="descA">What was the favor?</label><input type="text" id="descA" placeholder="e.g. Drove to the airport" maxlength="80"></div>
+        <div class="field"><label for="effA">Effort (1–5)</label><select id="effA"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label for="incA">Inconvenience (1–5)</label><select id="incA"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label for="awkA">Awkwardness (1–5)</label><select id="awkA"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label for="minA">Time (minutes)</label><input type="number" id="minA" value="60" min="0" max="10000"></div>
+        <button class="btn" type="button" id="addA">+ Add favor</button>
+      </div>
+    </div>
+    <div class="favorlist" id="listA"></div>
+    <p class="empty" id="emptyA">No favors yet — add the first one above.</p>
+  </div>
+
+  <div class="card">
+    <div class="side-head">
+      <span style="font-size:20px;font-weight:800" id="sideBTitle">Alex</span>
+      <span style="font-size:20px;font-weight:800;color:#a8a29e">did for</span>
+      <span style="font-size:20px;font-weight:800" id="sideBFor">You</span>
+      <div class="side-total"><div class="pts" id="totalB">0 pts</div><div class="lbl">favors done by <span class="nmB">Alex</span></div></div>
+    </div>
+    <p style="margin-top:10px">Now the other direction — everything they did for you.</p>
+    <div class="quickgrid" id="quickB"></div>
+    <div class="addrow">
+      <div class="grid">
+        <div class="field"><label for="descB">What was the favor?</label><input type="text" id="descB" placeholder="e.g. Watched my cat" maxlength="80"></div>
+        <div class="field"><label for="effB">Effort (1–5)</label><select id="effB"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label for="incB">Inconvenience (1–5)</label><select id="incB"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label for="awkB">Awkwardness (1–5)</label><select id="awkB"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label for="minB">Time (minutes)</label><input type="number" id="minB" value="60" min="0" max="10000"></div>
+        <button class="btn" type="button" id="addB">+ Add favor</button>
+      </div>
+    </div>
+    <div class="favorlist" id="listB"></div>
+    <p class="empty" id="emptyB">No favors yet — add the first one above.</p>
+  </div>
+
+  <div class="card">
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn" type="button" id="exampleBtn">Load example — airport, moving &amp; cat</button>
+      <button class="btn btn-light" type="button" id="resetBtn">Reset everything</button>
+    </div>
+    <p class="note">The example uses the three classic favors: an airport pickup, helping someone move, and watching their cat for a weekend.</p>
+  </div>
+
+  <div class="card" id="results">
+    <h2>Who is <span>ahead?</span></h2>
+    <div class="verdict">
+      <div class="big amber" id="bigVerdict">—</div>
+      <p id="bigSub"></p>
+    </div>
+    <div class="totals">
+      <div class="stat"><div class="num amber" id="stA">—</div><div class="lbl" id="stALbl">You — points</div></div>
+      <div class="stat"><div class="num amber" id="stB">—</div><div class="lbl" id="stBLbl">Alex — points</div></div>
+      <div class="stat"><div class="num" id="stBal">—</div><div class="lbl">Balance (points)</div></div>
+      <div class="stat"><div class="num" id="stCoffee">—</div><div class="lbl">≈ coffees</div></div>
+      <div class="stat"><div class="num" id="stHours">—</div><div class="lbl">≈ hours of moving help</div></div>
+    </div>
+    <h2 style="margin-top:24px">A fair way to <span>even it out</span></h2>
+    <div class="settle" id="settle"></div>
+    <div class="btn-row">
+      <button class="btn" type="button" id="copyBtn">Copy my result</button>
+      <button class="btn btn-light" type="button" id="resetBtn2">Reset everything</button>
+    </div>
+    <p class="note" id="copyNote"></p>
+  </div>
+
+  <div class="card">
+    <section class="info">
+      <h2>How the scoring works</h2>
+      <p>Every favor gets points from four honest ratings. The numbers are rough on purpose — they turn a vague feeling ("I always do more") into something you can both look at and agree on.</p>
+      <div class="formula">Points = effort × 2 + inconvenience × 2 + awkwardness × 1 + time ÷ 15
+        <small>1 coffee ≈ 3 points &nbsp;·&nbsp; 1 hour of moving help ≈ 12 points — rough equivalents, not prices.</small>
+      </div>
+      <table class="scoretable">
+        <tr><th>Rating</th><th>1 — small</th><th>3 — medium</th><th>5 — big</th></tr>
+        <tr><td><b>Effort</b></td><td>A text or a quick call</td><td>An hour of real work</td><td>Heavy lifting, all day</td></tr>
+        <tr><td><b>Inconvenience</b></td><td>On your way anyway</td><td>Changed your plans</td><td>3 AM airport run, gave up your weekend</td></tr>
+        <tr><td><b>Awkwardness</b></td><td>Easy, no big deal</td><td>Slightly uncomfortable</td><td>Awkward money talk, meeting strangers</td></tr>
+        <tr><td><b>Time</b></td><td>Minutes</td><td>About an hour</td><td>Half a day or more</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <div class="card">
+    <section class="info">
+      <h2>How to use it</h2>
+      <ol>
+        <li><b>Put in both names</b> — you and the friend, partner or roommate.</li>
+        <li><b>Add every favor both ways</b> — not just the big ones. Small ones count too, and they add up.</li>
+        <li><b>Score each one honestly</b> — 1–5 for effort, inconvenience and awkwardness, plus how many minutes it took. Agree on the scores together if you can.</li>
+        <li><b>Read the balance</b> — the tool shows who is ahead, by how many points, and what that is worth in coffees or hours of help.</li>
+        <li><b>Even it out, then forget it</b> — pick one of the settle ideas, do it, and start fresh. The point is fairness, not a ledger.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="card">
+    <section class="info faq">
+      <h2>Common questions</h2>
+      <h3>Are the points exact?</h3>
+      <p>No — and they are not meant to be. A favor is not a bill. The points are a rough, transparent way to compare an airport pickup with a weekend of cat sitting, so two people can agree on what "even" looks like. If you disagree on a score, talk about it — that conversation is the whole point.</p>
+      <h3>How is this different from IOU apps like IOweU?</h3>
+      <p>IOU trackers like <a href="https://iou.2genio.us/">IOweU</a> keep a list of money, items, favors and tasks that people owe each other — they record, and both sides can accept or settle. They never score a favor, and they never tell you what the balance is worth. Money splitters like Splitwise only handle money. This tool does the missing part: it scores each favor, shows who is ahead, converts the balance into coffees or hours of help, and suggests a fair way to settle it — free, on one page, no sign-up.</p>
+      <h3>What counts as a favor?</h3>
+      <p>Anything one person did for the other that cost time, effort or comfort: rides, moving help, pet sitting, lending tools, fixing something, covering a shift, cooking, waiting in line, giving advice at 2 AM. If it felt like a favor, log it.</p>
+      <h3>Can I use it for couples or roommates?</h3>
+      <p>Yes — it works for any two people. Couples use it for chores and errands, roommates for cleaning and shared jobs, friends for rides and moving days. Change the names at the top to whoever it is.</p>
+      <h3>What if the balance is tiny?</h3>
+      <p>Under 3 points — about one coffee — the tool just says you are even. Do not chase a one-coffee debt; call it square and move on.</p>
+      <h3>Does the tool save my favors?</h3>
+      <p>No. Everything stays in your browser on this page only — nothing is uploaded, stored or shared. Close the page and it is gone.</p>
+    </section>
+  </div>
+
+  <footer><a href="/">← All free tools</a> · Free tools by Malik Subhan · maliksubhan.top · Free, no sign-up</footer>
+  <p class="tags">#FavorExchange #WhoOwesWho #FavorCalculator #Friendship #IOU #FairSplit #FavorsBetweenFriends</p>
+</div>
+
+<script>
+const QUICK = [
+  {id:'airport', name:'Airport pickup', img:'images/airport-ride.png', desc:'Airport pickup', eff:3, inc:4, awk:2, min:60, sub:'3 AM run counts double'},
+  {id:'move', name:'Helped move', img:'images/moving-help.png', desc:'Helped move house', eff:5, inc:4, awk:1, min:180, sub:'Boxes, stairs, all day'},
+  {id:'cat', name:'Watched my cat', img:'images/cat-sitting.png', desc:'Watched my cat', eff:3, inc:3, awk:2, min:90, sub:'Feeding visits, 2 days'}
+];
+const EXAMPLE = {
+  A: [
+    {desc:'Airport pickup', eff:3, inc:4, awk:2, min:60},
+    {desc:'Helped Alex move house', eff:5, inc:4, awk:1, min:180}
+  ],
+  B: [
+    {desc:'Watched my cat', eff:3, inc:3, awk:2, min:90}
+  ]
+};
+let favA = [];
+let favB = [];
+let uid = 1;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function points(f){ return f.eff*2 + f.inc*2 + f.awk*1 + f.min/15; }
+function total(list){ return list.reduce((s,f) => s + points(f), 0); }
+function r1(x){ return Math.round(x*10)/10; }
+function nameA(){ return ($('nameA').value || 'You').trim(); }
+function nameB(){ return ($('nameB').value || 'Alex').trim(); }
+
+function buildQuick(){
+  const html = QUICK.map(q =>
+    '<div class="quick" data-id="' + q.id + '">' +
+    '<img src="' + q.img + '" alt="' + q.name + '">' +
+    '<div class="nm">' + q.name + '</div><div class="w">' + q.sub + '</div></div>').join('');
+  $('quickA').innerHTML = html;
+  $('quickB').innerHTML = html;
+}
+function buildLists(){
+  const render = (list, el, emptyEl) => {
+    if(!list.length){ $(el).innerHTML=''; $(emptyEl).style.display='block'; return; }
+    $(emptyEl).style.display='none';
+    $(el).innerHTML = list.map(f =>
+      '<div class="favorrow"><span class="nm">' + esc(f.desc) + '</span>' +
+      '<span class="meta">effort ' + f.eff + ' · inconvenience ' + f.inc + ' · awkward ' + f.awk + ' · ' + f.min + ' min</span>' +
+      '<span class="pts">' + r1(points(f)) + ' pts</span>' +
+      '<button type="button" class="rm" data-side="' + el + '" data-id="' + f.id + '" aria-label="Remove">✕</button></div>').join('');
+  };
+  render(favA, 'listA', 'emptyA');
+  render(favB, 'listB', 'emptyB');
+}
+function calc(){
+  document.querySelectorAll('.nmA').forEach(e => e.textContent = nameA());
+  document.querySelectorAll('.nmB').forEach(e => e.textContent = nameB());
+  $('sideBTitle').textContent = nameB();
+  $('sideBFor').textContent = nameA();
+  $('stALbl').textContent = nameA() + ' — points';
+  $('stBLbl').textContent = nameB() + ' — points';
+  const tA = total(favA), tB = total(favB);
+  $('totalA').textContent = r1(tA) + ' pts';
+  $('totalB').textContent = r1(tB) + ' pts';
+  buildLists();
+  const hasAny = favA.length + favB.length > 0;
+  $('results').style.display = hasAny ? 'block' : 'none';
+  if(!hasAny) return;
+  const bal = Math.abs(tA - tB);
+  const leader = tA > tB ? nameA() : tB > tA ? nameB() : null;
+  const ower = tA > tB ? nameB() : nameA();
+  const coffees = bal/3, hours = bal/12;
+  const big = $('bigVerdict');
+  if(!leader){
+    big.textContent = 'Perfectly even!';
+    big.className = 'big green';
+    $('bigSub').textContent = nameA() + ' and ' + nameB() + ' both did ' + r1(tA) + ' points of favors. Nobody owes anybody anything.';
+  } else {
+    big.textContent = leader + ' is ahead by ' + r1(bal) + ' points';
+    big.className = 'big amber';
+    $('bigSub').textContent = 'That is about ' + Math.round(coffees) + ' coffees, or about ' + r1(hours) + ' hours of moving help.';
+  }
+  $('stA').textContent = r1(tA);
+  $('stB').textContent = r1(tB);
+  $('stBal').textContent = r1(bal) + ' pts';
+  $('stCoffee').textContent = '≈ ' + Math.round(coffees);
+  $('stHours').textContent = '≈ ' + r1(hours) + ' h';
+  let items = [];
+  if(!leader || bal < 3){
+    items.push({t:'Call it even', d:'Under 3 points — about one coffee — you are basically square. Shake on it and start fresh.'});
+  } else {
+    items.push({t:ower + ' buys the coffees', d:ower + ' buys ' + leader + ' about ' + Math.round(coffees) + ' coffees (' + r1(bal) + ' points). Simple, and it works for any balance.'});
+    items.push({t:ower + ' helps out for ' + r1(hours) + ' hours', d:'Next time ' + leader + ' needs a hand — moving, a lift, a big job — ' + ower + ' shows up for about ' + r1(hours) + ' hours. Same kind of help, paid back in kind.'});
+    items.push({t:'Split it', d:ower + ' buys ' + Math.max(1, Math.round(coffees/2)) + ' coffees now, and the rest is settled the next time a favor comes up. Keeps it friendly instead of exact.'});
+  }
+  $('settle').innerHTML = items.map(x =>
+    '<div class="item"><span class="dot">☕</span><div><div class="t">' + x.t + '</div><div class="d">' + x.d + '</div></div></div>').join('');
+}
+function addFavor(side){
+  const p = side === 'A' ? 'A' : 'B';
+  const desc = $('desc'+p).value.trim();
+  if(!desc){ $('desc'+p).focus(); return; }
+  const f = {
+    id: uid++,
+    desc: desc,
+    eff: parseInt($('eff'+p).value, 10) || 3,
+    inc: parseInt($('inc'+p).value, 10) || 3,
+    awk: parseInt($('awk'+p).value, 10) || 3,
+    min: Math.max(0, parseInt($('min'+p).value, 10) || 0)
+  };
+  if(side === 'A') favA.push(f); else favB.push(f);
+  $('desc'+p).value = '';
+  calc();
+}
+function addQuick(side, qid){
+  const q = QUICK.find(x => x.id === qid);
+  if(!q) return;
+  const f = {id: uid++, desc: q.desc, eff: q.eff, inc: q.inc, awk: q.awk, min: q.min};
+  if(side === 'A') favA.push(f); else favB.push(f);
+  calc();
+}
+function loadExample(){
+  favA = EXAMPLE.A.map(f => ({id: uid++, desc: f.desc, eff: f.eff, inc: f.inc, awk: f.awk, min: f.min}));
+  favB = EXAMPLE.B.map(f => ({id: uid++, desc: f.desc, eff: f.eff, inc: f.inc, awk: f.awk, min: f.min}));
+  calc();
+  $('results').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function resetAll(){
+  favA = []; favB = [];
+  $('nameA').value = 'You'; $('nameB').value = 'Alex';
+  calc();
+}
+document.querySelectorAll('.quickgrid').forEach(g => g.addEventListener('click', e => {
+  const card = e.target.closest('.quick');
+  if(!card) return;
+  addQuick(g.id === 'quickA' ? 'A' : 'B', card.dataset.id);
+}));
+document.querySelectorAll('.favorlist').forEach(l => l.addEventListener('click', e => {
+  const b = e.target.closest('button.rm');
+  if(!b) return;
+  const id = parseInt(b.dataset.id, 10);
+  if(b.dataset.side === 'listA') favA = favA.filter(f => f.id !== id);
+  else favB = favB.filter(f => f.id !== id);
+  calc();
+}));
+['descA','descB'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter'){ addFavor(id === 'descA' ? 'A' : 'B'); } }));
+$('addA').addEventListener('click', () => addFavor('A'));
+$('addB').addEventListener('click', () => addFavor('B'));
+$('exampleBtn').addEventListener('click', loadExample);
+$('resetBtn').addEventListener('click', resetAll);
+$('resetBtn2').addEventListener('click', resetAll);
+$('nameA').addEventListener('input', calc);
+$('nameB').addEventListener('input', calc);
+$('copyBtn').addEventListener('click', () => {
+  const tA = total(favA), tB = total(favB), bal = Math.abs(tA - tB);
+  const leader = tA > tB ? nameA() : tB > tA ? nameB() : null;
+  const txt = 'Favor Exchange Rate (tool.maliksubhan.top/favor-exchange-rate/): ' +
+    nameA() + ' did ' + r1(tA) + ' points of favors, ' + nameB() + ' did ' + r1(tB) + ' points. ' +
+    (leader ? leader + ' is ahead by ' + r1(bal) + ' points — about ' + Math.round(bal/3) + ' coffees or ' + r1(bal/12) + ' hours of moving help.' : 'Perfectly even — nobody owes anybody anything.');
+  const done = () => { $('copyNote').textContent = 'Copied — paste it anywhere.'; };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, () => { $('copyNote').textContent = txt; }); }
+  else { $('copyNote').textContent = txt; }
+});
+buildQuick();
+calc();
+</script>
+</body>
+</html>
