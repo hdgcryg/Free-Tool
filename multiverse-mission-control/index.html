@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiverse Mission Control — Your Road to Doomsday</title>
+<meta name="description" content="Are you ready for Doomsday? A free fan-made Marvel movie planner: countdown to Avengers: Doomsday, a personalized watchlist with a readiness score, a watch planner, a spinning movie-night wheel, and the future Marvel release radar.">
+<meta name="keywords" content="avengers doomsday countdown, marvel watch order, road to doomsday, MCU watchlist, what to watch before doomsday, avengers secret wars release date, marvel movie night wheel, multiverse mission control">
+<meta property="og:title" content="Multiverse Mission Control — Your Road to Doomsday">
+<meta property="og:description" content="Are you ready for Doomsday? Track what you've watched, get your readiness score, plan your remaining watch time, and spin the wheel to pick tonight's movie.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.maliksubhan.top/multiverse-mission-control/">
+<meta property="og:image" content="https://tool.maliksubhan.top/og-mission-control.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multiverse Mission Control — Your Road to Doomsday">
+<meta name="twitter:description" content="Countdown to Avengers: Doomsday, your personal watchlist, readiness score, and a spinning movie-night wheel. Free, no account needed.">
+<meta name="twitter:image" content="https://tool.maliksubhan.top/og-mission-control.png">
+<link rel="canonical" href="https://tool.maliksubhan.top/multiverse-mission-control/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Multiverse Mission Control","url":"https://tool.maliksubhan.top/multiverse-mission-control/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Unofficial fan-made Marvel movie planner: countdown to Avengers: Doomsday, personalized watchlist with readiness score, watch planner, spinning movie-night wheel, group movie-night finder, shareable progress card and future Marvel release radar. Not affiliated with Marvel or Disney."}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BD70WD6GVM');
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0b1026;color:#e5e7eb;line-height:1.6}
+  .hero{background:linear-gradient(135deg,#1e1b4b 0%,#7c3aed 55%,#f59e0b 130%);color:#fff;padding:44px 20px 36px;text-align:center}
+  .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.12;font-weight:800;max-width:860px;margin:0 auto 10px}
+  .hero p{font-size:clamp(16px,2.4vw,19px);opacity:.96;max-width:760px;margin:0 auto}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+  .card{background:#141a3a;border:1px solid #312e81;border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .card h2{font-size:21px;margin-bottom:6px;color:#fff}
+  .card h3{font-size:17px;margin-bottom:8px;color:#fff}
+  .muted{color:#9ca3af;font-size:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#e5e7eb}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;border:1.5px solid #4b5563;border-radius:12px;font-size:15px;font-family:inherit;background:#0b1026;color:#e5e7eb}
+  .btn{display:inline-block;background:#f59e0b;color:#1f2937;border:none;border-radius:999px;padding:13px 28px;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
+  .btn:hover{background:#d97706}
+  .btn.ghost{background:transparent;color:#fbbf24;border:1.5px solid #f59e0b}
+  .btn.small{padding:8px 16px;font-size:14px;margin-top:8px}
+  .chip{border:1.5px solid #4b5563;background:#0b1026;color:#e5e7eb;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+  .chip.on{background:#f59e0b;color:#1f2937;border-color:#f59e0b;font-weight:800}
+  .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:18px auto 0;text-align:center}
+  .cd .cell{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 4px}
+  .cd .n{font-size:34px;font-weight:800;line-height:1}
+  .cd .u{font-size:12.5px;opacity:.85;margin-top:4px}
+  .bar-track{background:#312e81;border-radius:999px;height:16px;overflow:hidden;margin-top:8px}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#f59e0b);transition:width .4s}
+  .score{font-size:52px;font-weight:800;line-height:1;color:#fbbf24}
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+  .stat{background:#0b1026;border:1px solid #312e81;border-radius:12px;padding:14px;text-align:center}
+  .stat .v{font-size:26px;font-weight:800;color:#fff}
+  .stat .l{font-size:13px;color:#9ca3af;margin-top:2px}
+  .title-card{background:#0b1026;border:1px solid #312e81;border-radius:14px;padding:14px 16px;margin-top:10px}
+  .title-card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .title-card b{font-size:16.5px;color:#fff}
+  .title-card .why{color:#d1d5db;font-size:14px;margin-top:4px}
+  .badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+  .badge.ess{background:#f59e0b;color:#1f2937}
+  .badge.opt{background:#374151;color:#d1d5db}
+  .badge.tv{background:#7c3aed;color:#fff}
+  .badge.movie{background:#0ea5e9;color:#fff}
+  .badge.exact{background:#dcfce7;color:#166534}
+  .badge.month{background:#fef9c3;color:#854d0e}
+  .badge.year{background:#e0e7ff;color:#3730a3}
+  .state-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .state-btns button{border:1.5px solid #4b5563;background:transparent;color:#e5e7eb;border-radius:999px;padding:6px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .state-btns button.on-watched{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
+  .state-btns button.on-skip{background:#6b7280;border-color:#6b7280;color:#fff;font-weight:700}
+  .state-btns button.on-not{background:#7c3aed;border-color:#7c3aed;color:#fff;font-weight:700}
+  .title-card.done{border-color:#16a34a}
+  .title-card.skipped{opacity:.55}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #312e81;vertical-align:top}
+  th{color:#9ca3af;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+  a{color:#fbbf24}
+  .hero-img{width:100%;max-width:780px;border-radius:16px;margin:20px auto 0;display:block}
+  .wheel-wrap{text-align:center}
+  #wheel{max-width:340px;width:100%;margin:10px auto;display:block}
+  .result-card{background:#0b1026;border:2px solid #f59e0b;border-radius:14px;padding:18px;margin-top:14px;text-align:left}
+  .result-card b{font-size:19px;color:#fff}
+  .friend{border:1px solid #312e81;border-radius:12px;padding:14px;margin-top:12px;background:#0b1026}
+  .friend h4{color:#fff;font-size:15.5px;margin-bottom:8px}
+  .mini-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .mini-chips button{border:1.5px solid #4b5563;background:transparent;color:#d1d5db;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .mini-chips button.seen{background:#16a34a;border-color:#16a34a;color:#fff}
+  .faq details{background:#141a3a;border:1px solid #312e81;border-radius:12px;padding:14px 16px;margin-top:10px}
+  .faq summary{font-weight:700;cursor:pointer;color:#fff}
+  .faq p{margin-top:8px;color:#d1d5db}
+  .hashtags{text-align:center;color:#6b7280;font-size:13.5px;margin-top:22px}
+  footer{text-align:center;color:#9ca3af;font-size:13.5px;margin-top:28px}
+  .warnbox{background:#451a03;border:1px solid #9a3412;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14.5px}
+  .okbox{background:#052e16;border:1px solid #166534;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14.5px}
+  #share-canvas{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Multiverse Mission Control</h1>
+  <p>Your Road to Doomsday. Your Road to Secret Wars.<br>Are you ready for Doomsday? Track what you've watched, get your readiness score, plan your remaining watch time — and spin the wheel to pick tonight's movie.</p>
+</header>
+<div class="wrap">
+
+  <img class="hero-img" src="images/hero-mission-control.png" alt="Original illustration of a lone figure facing a glowing cosmic portal in space" width="780" height="420">
+
+  <div class="card" style="text-align:center">
+    <h2>⏳ The Final Countdown — Avengers: Doomsday</h2>
+    <div class="cd">
+      <div class="cell"><div class="n" id="cd-d">–</div><div class="u">days</div></div>
+      <div class="cell"><div class="n" id="cd-h">–</div><div class="u">hours</div></div>
+      <div class="cell"><div class="n" id="cd-m">–</div><div class="u">minutes</div></div>
+      <div class="cell"><div class="n" id="cd-s">–</div><div class="u">seconds</div></div>
+    </div>
+    <p class="muted" id="cd-label" style="margin-top:10px">In theaters December 18, 2026</p>
+    <div class="chiprow" style="justify-content:center">
+      <button class="chip on" type="button" data-region="us">🇺🇸 USA &amp; Canada — Dec 18</button>
+      <button class="chip" type="button" data-region="uk">🇬🇧 UK — Dec 16</button>
+    </div>
+    <p class="muted" style="margin-top:8px">The date changes with your region — the UK gets it two days earlier. We guessed your region from your time zone; tap to change it.</p>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Your readiness score</h2>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+      <div style="text-align:center;min-width:140px">
+        <div class="score"><span id="score-pct">0</span>%</div>
+        <div class="muted">ready for Doomsday</div>
+      </div>
+      <div style="flex:1;min-width:220px">
+        <div class="bar-track"><div class="bar-fill" id="score-bar" style="width:0%"></div></div>
+        <p style="margin-top:8px" id="score-text">Mark the titles you've watched below and your score updates.</p>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="v" id="st-ess">0 / 10</div><div class="l">Essential titles watched</div></div>
+      <div class="stat"><div class="v" id="st-all">0 / 18</div><div class="l">All titles watched</div></div>
+      <div class="stat"><div class="v" id="st-left">–</div><div class="l">Watch time left (your plan)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ Choose your mission plan</h2>
+    <p class="muted">Three ways to get ready. Fast Track is the essentials only. Complete Experience adds the extra context. Movies Only skips the TV shows.</p>
+    <div class="chiprow" id="plan-chips">
+      <button class="chip on" type="button" data-plan="fast">⚡ Fast Track — essentials only</button>
+      <button class="chip" type="button" data-plan="complete">🎬 Complete Experience — everything</button>
+      <button class="chip" type="button" data-plan="movies">🍿 Movies Only — no TV shows</button>
+    </div>
+    <p class="muted" style="margin-top:10px" id="plan-desc">Fast Track: the 10 titles you truly need before Doomsday — about 28½ hours of watching.</p>
+  </div>
+
+  <div class="card">
+    <h2>✅ Your mission checklist</h2>
+    <p class="muted">Tap <b>Watched</b>, <b>Not watched</b> or <b>Skip</b> on each title. Your progress is saved in this browser — no account needed. <b>Essential</b> titles are the ones that matter most for Doomsday; <b>Optional</b> titles add extra context.</p>
+    <div style="margin-top:10px">
+      <button class="btn small ghost" id="mark-all" type="button">Mark all in this plan as watched</button>
+      <button class="btn small ghost" id="reset-all" type="button">Reset my progress</button>
+    </div>
+    <div id="title-list" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>📅 Your watch planner</h2>
+    <p class="muted">How much time can you watch every day?</p>
+    <div class="chiprow" id="daily-chips">
+      <button class="chip" type="button" data-min="30">30 min</button>
+      <button class="chip" type="button" data-min="60">1 hour</button>
+      <button class="chip on" type="button" data-min="120">2 hours</button>
+      <button class="chip" type="button" data-min="180">3 hours</button>
+    </div>
+    <div style="max-width:220px;margin-top:12px">
+      <label for="daily-custom">Or a custom time (minutes per day)</label>
+      <input type="number" id="daily-custom" min="10" max="720" placeholder="e.g. 90">
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="v" id="pl-titles">–</div><div class="l">Titles remaining</div></div>
+      <div class="stat"><div class="v" id="pl-hours">–</div><div class="l">Watch time left</div></div>
+      <div class="stat"><div class="v" id="pl-days">–</div><div class="l">Days to finish</div></div>
+      <div class="stat"><div class="v" id="pl-target">–</div><div class="l">Daily target</div></div>
+    </div>
+    <div id="planner-note" style="margin-top:12px"></div>
+    <div id="next-mission" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎡 The Multiverse Wheel — pick tonight's movie</h2>
+    <p class="muted">"I have 2 hours tonight. What should I watch?" Spin the wheel — it picks an unwatched title from your remaining list that fits your time.</p>
+    <img class="hero-img" src="images/movie-night.png" alt="Original illustration of friends on a couch with popcorn facing a glowing movie screen" width="780" height="300" style="max-width:560px">
+    <div class="wheel-wrap">
+      <canvas id="wheel" width="340" height="340"></canvas>
+      <div style="margin-top:10px">
+        <label for="tonight-min" style="display:inline-block;margin-right:8px">Tonight I have</label>
+        <select id="tonight-min" style="width:150px;display:inline-block">
+          <option value="60">1 hour</option>
+          <option value="120" selected>2 hours</option>
+          <option value="180">3 hours</option>
+          <option value="300">The whole evening (5h)</option>
+        </select>
+      </div>
+      <button class="btn" id="spin-btn" type="button">🌀 Spin the wheel</button>
+      <div id="wheel-result"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📡 Release radar — what's coming next</h2>
+    <p class="muted">The road doesn't end at Doomsday. These are the next Marvel films, as officially announced by Disney and Marvel Studios — checked 30 November 2026. Dates can move; the radar is updated whenever one does.</p>
+    <table>
+      <thead><tr><th>Film</th><th>Release</th><th>Status</th><th>Countdown</th></tr></thead>
+      <tbody id="radar-rows"></tbody>
+    </table>
+    <p class="muted" style="margin-top:10px">Also on Disney's calendar, with no title announced yet: May 4, 2029 · July 13, 2029 · November 9, 2029.</p>
+  </div>
+
+  <div class="card">
+    <h2>👥 Marvel Movie Night with Friends</h2>
+    <p class="muted">Everyone picks what they've already seen — the tool finds a movie <b>nobody</b> has watched yet, so the whole group can enjoy it together. Great for sharing: send this page to your friends and compare.</p>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <input type="text" id="friend-name" placeholder="Friend's name" style="flex:1;min-width:160px">
+      <button class="btn small" id="add-friend" type="button" style="margin-top:0">+ Add friend</button>
+    </div>
+    <div id="friends-list"></div>
+    <div id="group-result" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Share your mission card</h2>
+    <p class="muted">Finished your mission — or just proud of the progress? Generate a card with your readiness score and download it to share on social media or with your friends.</p>
+    <button class="btn" id="share-btn" type="button">Generate my mission card</button>
+    <div id="share-preview" style="margin-top:14px"></div>
+    <canvas id="share-canvas" width="1080" height="1080"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <div class="grid2" style="margin-top:8px">
+      <div class="stat" style="text-align:left"><b style="color:#fff">1. See the countdown</b><p class="muted" style="margin-top:4px">Doomsday opens December 18, 2026 in the USA &amp; Canada and December 16 in the UK. The countdown follows your region.</p></div>
+      <div class="stat" style="text-align:left"><b style="color:#fff">2. Mark what you've watched</b><p class="muted" style="margin-top:4px">Tap Watched, Not watched or Skip on each title. Your progress is saved in your browser — no account needed.</p></div>
+      <div class="stat" style="text-align:left"><b style="color:#fff">3. Get your plan</b><p class="muted" style="margin-top:4px">Tell us how much time you have each day and we'll tell you how many days you need — and what to watch next.</p></div>
+      <div class="stat" style="text-align:left"><b style="color:#fff">4. Spin the wheel</b><p class="muted" style="margin-top:4px">Got a free evening? The wheel picks an unwatched title that fits the time you have tonight.</p></div>
+    </div>
+  </div>
+
+  <div class="card faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Is this an official Marvel website?</summary><p>No — this is an unofficial fan-made tool. It is not affiliated with, endorsed by, or connected to Marvel, Disney, or any studio. All artwork here is original; no Marvel logos or movie posters are used.</p></details>
+    <details><summary>Do I need to watch everything before Doomsday?</summary><p>No. The Fast Track plan is the 10 essential titles — the ones that set up the multiverse story and lead directly into Doomsday. The Complete Experience adds 8 more for extra context, and Movies Only skips the TV shows.</p></details>
+    <details><summary>How is my progress saved?</summary><p>In your own browser (local storage). No account, no email, nothing leaves your device. If you clear your browser data or switch devices, your progress starts over.</p></details>
+    <details><summary>What if a release date changes?</summary><p>Dates move — Doomsday itself moved from May to December 2026. The dates on this page are the latest officially announced ones, checked 30 November 2026. When Disney announces a change, the radar is updated.</p></details>
+    <details><summary>Which order should I watch in?</summary><p>The list is in release order, which is the order the story was told — and the order the planner follows. That is the simplest way to get ready for Doomsday.</p></details>
+    <details><summary>What is the Multiverse Wheel?</summary><p>A movie-night picker. Tell it how much time you have tonight and it spins through your unwatched titles that fit — so you never spend the evening scrolling and watching nothing.</p></details>
+  </div>
+
+  <div class="card" style="background:#141a3a;border-color:#312e81">
+    <h2>⚠️ A note from the maker</h2>
+    <p style="margin-top:8px">This is an unofficial fan-made website, made by a fan for fans. It is not affiliated with Marvel, Disney, or any film studio. All artwork on this page is original illustration — no Marvel logos, no movie posters, no copyrighted images. Movie titles, runtimes and release dates are facts used to help fans plan their watchlist. Runtimes are approximate; check your streaming service for the exact length.</p>
+  </div>
+
+  <p class="hashtags">#AvengersDoomsday #Marvel #MCU #SecretWars #MovieNight #Watchlist</p>
+  <footer>
+    Release dates: <a href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noopener">Disney Movies — Avengers: Doomsday</a> · <a href="https://www.9to5marvel.com/mcu-release-calendar/" target="_blank" rel="noopener">MCU release calendar</a> · <a href="https://www.polygon.com/marvels-phase-7-movie-slate-is-hiding-in-plain-sight/" target="_blank" rel="noopener">Polygon — Phase 7 slate</a>. Dates checked 30 November 2026. Made as a free tool at <a href="https://tool.maliksubhan.top/">tool.maliksubhan.top</a>.
+  </footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  // ---- Data ----
+  // runtimes in minutes, approximate. TV seasons use total runtime.
+  var TITLES = [
+    {id:"infinity-war", title:"Avengers: Infinity War", short:"Infinity War", year:2018, type:"movie", mins:149, ess:true, why:"The snap. Everything Doomsday is trying to undo starts here."},
+    {id:"endgame", title:"Avengers: Endgame", short:"Endgame", year:2019, type:"movie", mins:181, ess:true, why:"Time travel breaks the timeline open — the multiverse begins."},
+    {id:"loki1", title:"Loki — Season 1", short:"Loki S1", year:2021, type:"tv", mins:300, ess:true, why:"The TVA and the multiverse break open. The road to Doomsday starts here."},
+    {id:"no-way-home", title:"Spider-Man: No Way Home", short:"No Way Home", year:2021, type:"movie", mins:148, ess:true, why:"Villains from other universes cross over. The multiverse is real now."},
+    {id:"multiverse-of-madness", title:"Doctor Strange in the Multiverse of Madness", short:"Multiverse of Madness", year:2022, type:"movie", mins:126, ess:true, why:"Incursions — universes colliding — the exact threat Doom exploits."},
+    {id:"loki2", title:"Loki — Season 2", short:"Loki S2", year:2023, type:"tv", mins:308, ess:true, why:"Loki holds the multiverse together. His story leads straight into Doomsday."},
+    {id:"quantumania", title:"Ant-Man and the Wasp: Quantumania", short:"Quantumania", year:2023, type:"movie", mins:124, ess:true, why:"Kang, the first multiverse conqueror. Doom takes his place."},
+    {id:"deadpool-wolverine", title:"Deadpool & Wolverine", short:"Deadpool & Wolverine", year:2024, type:"movie", mins:128, ess:true, why:"The TVA, the Void and anchor beings — the multiverse's rules, explained with jokes."},
+    {id:"fantastic-four", title:"The Fantastic Four: First Steps", short:"Fantastic Four", year:2025, type:"movie", mins:115, ess:true, why:"The Fantastic Four arrive — and the post-credits scene leads directly into Doomsday."},
+    {id:"thunderbolts", title:"Thunderbolts*", short:"Thunderbolts*", year:2025, type:"movie", mins:127, ess:true, why:"The New Avengers form — and the post-credits scene shows a ship arriving from another universe."},
+    {id:"doctor-strange", title:"Doctor Strange", short:"Doctor Strange", year:2016, type:"movie", mins:115, ess:false, why:"The mystic side of the MCU and the Time Stone."},
+    {id:"shang-chi", title:"Shang-Chi and the Legend of the Ten Rings", short:"Shang-Chi", year:2021, type:"movie", mins:132, ess:false, why:"The Ten Rings send a mysterious signal across the universe."},
+    {id:"eternals", title:"Eternals", short:"Eternals", year:2021, type:"movie", mins:157, ess:false, why:"A Celestial wakes inside the Earth — cosmic stakes for the saga."},
+    {id:"what-if1", title:"What If...? — Season 1", short:"What If...? S1", year:2021, type:"tv", mins:300, ess:false, why:"What the multiverse looks like when one choice changes everything."},
+    {id:"love-and-thunder", title:"Thor: Love and Thunder", short:"Love and Thunder", year:2022, type:"movie", mins:119, ess:false, why:"Thor's story after Endgame — and the god Eternity."},
+    {id:"ms-marvel", title:"Ms. Marvel", short:"Ms. Marvel", year:2022, type:"tv", mins:270, ess:false, why:"Kamala Khan's origin — she matters in The Marvels and beyond."},
+    {id:"the-marvels", title:"The Marvels", short:"The Marvels", year:2023, type:"movie", mins:105, ess:false, why:"The post-credits scene opens a door to the X-Men universe."},
+    {id:"brave-new-world", title:"Captain America: Brave New World", short:"Brave New World", year:2025, type:"movie", mins:118, ess:false, why:"Adamantium enters the MCU — and a new Avengers team forms."}
+  ];
+  var RADAR = [
+    {film:"Avengers: Doomsday", date:"December 18, 2026", note:"USA & Canada · UK Dec 16", badge:"exact", badgeText:"Exact date", d:new Date(2026,11,18,0,0,0)},
+    {film:"Avengers: Secret Wars", date:"December 17, 2027", note:"The Multiverse Saga finale", badge:"exact", badgeText:"Exact date", d:new Date(2027,11,17,0,0,0)},
+    {film:"Marvel's X-Men", date:"May 5, 2028", note:"First MCU X-Men film", badge:"exact", badgeText:"Exact date", d:new Date(2028,4,5,0,0,0)},
+    {film:"Ghost Rider", date:"July 28, 2028", note:"Starring Ryan Gosling", badge:"exact", badgeText:"Exact date", d:new Date(2028,6,28,0,0,0)},
+    {film:"Black Panther 3", date:"December 15, 2028", note:"Ryan Coogler returns", badge:"exact", badgeText:"Exact date", d:new Date(2028,11,15,0,0,0)}
+  ];
+  var PLANS = {
+    fast: {label:"Fast Track", desc:"Fast Track: the 10 titles you truly need before Doomsday — about 28½ hours of watching.", filter:function(t){ return t.ess; }},
+    complete: {label:"Complete Experience", desc:"Complete Experience: all 18 titles — the full road to Doomsday, about 50 hours of watching.", filter:function(t){ return true; }},
+    movies: {label:"Movies Only", desc:"Movies Only: the 15 films, no TV shows — about 31 hours of watching.", filter:function(t){ return t.type === "movie"; }}
+  };
+  var LS_KEY = "mmc-state-v1";
+
+  // ---- State ----
+  function defaultState(){
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
+    return {status:{}, plan:"fast", daily:120, region:(tz === "Europe/London" ? "uk" : "us"), friends:[]};
+  }
+  var state = defaultState();
+  try {
+    var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if (saved && typeof saved === "object"){
+      if (saved.status) state.status = saved.status;
+      if (saved.plan && PLANS[saved.plan]) state.plan = saved.plan;
+      if (saved.daily) state.daily = saved.daily;
+      if (saved.region) state.region = saved.region;
+      if (Array.isArray(saved.friends)) state.friends = saved.friends;
+    }
+  } catch(e){}
+  function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
+
+  function $(id){ return document.getElementById(id); }
+  function fmtMins(m){
+    var h = Math.floor(m / 60), r = m % 60;
+    if (h === 0) return r + " min";
+    return h + "h" + (r ? " " + r + "m" : "");
+  }
+  function planTitles(){ return TITLES.filter(PLANS[state.plan].filter); }
+  function remainingTitles(){ return planTitles().filter(function(t){ return state.status[t.id] !== "watched" && state.status[t.id] !== "skip"; }); }
+  function daysUntilDoomsday(){
+    var target = state.region === "uk" ? new Date(2026,11,16,0,0,0) : new Date(2026,11,18,0,0,0);
+    var now = new Date();
+    return Math.max(0, Math.ceil((target - now) / 86400000));
+  }
+
+  // ---- Countdown ----
+  function tickCountdown(){
+    var target = state.region === "uk" ? new Date(2026,11,16,0,0,0) : new Date(2026,11,18,0,0,0);
+    var diff = target - new Date();
+    if (diff <= 0){
+      $("cd-d").textContent = "0"; $("cd-h").textContent = "0"; $("cd-m").textContent = "0"; $("cd-s").textContent = "0";
+      $("cd-label").textContent = "It's here — Avengers: Doomsday is in theaters now!";
+      return;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    $("cd-d").textContent = d; $("cd-h").textContent = h; $("cd-m").textContent = m; $("cd-s").textContent = s;
+    $("cd-label").textContent = state.region === "uk"
+      ? "In theaters December 16, 2026 (UK) · December 18 in the USA & Canada"
+      : "In theaters December 18, 2026 (USA & Canada) · December 16 in the UK";
+  }
+  setInterval(tickCountdown, 1000);
+
+  // ---- Checklist ----
+  function renderList(){
+    var list = planTitles();
+    $("title-list").innerHTML = list.map(function(t){
+      var st = state.status[t.id] || "not";
+      var cls = st === "watched" ? " done" : (st === "skip" ? " skipped" : "");
+      return '<div class="title-card' + cls + '">' +
+        '<div class="top"><b>' + t.title + ' (' + t.year + ')</b>' +
+        '<span><span class="badge ' + (t.type === "tv" ? "tv" : "movie") + '">' + (t.type === "tv" ? "TV series" : "Movie") + '</span>' +
+        '<span class="badge ' + (t.ess ? "ess" : "opt") + '">' + (t.ess ? "Essential" : "Optional") + '</span></span></div>' +
+        '<div class="why">' + t.why + ' · Runtime about ' + fmtMins(t.mins) + (t.type === "tv" ? " (whole season)" : "") + '</div>' +
+        '<div class="state-btns">' +
+        '<button type="button" data-id="' + t.id + '" data-st="watched" class="' + (st === "watched" ? "on-watched" : "") + '">✓ Watched</button>' +
+        '<button type="button" data-id="' + t.id + '" data-st="not" class="' + (st === "not" ? "on-not" : "") + '">○ Not watched</button>' +
+        '<button type="button" data-id="' + t.id + '" data-st="skip" class="' + (st === "skip" ? "on-skip" : "") + '">— Skip</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  $("title-list").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-id]");
+    if (!b) return;
+    state.status[b.getAttribute("data-id")] = b.getAttribute("data-st");
+    save(); renderAll();
+  });
+
+  // ---- Score + planner ----
+  function renderScore(){
+    var ess = TITLES.filter(function(t){ return t.ess; });
+    var essDone = ess.filter(function(t){ return state.status[t.id] === "watched"; }).length;
+    var pct = Math.round(essDone / ess.length * 100);
+    $("score-pct").textContent = pct;
+    $("score-bar").style.width = pct + "%";
+    var allDone = TITLES.filter(function(t){ return state.status[t.id] === "watched"; }).length;
+    $("st-ess").textContent = essDone + " / " + ess.length;
+    $("st-all").textContent = allDone + " / " + TITLES.length;
+    var remMins = remainingTitles().reduce(function(s, t){ return s + t.mins; }, 0);
+    $("st-left").textContent = remMins === 0 ? "Done!" : fmtMins(remMins);
+    var msg = pct === 100 ? "🎉 You are 100% ready for Doomsday. Enjoy the movie!"
+      : pct >= 70 ? "Almost there — the last few essentials are the ones that lead straight into Doomsday."
+      : pct >= 40 ? "Good progress — keep going, the essentials are the ones that matter most."
+      : pct > 0 ? "Your mission has started. The essentials are the 10 titles that matter most."
+      : "Mark the titles you've watched below and your score updates.";
+    $("score-text").textContent = msg;
+  }
+  function renderPlanner(){
+    var rem = remainingTitles();
+    var remMins = rem.reduce(function(s, t){ return s + t.mins; }, 0);
+    var days = state.daily > 0 ? Math.ceil(remMins / state.daily) : 0;
+    $("pl-titles").textContent = rem.length;
+    $("pl-hours").textContent = remMins === 0 ? "0h" : fmtMins(remMins);
+    $("pl-days").textContent = remMins === 0 ? "0" : days;
+    $("pl-target").textContent = remMins === 0 ? "—" : fmtMins(state.daily) + " / day";
+    var dd = daysUntilDoomsday();
+    var note = $("planner-note");
+    if (remMins === 0){
+      note.innerHTML = '<div class="okbox">🎉 Nothing left to watch in this plan — you are ready for Doomsday!</div>';
+    } else if (days <= dd){
+      note.innerHTML = '<div class="okbox">✅ At ' + fmtMins(state.daily) + ' a day you finish with ' + (dd - days) + ' day' + (dd - days === 1 ? "" : "s") + ' to spare before Doomsday (' + dd + ' days away).</div>';
+    } else {
+      note.innerHTML = '<div class="warnbox">⚠️ At ' + fmtMins(state.daily) + ' a day you need ' + days + ' days — but Doomsday is only ' + dd + ' days away. Try more time per day, or switch to the Fast Track plan.</div>';
+    }
+    var next = rem[0];
+    $("next-mission").innerHTML = next
+      ? '<div class="result-card"><div class="muted">Your next mission</div><b>' + next.title + '</b><div class="muted">Watch next · About ' + fmtMins(next.mins) + (next.type === "tv" ? " (whole season)" : "") + ' · ' + next.why + '</div></div>'
+      : "";
+  }
+
+  // ---- Radar ----
+  function renderRadar(){
+    var now = new Date();
+    $("radar-rows").innerHTML = RADAR.map(function(r){
+      var days = Math.ceil((r.d - now) / 86400000);
+      var cd = days > 0 ? "in " + days + " day" + (days === 1 ? "" : "s") : (days === 0 ? "Today!" : "Released");
+      return "<tr><td><b style='color:#fff'>" + r.film + "</b><br><span class='muted'>" + r.note + "</span></td>" +
+        "<td>" + r.date + "</td>" +
+        "<td><span class='badge " + r.badge + "'>" + r.badgeText + "</span></td>" +
+        "<td>" + cd + "</td></tr>";
+    }).join("");
+  }
+
+  // ---- Wheel ----
+  var wheelCanvas = $("wheel");
+  var wheelCtx = wheelCanvas.getContext("2d");
+  var wheelItems = [];
+  var wheelAngle = 0;
+  var spinning = false;
+  var WHEEL_COLORS = ["#7c3aed","#f59e0b","#0ea5e9","#db2777","#16a34a","#ea580c","#6366f1","#14b8a6"];
+  function wheelEligible(){
+    var limit = parseInt($("tonight-min").value, 10) || 120;
+    var rem = remainingTitles();
+    return rem.filter(function(t){
+      if (t.type === "movie") return t.mins <= limit;
+      return 50 <= limit; // TV: one episode, about 50 min
+    }).map(function(t){
+      return {title: t, label: t.type === "tv" ? t.short + " (next ep.)" : t.short};
+    });
+  }
+  function drawWheel(){
+    var cx = 170, cy = 170, R = 160;
+    wheelCtx.clearRect(0, 0, 340, 340);
+    if (wheelItems.length === 0){
+      wheelCtx.beginPath(); wheelCtx.arc(cx, cy, R, 0, Math.PI * 2);
+      wheelCtx.fillStyle = "#1e1b4b"; wheelCtx.fill();
+      wheelCtx.fillStyle = "#9ca3af"; wheelCtx.font = "bold 15px sans-serif"; wheelCtx.textAlign = "center";
+      wheelCtx.fillText("Nothing left to spin!", cx, cy - 6);
+      wheelCtx.font = "13px sans-serif";
+      wheelCtx.fillText("Mark some titles as not watched,", cx, cy + 16);
+      wheelCtx.fillText("or pick a longer evening.", cx, cy + 34);
+      return;
+    }
+    var n = wheelItems.length, step = Math.PI * 2 / n;
+    for (var i = 0; i < n; i++){
+      var a0 = wheelAngle + i * step, a1 = a0 + step;
+      wheelCtx.beginPath(); wheelCtx.moveTo(cx, cy);
+      wheelCtx.arc(cx, cy, R, a0, a1); wheelCtx.closePath();
+      wheelCtx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; wheelCtx.fill();
+      wheelCtx.save();
+      wheelCtx.translate(cx, cy);
+      wheelCtx.rotate(a0 + step / 2);
+      wheelCtx.fillStyle = "#fff"; wheelCtx.font = "bold 12px sans-serif"; wheelCtx.textAlign = "right";
+      var label = wheelItems[i].label;
+      if (label.length > 18) label = label.slice(0, 17) + "…";
+      wheelCtx.fillText(label, R - 12, 4);
+      wheelCtx.restore();
+    }
+    wheelCtx.beginPath(); wheelCtx.arc(cx, cy, 34, 0, Math.PI * 2);
+    wheelCtx.fillStyle = "#0b1026"; wheelCtx.fill();
+    wheelCtx.strokeStyle = "#f59e0b"; wheelCtx.lineWidth = 3; wheelCtx.stroke();
+    wheelCtx.fillStyle = "#fbbf24"; wheelCtx.font = "bold 13px sans-serif"; wheelCtx.textAlign = "center";
+    wheelCtx.fillText("SPIN", cx, cy + 5);
+    // pointer
+    wheelCtx.beginPath(); wheelCtx.moveTo(cx - 12, 2); wheelCtx.lineTo(cx + 12, 2); wheelCtx.lineTo(cx, 26); wheelCtx.closePath();
+    wheelCtx.fillStyle = "#f59e0b"; wheelCtx.fill();
+  }
+  function refreshWheel(){
+    wheelItems = wheelEligible();
+    drawWheel();
+    $("spin-btn").disabled = wheelItems.length === 0 || spinning;
+  }
+  $("spin-btn").addEventListener("click", function(){
+    if (spinning || wheelItems.length === 0) return;
+    spinning = true; refreshWheel();
+    $("wheel-result").innerHTML = "";
+    var n = wheelItems.length, step = Math.PI * 2 / n;
+    var winner = Math.floor(Math.random() * n);
+    // pointer is at top (-90deg). We want the winner segment centered under it.
+    var target = -Math.PI / 2 - (winner * step + step / 2);
+    var spins = Math.PI * 2 * 6;
+    var start = wheelAngle, total = spins + ((target - start) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    var t0 = null, dur = 3600;
+    function frame(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      wheelAngle = start + total * eased;
+      drawWheel();
+      if (p < 1){ requestAnimationFrame(frame); }
+      else {
+        spinning = false; refreshWheel();
+        var w = wheelItems[winner].title;
+        $("wheel-result").innerHTML = '<div class="result-card"><div class="muted">🎬 Tonight you watch</div><b>' + w.title + ' (' + w.year + ')</b>' +
+          '<div class="muted">About ' + fmtMins(w.type === "tv" ? 50 : w.mins) + (w.type === "tv" ? " — the next episode" : "") + ' · ' + w.why + '</div>' +
+          '<button class="btn small" id="mark-watched-btn" type="button">Mark as watched</button></div>';
+        var mb = $("mark-watched-btn");
+        if (mb) mb.addEventListener("click", function(){
+          state.status[w.id] = "watched"; save(); renderAll();
+          $("wheel-result").innerHTML = '<div class="okbox">✅ Marked as watched. Spin again for tomorrow night!</div>';
+        });
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+  $("tonight-min").addEventListener("change", refreshWheel);
+
+  // ---- Group mode ----
+  function renderFriends(){
+    var wrap = $("friends-list");
+    if (state.friends.length === 0){
+      wrap.innerHTML = '<p class="muted" style="margin-top:10px">No friends added yet — add your first friend above.</p>';
+    } else {
+      wrap.innerHTML = state.friends.map(function(f, fi){
+        var chips = TITLES.map(function(t){
+          var seen = f.seen && f.seen[t.id];
+          return '<button type="button" data-fi="' + fi + '" data-id="' + t.id + '" class="' + (seen ? "seen" : "") + '">' + (seen ? "✓ " : "") + t.short + '</button>';
+        }).join("");
+        return '<div class="friend"><h4>👤 ' + escapeHtml(f.name) + ' — tap what they have seen <button type="button" data-remove="' + fi + '" style="float:right;background:none;border:none;color:#9ca3af;cursor:pointer">✕ remove</button></h4><div class="mini-chips">' + chips + '</div></div>';
+      }).join("");
+    }
+    // group picks
+    var gr = $("group-result");
+    if (state.friends.length === 0){ gr.innerHTML = ""; return; }
+    var unseen = TITLES.filter(function(t){
+      return state.friends.every(function(f){ return !(f.seen && f.seen[t.id]); });
+    });
+    if (unseen.length === 0){
+      gr.innerHTML = '<div class="warnbox">😅 Between all of you, every title has been seen by someone. Time for a rewatch — or pick the one the fewest of you have seen!</div>';
+    } else {
+      gr.innerHTML = '<div class="okbox">🎬 <b>' + unseen.length + ' title' + (unseen.length === 1 ? "" : "s") + ' nobody has seen yet:</b> ' + unseen.map(function(t){ return t.title; }).join(", ") + '</div>' +
+        '<button class="btn" id="group-pick-btn" type="button">🎲 Pick tonight\'s movie for the group</button><div id="group-pick"></div>';
+      var gp = $("group-pick-btn");
+      if (gp) gp.addEventListener("click", function(){
+        var pick = unseen[Math.floor(Math.random() * unseen.length)];
+        $("group-pick").innerHTML = '<div class="result-card"><div class="muted">🎬 Tonight the group watches</div><b>' + pick.title + ' (' + pick.year + ')</b><div class="muted">About ' + fmtMins(pick.mins) + ' · ' + pick.why + '</div></div>';
+      });
+    }
+  }
+  function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  $("add-friend").addEventListener("click", function(){
+    var name = $("friend-name").value.trim();
+    if (!name){ $("friend-name").focus(); return; }
+    if (state.friends.length >= 3){ alert("Three friends is enough for one movie night — that's the limit here."); return; }
+    state.friends.push({name: name, seen:{}});
+    $("friend-name").value = "";
+    save(); renderFriends();
+  });
+  $("friends-list").addEventListener("click", function(e){
+    var rm = e.target.closest("[data-remove]");
+    if (rm){
+      state.friends.splice(parseInt(rm.getAttribute("data-remove"), 10), 1);
+      save(); renderFriends(); return;
+    }
+    var b = e.target.closest("button[data-fi]");
+    if (!b) return;
+    var f = state.friends[parseInt(b.getAttribute("data-fi"), 10)];
+    var id = b.getAttribute("data-id");
+    if (!f.seen) f.seen = {};
+    f.seen[id] = !f.seen[id];
+    save(); renderFriends();
+  });
+
+  // ---- Share card ----
+  $("share-btn").addEventListener("click", function(){
+    var c = $("share-canvas"), x = c.getContext("2d");
+    var g = x.createLinearGradient(0, 0, 1080, 1080);
+    g.addColorStop(0, "#1e1b4b"); g.addColorStop(0.55, "#7c3aed"); g.addColorStop(1, "#f59e0b");
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1080);
+    x.strokeStyle = "rgba(255,255,255,0.5)"; x.lineWidth = 6;
+    x.beginPath(); x.arc(540, 470, 300, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = "#ffffff"; x.textAlign = "center";
+    x.font = "800 54px sans-serif"; x.fillText("MULTIVERSE MISSION CONTROL", 540, 130);
+    x.font = "400 34px sans-serif"; x.fillStyle = "#fde68a";
+    x.fillText("My Road to Doomsday", 540, 185);
+    var ess = TITLES.filter(function(t){ return t.ess; });
+    var essDone = ess.filter(function(t){ return state.status[t.id] === "watched"; }).length;
+    var pct = Math.round(essDone / ess.length * 100);
+    x.fillStyle = "#ffffff"; x.font = "800 200px sans-serif";
+    x.fillText(pct + "%", 540, 540);
+    x.font = "700 40px sans-serif"; x.fillText("READY FOR DOOMSDAY", 540, 610);
+    x.font = "400 36px sans-serif"; x.fillStyle = "#e5e7eb";
+    x.fillText(essDone + " of " + ess.length + " essential titles watched", 540, 700);
+    x.fillText(daysUntilDoomsday() + " days to go · Plan: " + PLANS[state.plan].label, 540, 755);
+    x.font = "400 28px sans-serif"; x.fillStyle = "#d1d5db";
+    x.fillText("tool.maliksubhan.top/multiverse-mission-control", 540, 960);
+    x.fillText("Unofficial fan-made tool — not affiliated with Marvel or Disney", 540, 1005);
+    var url = c.toDataURL("image/png");
+    $("share-preview").innerHTML = '<img src="' + url + '" alt="Your mission card" style="max-width:420px;width:100%;border-radius:16px;border:1px solid #312e81">' +
+      '<br><a class="btn" href="' + url + '" download="my-doomsday-mission.png" style="display:inline-block;text-decoration:none">⬇️ Download my mission card</a>';
+  });
+
+  // ---- Plan / region / daily controls ----
+  $("plan-chips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-plan]");
+    if (!b) return;
+    state.plan = b.getAttribute("data-plan");
+    document.querySelectorAll("#plan-chips .chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+    $("plan-desc").textContent = PLANS[state.plan].desc;
+    save(); renderAll();
+  });
+  document.querySelectorAll("[data-region]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.region = b.getAttribute("data-region");
+      document.querySelectorAll("[data-region]").forEach(function(c){ c.classList.toggle("on", c === b); });
+      save(); tickCountdown(); renderPlanner();
+    });
+  });
+  $("daily-chips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-min]");
+    if (!b) return;
+    state.daily = parseInt(b.getAttribute("data-min"), 10);
+    $("daily-custom").value = "";
+    document.querySelectorAll("#daily-chips .chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+    save(); renderPlanner();
+  });
+  $("daily-custom").addEventListener("input", function(){
+    var v = parseInt($("daily-custom").value, 10);
+    if (v >= 10 && v <= 720){
+      state.daily = v;
+      document.querySelectorAll("#daily-chips .chip").forEach(function(c){ c.classList.remove("on"); });
+      save(); renderPlanner();
+    }
+  });
+  $("mark-all").addEventListener("click", function(){
+    planTitles().forEach(function(t){ state.status[t.id] = "watched"; });
+    save(); renderAll();
+  });
+  $("reset-all").addEventListener("click", function(){
+    if (!confirm("Reset all your watched progress?")) return;
+    state.status = {};
+    save(); renderAll();
+  });
+
+  // ---- Render all ----
+  function renderAll(){
+    renderList(); renderScore(); renderPlanner(); refreshWheel(); renderFriends();
+  }
+  // init controls from state
+  document.querySelectorAll("#plan-chips .chip").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-plan") === state.plan); });
+  document.querySelectorAll("[data-region]").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-region") === state.region); });
+  document.querySelectorAll("#daily-chips .chip").forEach(function(c){ c.classList.toggle("on", parseInt(c.getAttribute("data-min"), 10) === state.daily); });
+  $("plan-desc").textContent = PLANS[state.plan].desc;
+  tickCountdown(); renderRadar(); renderAll();
+})();
+</script>
+</body>
+</html>
