@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Monday Deal Reality Checker</title>
+<meta name="description" content="Is this actually a good deal? Enter the original price, sale price, coupon, shipping, sales tax and cashback — get the real final price, the real savings (not the claimed discount), and compare two deals side by side.">
+<meta name="keywords" content="cyber monday deal checker, is this a good deal calculator, real discount calculator, deal reality checker, black friday deal checker, actual savings calculator, compare two deals, price per unit calculator">
+<meta property="og:title" content="Cyber Monday Deal Reality Checker">
+<meta property="og:description" content="Is this actually a good deal? Work out the real final price after coupon, shipping, tax and cashback — and compare two deals side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.maliksubhan.top/cyber-monday-deal-reality-checker/">
+<meta property="og:image" content="https://tool.maliksubhan.top/og-deal-checker.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cyber Monday Deal Reality Checker">
+<meta name="twitter:description" content="The claimed discount is 50% off. The real one? Enter the prices and find out — coupon, shipping, tax and cashback included.">
+<meta name="twitter:image" content="https://tool.maliksubhan.top/og-deal-checker.png">
+<link rel="canonical" href="https://tool.maliksubhan.top/cyber-monday-deal-reality-checker/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cyber Monday Deal Reality Checker","url":"https://tool.maliksubhan.top/cyber-monday-deal-reality-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates the real final price of a sale deal after coupon, shipping, sales tax and cashback, the actual savings versus the claimed discount, price per unit, and a side-by-side comparison of two deals. Estimates only."}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BD70WD6GVM');
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff7ed;color:#1f2937;line-height:1.6}
+  .hero{background:linear-gradient(135deg,#7c2d12 0%,#ea580c 55%,#f59e0b 100%);color:#fff;padding:44px 20px 36px;text-align:center}
+  .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:800;max-width:820px;margin:0 auto 12px}
+  .hero p{font-size:clamp(16px,2.4vw,19px);opacity:.97;max-width:760px;margin:0 auto}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+  .card{background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card h2{font-size:21px;margin-bottom:6px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .muted{color:#6b7280;font-size:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 12px;border:1.5px solid #d1d5db;border-radius:12px;font-size:15px;font-family:inherit;background:#fff}
+  .split{display:grid;grid-template-columns:1fr 110px;gap:8px}
+  .btn{display:inline-block;background:#ea580c;color:#fff;border:none;border-radius:999px;padding:13px 28px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
+  .btn:hover{background:#c2410c}
+  .btn.ghost{background:#fff;color:#ea580c;border:1.5px solid #ea580c}
+  .deal{border:2px solid #fed7aa;border-radius:16px;padding:18px;margin-top:14px;background:#fff}
+  .deal.winner{border-color:#16a34a;box-shadow:0 0 0 3px #bbf7d0}
+  .deal h3{font-size:18px}
+  .winner-tag{display:inline-block;background:#16a34a;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;margin-left:8px}
+  .big-num{font-size:46px;font-weight:800;line-height:1.05;color:#ea580c}
+  .verdict{display:inline-block;border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;margin-top:8px}
+  .verdict.great{background:#dcfce7;color:#166534}
+  .verdict.good{background:#dbeafe;color:#1e40af}
+  .verdict.ok{background:#fef9c3;color:#854d0e}
+  .verdict.bad{background:#fee2e2;color:#991b1b}
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+  .stat{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px;text-align:center}
+  .stat .v{font-size:23px;font-weight:800}
+  .stat .l{font-size:13px;color:#6b7280;margin-top:2px}
+  .bar-track{background:#e5e7eb;border-radius:999px;height:14px;overflow:hidden;margin-top:6px}
+  .bar-fill{height:100%;border-radius:999px;background:#ea580c}
+  .bar-fill.claimed{background:#9ca3af}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+  th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #e5e7eb}
+  th{color:#6b7280;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+  a{color:#ea580c}
+  .hero-img{width:100%;max-width:760px;border-radius:16px;margin:20px auto 0;display:block}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+  .step{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:16px}
+  .step b{display:block;font-size:16px;margin-bottom:4px}
+  .traps li,.tips li{margin:6px 0 6px 18px}
+  .faq details{background:#fff;border:1px solid #fed7aa;border-radius:12px;padding:14px 16px;margin-top:10px}
+  .faq summary{font-weight:700;cursor:pointer}
+  .faq p{margin-top:8px;color:#374151}
+  .hashtags{text-align:center;color:#9ca3af;font-size:13.5px;margin-top:22px}
+  footer{text-align:center;color:#6b7280;font-size:13.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Cyber Monday Deal Reality Checker</h1>
+  <p>Is this actually a good deal? Enter the prices — we'll work out what you really pay after the coupon, shipping, sales tax and cashback. The claimed discount is rarely the real one.</p>
+</header>
+<div class="wrap">
+
+  <img class="hero-img" src="images/hero-deal-checker.png" alt="Illustration of a laptop showing a Black Friday sale with a small shopping cart in front" width="760" height="420">
+
+  <div class="card">
+    <h2>Your deal</h2>
+    <div style="max-width:260px">
+      <label for="currency">Currency</label>
+      <select id="currency">
+        <option value="$" selected>US Dollar ($)</option>
+        <option value="€">Euro (€)</option>
+        <option value="£">British Pound (£)</option>
+        <option value="Rs">Pakistani Rupee (Rs)</option>
+        <option value="₹">Indian Rupee (₹)</option>
+      </select>
+    </div>
+
+    <div id="deal-a" class="deal">
+      <h3>🛒 Deal A</h3>
+      <div class="grid2" style="margin-top:12px">
+        <div>
+          <label for="a-name">Product name (optional)</label>
+          <input type="text" id="a-name" placeholder="e.g. Nintendo Switch" value="Nintendo Switch">
+        </div>
+        <div>
+          <label for="a-qty">Quantity (for price per unit)</label>
+          <input type="number" id="a-qty" min="1" max="1000" value="1">
+        </div>
+        <div>
+          <label for="a-orig">Original price (the "was" price)</label>
+          <input type="number" id="a-orig" min="0" step="0.01" value="349.99">
+        </div>
+        <div>
+          <label for="a-sell">Current selling price</label>
+          <input type="number" id="a-sell" min="0" step="0.01" value="299.99">
+        </div>
+        <div>
+          <label for="a-coupon">Coupon discount</label>
+          <div class="split">
+            <input type="number" id="a-coupon" min="0" step="0.01" value="20">
+            <select id="a-coupon-type"><option value="$" selected>$ off</option><option value="%">% off</option></select>
+          </div>
+        </div>
+        <div>
+          <label for="a-ship">Shipping cost (0 if free)</label>
+          <input type="number" id="a-ship" min="0" step="0.01" value="0">
+        </div>
+        <div>
+          <label for="a-tax">Sales tax rate (%)</label>
+          <input type="number" id="a-tax" min="0" max="30" step="0.1" value="8">
+        </div>
+        <div>
+          <label for="a-cash">Cashback or reward</label>
+          <div class="split">
+            <input type="number" id="a-cash" min="0" step="0.01" value="0">
+            <select id="a-cash-type"><option value="$" selected>$ back</option><option value="%">% back</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn ghost" id="compare-btn" type="button">+ Compare a second deal</button>
+
+    <div id="deal-b" class="deal" style="display:none">
+      <h3>🛒 Deal B</h3>
+      <div class="grid2" style="margin-top:12px">
+        <div>
+          <label for="b-name">Product name (optional)</label>
+          <input type="text" id="b-name" placeholder="e.g. Nintendo Switch at Walmart" value="Same item at another store">
+        </div>
+        <div>
+          <label for="b-qty">Quantity (for price per unit)</label>
+          <input type="number" id="b-qty" min="1" max="1000" value="1">
+        </div>
+        <div>
+          <label for="b-orig">Original price (the "was" price)</label>
+          <input type="number" id="b-orig" min="0" step="0.01" value="349.99">
+        </div>
+        <div>
+          <label for="b-sell">Current selling price</label>
+          <input type="number" id="b-sell" min="0" step="0.01" value="289.99">
+        </div>
+        <div>
+          <label for="b-coupon">Coupon discount</label>
+          <div class="split">
+            <input type="number" id="b-coupon" min="0" step="0.01" value="0">
+            <select id="b-coupon-type"><option value="$" selected>$ off</option><option value="%">% off</option></select>
+          </div>
+        </div>
+        <div>
+          <label for="b-ship">Shipping cost (0 if free)</label>
+          <input type="number" id="b-ship" min="0" step="0.01" value="9.99">
+        </div>
+        <div>
+          <label for="b-tax">Sales tax rate (%)</label>
+          <input type="number" id="b-tax" min="0" max="30" step="0.1" value="8">
+        </div>
+        <div>
+          <label for="b-cash">Cashback or reward</label>
+          <div class="split">
+            <input type="number" id="b-cash" min="0" step="0.01" value="0">
+            <select id="b-cash-type"><option value="$" selected>$ back</option><option value="%">% back</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" id="calc-btn" type="button">Is it actually a good deal?</button>
+  </div>
+
+  <div class="card" id="results" style="display:none">
+    <h2>Your real price</h2>
+    <div id="compare-line" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 16px;margin-top:10px;font-weight:700"></div>
+    <div id="result-a"></div>
+    <div id="result-b" style="display:none"></div>
+    <h3 style="margin-top:22px">Claimed discount vs real savings</h3>
+    <p class="muted">The store's "50% OFF" is almost always the price before tax, shipping and the coupon's fine print. Here is what the numbers actually say.</p>
+    <div id="compare-bars"></div>
+    <p class="muted" style="margin-top:12px">How we work it out: coupon comes off the selling price first, then sales tax is charged on that discounted price (how most US states do it — shipping is usually not taxed), then shipping is added, then cashback comes off. Cashback that only arrives as store credit is counted here at full value — in real life it is worth less than cash.</p>
+  </div>
+
+  <div class="card">
+    <h2>Was the "was" price even real?</h2>
+    <p style="margin-top:6px">The whole deal rests on the original price. Stores sometimes raise the "was" price right before a sale, so the discount looks bigger than it is. Three quick checks:</p>
+    <ul class="tips">
+      <li><b>Check the price history.</b> On Amazon, paste the product link into <a href="https://keepa.com/" target="_blank" rel="noopener">Keepa</a> or <a href="https://camelcamelcamel.com/" target="_blank" rel="noopener">CamelCamelCamel</a> — they show what the item actually sold for over the past months. If the "was" price only existed for a week, it was not a real price.</li>
+      <li><b>Search the same item elsewhere.</b> If three other stores sell it at the "sale" price all year round, that is the normal price, not a deal.</li>
+      <li><b>Check the model number.</b> Sale versions of TVs and laptops are sometimes slightly different models made for the sale — same name, cheaper parts. Compare the exact model number, not just the name.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Deal traps that eat your savings</h2>
+    <ul class="traps">
+      <li><b>Shipping that isn't free.</b> A $20 discount disappears fast with $15 shipping. This calculator adds it back in.</li>
+      <li><b>Cashback in store credit.</b> "Get $30 back" often means $30 of credit you can only spend at the same store. Real cash back is worth more.</li>
+      <li><b>Coupons with a minimum spend.</b> "$25 off $100" only helps if you were already spending $100 — buying extra things to reach the minimum is not saving money.</li>
+      <li><b>Tax on the full price.</b> A few states charge tax on the price before the coupon. If your state does, the real price is a little higher than this calculator shows.</li>
+      <li><b>The countdown timer.</b> "Ends in 2 hours!" is usually a script that restarts. If the deal is real, it will usually still be there tomorrow — check the price history first.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Enter the prices</b>Original price, sale price, coupon, shipping, sales tax and cashback — for one deal, or two side by side.</div>
+      <div class="step"><b>2. We do the real maths</b>Coupon off first, tax on the discounted price, shipping added, cashback taken off. That is the number that leaves your account.</div>
+      <div class="step"><b>3. See the verdict</b>Claimed discount vs real savings, price per unit, and a plain verdict: great deal, good deal, or not a deal at all.</div>
+    </div>
+  </div>
+
+  <div class="card faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Why is the real discount smaller than the claimed discount?</summary><p>Because the claimed discount only looks at two numbers: the "was" price and the sale price. It ignores shipping, sales tax and the coupon's conditions. Once those are added, a "50% off" deal often turns into 25–30% off — still good, but not what the banner promised.</p></details>
+    <details><summary>How is sales tax worked out here?</summary><p>Tax is charged on the discounted price (selling price minus coupon), which is how most US states do it. Shipping is usually not taxed, so we do not tax it. A few states tax the price before coupons — if yours does, the real total will be slightly higher.</p></details>
+    <details><summary>What counts as cashback?</summary><p>Money you get back after the purchase: credit-card cashback, a rebate, or a store reward. Enter it as an amount or a percentage of the discounted price. Remember that cashback paid as store credit is worth less than cash in your bank.</p></details>
+    <details><summary>Does this work for Black Friday and Prime Day too?</summary><p>Yes — the maths is the same for any sale. The same traps appear at every big sale: inflated "was" prices, shipping that eats the discount, and cashback that is really store credit.</p></details>
+    <details><summary>What is price per unit?</summary><p>The real final price divided by how many items you get. Useful for multipacks and bundles: a "3 for $30" deal is $10 each, but after tax and shipping it might be $12 each — compare that with the single-item price.</p></details>
+    <details><summary>What if the deal costs MORE than the original price?</summary><p>It happens — usually when shipping is high and the "original price" was already the everyday price. The calculator will say so plainly: not a deal at all.</p></details>
+  </div>
+
+  <p class="hashtags">#CyberMonday #BlackFriday #Deals #Shopping #SaveMoney #DealChecker</p>
+  <footer>
+    Estimates only — prices change, and tax rules differ by state and country. Always check the final total at checkout before you buy. Made as a free tool at <a href="https://tool.maliksubhan.top/">tool.maliksubhan.top</a>.
+  </footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var curEl = document.getElementById("currency");
+  var compareBtn = document.getElementById("compare-btn");
+  var dealB = document.getElementById("deal-b");
+  var resultsEl = document.getElementById("results");
+  var comparing = false;
+
+  function cur(){ return curEl.value; }
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function money(x){
+    if (!isFinite(x)) return "—";
+    var neg = x < 0;
+    var s = (neg ? "-" : "") + cur() + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    return s;
+  }
+  function pct(x){ return (Math.round(x * 10) / 10) + "%"; }
+
+  function deal(p){
+    var orig = num(p + "-orig"), sell = num(p + "-sell");
+    var couponRaw = num(p + "-coupon");
+    var couponType = document.getElementById(p + "-coupon-type").value;
+    var coupon = couponType === "%" ? sell * couponRaw / 100 : couponRaw;
+    coupon = Math.min(coupon, sell);
+    var discounted = Math.max(0, sell - coupon);
+    var tax = discounted * num(p + "-tax") / 100;
+    var ship = num(p + "-ship");
+    var cashRaw = num(p + "-cash");
+    var cashType = document.getElementById(p + "-cash-type").value;
+    var cash = cashType === "%" ? discounted * cashRaw / 100 : cashRaw;
+    var final = discounted + tax + ship - cash;
+    if (final < 0) final = 0;
+    var qty = Math.max(1, num(p + "-qty") || 1);
+    var savings = orig - final;
+    var claimedPct = orig > 0 ? (orig - sell) / orig * 100 : 0;
+    var realPct = orig > 0 ? savings / orig * 100 : 0;
+    var perUnit = final / qty;
+    var name = document.getElementById(p + "-name").value.trim() || ("Deal " + p.toUpperCase());
+    return {orig: orig, sell: sell, coupon: coupon, discounted: discounted, tax: tax, ship: ship, cash: cash, final: final, qty: qty, savings: savings, claimedPct: claimedPct, realPct: realPct, perUnit: perUnit, name: name};
+  }
+
+  function verdict(d){
+    if (d.orig <= 0) return {cls: "ok", text: "ℹ️ Enter the original price to judge this deal"};
+    if (d.realPct < 0) return {cls: "bad", text: "🚫 Not a deal at all — you pay more than the original price"};
+    if (d.realPct >= 40) return {cls: "great", text: "🔥 Genuinely great deal"};
+    if (d.realPct >= 25) return {cls: "good", text: "👍 Good deal"};
+    if (d.realPct >= 10) return {cls: "ok", text: "😐 Okay — not special"};
+    return {cls: "bad", text: "😕 Barely a deal"};
+  }
+
+  function renderDeal(d, letter, isWinner){
+    var v = verdict(d);
+    var html = '<div class="deal' + (isWinner ? ' winner' : '') + '" style="margin-top:14px">' +
+      '<h3>' + escapeHtml(d.name) + (isWinner ? '<span class="winner-tag">🏆 Better deal</span>' : '') + '</h3>' +
+      '<div style="text-align:center;padding:10px 0 4px"><div class="big-num">' + money(d.final) + '</div>' +
+      '<div class="muted">real final price — what actually leaves your account</div>' +
+      '<span class="verdict ' + v.cls + '">' + v.text + '</span></div>' +
+      '<div class="stat-row">' +
+      '<div class="stat"><div class="v">' + money(d.savings) + '</div><div class="l">You actually save vs the original price</div></div>' +
+      '<div class="stat"><div class="v">' + pct(d.realPct) + '</div><div class="l">Real savings (claimed: ' + pct(d.claimedPct) + ')</div></div>' +
+      '<div class="stat"><div class="v">' + money(d.perUnit) + '</div><div class="l">Price per unit (' + d.qty + ' item' + (d.qty > 1 ? 's' : '') + ')</div></div>' +
+      '<div class="stat"><div class="v">' + money(d.discounted) + '</div><div class="l">Sale price after coupon, before tax &amp; shipping</div></div>' +
+      '</div>' +
+      '<table><tbody>' +
+      '<tr><td>Sale price</td><td style="text-align:right">' + money(d.sell) + '</td></tr>' +
+      '<tr><td>Coupon discount</td><td style="text-align:right">− ' + money(d.coupon) + '</td></tr>' +
+      '<tr><td>Sales tax</td><td style="text-align:right">+ ' + money(d.tax) + '</td></tr>' +
+      '<tr><td>Shipping</td><td style="text-align:right">+ ' + money(d.ship) + '</td></tr>' +
+      '<tr><td>Cashback / reward</td><td style="text-align:right">− ' + money(d.cash) + '</td></tr>' +
+      '<tr><td><b>Real final price</b></td><td style="text-align:right"><b>' + money(d.final) + '</b></td></tr>' +
+      '</tbody></table></div>';
+    return html;
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function calc(){
+    var a = deal("a");
+    var b = comparing ? deal("b") : null;
+    resultsEl.style.display = "";
+
+    var winner = null;
+    if (b){
+      winner = a.final <= b.final ? "a" : "b";
+      var diff = Math.abs(a.final - b.final);
+      var line = document.getElementById("compare-line");
+      line.style.display = "";
+      line.textContent = diff < 0.01
+        ? "Both deals cost exactly the same — pick the one with the better return policy."
+        : (winner === "a" ? a.name : b.name) + " wins — " + money(diff) + " cheaper in real terms.";
+    } else {
+      document.getElementById("compare-line").style.display = "none";
+    }
+
+    document.getElementById("result-a").innerHTML = renderDeal(a, "a", b && winner === "a");
+    var rb = document.getElementById("result-b");
+    if (b){ rb.style.display = ""; rb.innerHTML = renderDeal(b, "b", winner === "b"); }
+    else { rb.style.display = "none"; rb.innerHTML = ""; }
+
+    function bars(d, label){
+      var claim = Math.max(0, Math.min(100, d.claimedPct));
+      var real = Math.max(0, Math.min(100, d.realPct));
+      return '<h3 style="margin-top:16px">' + escapeHtml(label) + '</h3>' +
+        '<div style="font-size:14px">Claimed discount — ' + pct(d.claimedPct) + '<div class="bar-track"><div class="bar-fill claimed" style="width:' + claim + '%"></div></div></div>' +
+        '<div style="font-size:14px;margin-top:8px">Real savings — ' + pct(d.realPct) + '<div class="bar-track"><div class="bar-fill" style="width:' + real + '%"></div></div></div>';
+    }
+    var html = bars(a, a.name);
+    if (b) html += bars(b, b.name);
+    document.getElementById("compare-bars").innerHTML = html;
+    resultsEl.scrollIntoView({behavior: "smooth", block: "start"});
+  }
+
+  compareBtn.addEventListener("click", function(){
+    comparing = !comparing;
+    dealB.style.display = comparing ? "" : "none";
+    compareBtn.textContent = comparing ? "− Remove the second deal" : "+ Compare a second deal";
+    if (comparing) calc();
+    else { document.getElementById("result-b").style.display = "none"; document.getElementById("compare-line").style.display = "none"; calc(); }
+  });
+  document.getElementById("calc-btn").addEventListener("click", calc);
+  curEl.addEventListener("change", calc);
+  document.querySelectorAll("input, select").forEach(function(el){
+    el.addEventListener("input", function(){
+      if (resultsEl.style.display !== "none") calc();
+    });
+  });
+})();
+</script>
+</body>
+</html>
