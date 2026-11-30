@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cold Weather Battery Runtime Calculator</title>
+<meta name="description" content="How long will your battery last at -10°C or 14°F? Enter your power station size, battery type (LiFePO4, lithium-ion or lead-acid), the outside temperature and your appliances — get the real cold-weather runtime, plus charging warnings.">
+<meta name="keywords" content="cold weather battery runtime calculator, power station cold weather, LiFePO4 cold temperature capacity, battery capacity loss winter, how long will my battery last in cold, lithium battery charging below freezing, portable power station winter camping">
+<meta property="og:title" content="Cold Weather Battery Runtime Calculator">
+<meta property="og:description" content="How long will your battery last at -10°C? Cold-weather runtime for LiFePO4, lithium-ion and lead-acid batteries — plus the charging warnings that matter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.maliksubhan.top/cold-weather-battery-runtime-calculator/">
+<meta property="og:image" content="https://tool.maliksubhan.top/og-cold-battery.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cold Weather Battery Runtime Calculator">
+<meta name="twitter:description" content="Cold-weather runtime for your power station: capacity loss by temperature, charging warnings, and how many hours you really get.">
+<meta name="twitter:image" content="https://tool.maliksubhan.top/og-cold-battery.png">
+<link rel="canonical" href="https://tool.maliksubhan.top/cold-weather-battery-runtime-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cold Weather Battery Runtime Calculator","url":"https://tool.maliksubhan.top/cold-weather-battery-runtime-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimates how long a portable battery or power station will run appliances in cold weather, by battery chemistry and temperature, with charging-temperature warnings. Estimates only; always check your battery's manual."}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BD70WD6GVM');
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f0f7ff;color:#1f2937;line-height:1.6}
+  .hero{background:linear-gradient(135deg,#1e40af 0%,#0ea5e9 55%,#67e8f9 100%);color:#fff;padding:44px 20px 36px;text-align:center}
+  .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:800;max-width:820px;margin:0 auto 12px}
+  .hero p{font-size:clamp(16px,2.4vw,19px);opacity:.97;max-width:760px;margin:0 auto}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+  .card{background:#fff;border:1px solid #bfdbfe;border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card h2{font-size:21px;margin-bottom:6px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .muted{color:#6b7280;font-size:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  input[type=number],select{width:100%;padding:11px 12px;border:1.5px solid #d1d5db;border-radius:12px;font-size:15px;font-family:inherit;background:#fff}
+  input[type=range]{width:100%}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{border:1.5px solid #d1d5db;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .chip.on{background:#1e40af;color:#fff;border-color:#1e40af;font-weight:700}
+  .temp-read{font-size:26px;font-weight:800;color:#1e40af}
+  .appliances{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:10px}
+  .app{border:1.5px solid #d1d5db;border-radius:12px;padding:11px 13px;cursor:pointer;display:flex;gap:9px;align-items:flex-start;background:#fff}
+  .app.on{border-color:#1e40af;background:#eff6ff}
+  .app input{margin-top:3px}
+  .app b{display:block;font-size:14.5px}
+  .app span{color:#6b7280;font-size:13px}
+  .btn{display:inline-block;background:#1e40af;color:#fff;border:none;border-radius:999px;padding:13px 28px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
+  .btn:hover{background:#1e3a8a}
+  .big-num{font-size:52px;font-weight:800;line-height:1.05;color:#1e40af}
+  .big-num small{font-size:22px;font-weight:700}
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+  .stat{background:#f0f7ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;text-align:center}
+  .stat .v{font-size:26px;font-weight:800}
+  .stat .l{font-size:13.5px;color:#6b7280;margin-top:2px}
+  .bar-row{display:grid;grid-template-columns:64px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+  .bar-track{background:#e5e7eb;border-radius:999px;height:16px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:#0ea5e9}
+  .bar-fill.you{background:#1e40af}
+  .warn{border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+  .warn.red{background:#fef2f2;border:1px solid #fca5a5}
+  .warn.amber{background:#fffbeb;border:1px solid #fde68a}
+  .warn.green{background:#f0fdf4;border:1px solid #bbf7d0}
+  .warn b{display:block;font-size:16px;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+  th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #e5e7eb}
+  th{color:#6b7280;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+  a{color:#1e40af}
+  .hero-img{width:100%;max-width:760px;border-radius:16px;margin:20px auto 0;display:block}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+  .step{background:#f0f7ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px}
+  .step b{display:block;font-size:16px;margin-bottom:4px}
+  .tips li{margin:6px 0 6px 18px}
+  .faq details{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin-top:10px}
+  .faq summary{font-weight:700;cursor:pointer}
+  .faq p{margin-top:8px;color:#374151}
+  .hashtags{text-align:center;color:#9ca3af;font-size:13.5px;margin-top:22px}
+  footer{text-align:center;color:#6b7280;font-size:13.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Cold Weather Battery Runtime Calculator</h1>
+  <p>How long will my battery last at -10°C or 14°F? Enter your battery, the outside temperature and your appliances — and find out before the cold finds out for you.</p>
+</header>
+<div class="wrap">
+
+  <img class="hero-img" src="images/hero-cold-battery.png" alt="Illustration of a portable power station on a snowy campsite table" width="760" height="420">
+
+  <div class="card">
+    <h2>Your battery and the cold</h2>
+    <div class="grid2">
+      <div>
+        <label for="wh">Battery capacity (watt-hours, Wh)</label>
+        <input type="number" id="wh" min="50" max="100000" step="50" value="1000">
+        <div class="presets" id="wh-presets">
+          <button class="chip" type="button" data-wh="500">500 Wh</button>
+          <button class="chip on" type="button" data-wh="1000">1,000 Wh</button>
+          <button class="chip" type="button" data-wh="1500">1,500 Wh</button>
+          <button class="chip" type="button" data-wh="2000">2,000 Wh</button>
+        </div>
+        <p class="muted" style="margin-top:8px">Found on the battery label or the power station's specs — e.g. EcoFlow Delta 2 is 1,024 Wh, Jackery 1000 is 1,002 Wh.</p>
+      </div>
+      <div>
+        <label for="chem">Battery type</label>
+        <select id="chem">
+          <option value="lifepo4" selected>LiFePO4 — most modern power stations</option>
+          <option value="liion">Lithium-ion (NMC) — older stations, e-bikes</option>
+          <option value="leadacid">Lead-acid (AGM) — older / budget setups</option>
+        </select>
+        <p class="muted" style="margin-top:8px">The chemistry decides how much capacity the cold takes — and whether you may charge at all below freezing.</p>
+      </div>
+    </div>
+    <div style="margin-top:18px">
+      <label for="temp">Outside temperature</label>
+      <input type="range" id="temp" min="-30" max="25" step="1" value="-10">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+        <span class="temp-read"><span id="temp-c">-10</span>°C · <span id="temp-f">14</span>°F</span>
+        <span class="muted">Drag the slider, or type: <input type="number" id="temp-num" min="-30" max="25" value="-10" style="width:80px;display:inline-block"> °C</span>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <label for="usable">Usable capacity (%)</label>
+        <input type="number" id="usable" min="50" max="100" value="85">
+        <p class="muted" style="margin-top:6px">Most stations let you use about 85% before they shut off to protect the battery.</p>
+      </div>
+      <div>
+        <label for="idle">Station idle draw (W) — power used just by being on</label>
+        <input type="number" id="idle" min="0" max="100" value="10">
+        <p class="muted" style="margin-top:6px">Inverters use 5–15 W even with nothing plugged in. Default 10 W.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What are you running?</h2>
+    <p class="muted">Tap the appliances you will use. Watts are typical averages — check your appliance's label if you want an exact number.</p>
+    <div class="appliances" id="appliances"></div>
+    <div style="margin-top:14px">
+      <label for="custom-w">Extra load (W) — anything not listed</label>
+      <input type="number" id="custom-w" min="0" max="5000" value="0">
+    </div>
+    <button class="btn" id="calc-btn" type="button">How long will it last?</button>
+  </div>
+
+  <div class="card" id="results" style="display:none">
+    <h2>Your cold-weather runtime</h2>
+    <div style="text-align:center;padding:8px 0">
+      <div class="big-num"><span id="r-hours">–</span> <small id="r-hours-unit">hours</small></div>
+      <p class="muted" id="r-sub"></p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="v" id="r-warm">–</div><div class="l">Same load at 25°C (warm)</div></div>
+      <div class="stat"><div class="v" id="r-lost">–</div><div class="l">Lost to the cold</div></div>
+      <div class="stat"><div class="v" id="r-effective">–</div><div class="l" id="r-effective-lbl">Effective battery size</div></div>
+    </div>
+    <h3 style="margin-top:22px">How much capacity the cold takes — <span id="chart-chem">LiFePO4</span></h3>
+    <p class="muted">Usable capacity left at each temperature, as a share of the 25°C rating. Your temperature is highlighted.</p>
+    <div id="derate-bars" style="margin-top:10px"></div>
+    <p class="muted" style="margin-top:8px">Typical values from published datasheets and tests — your exact battery may differ a little. Always check its manual.</p>
+    <div id="charge-warnings"></div>
+    <h3 style="margin-top:22px">Each appliance on its own, at this temperature</h3>
+    <table>
+      <thead><tr><th>Appliance</th><th>Load</th><th>Runs for</th></tr></thead>
+      <tbody id="per-app-rows"></tbody>
+    </table>
+    <p class="muted" style="margin-top:10px">Formula: runtime = battery Wh × usable % × cold factor ÷ (load ÷ 88% inverter efficiency + idle draw). The cold factor is the share of capacity left at your temperature.</p>
+  </div>
+
+  <div class="card">
+    <h2>Keep your battery warm — 5 tips that actually help</h2>
+    <img class="hero-img" src="images/warm-battery.png" alt="Illustration of a battery kept warm inside an insulated box" width="760" height="300" style="max-width:560px">
+    <ul class="tips">
+      <li><b>Keep it inside.</b> A battery in a tent, vehicle or insulated box stays several degrees warmer than one left out in the open — and every degree gives capacity back.</li>
+      <li><b>Warm it before you charge.</b> Bring the battery somewhere warm first. Never force a charge into a frozen lithium battery — the damage is permanent.</li>
+      <li><b>Charge at midday.</b> The battery is warmest in the afternoon, and that is when your solar panels make the most power anyway.</li>
+      <li><b>Insulate, don't heat with flame.</b> A cooler box, a blanket or a foam sleeve works. Never put a battery near an open flame or a stove.</li>
+      <li><b>Consider a heated battery.</b> Some LiFePO4 packs have built-in heating that warms the cells before charging starts — worth it if you camp in winter often.</li>
+    </ul>
+    <p style="margin-top:12px">For the full picture — surge check, station comparison and solar charging time — see the <a href="/power-station-calculator/">Power Station Calculator</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Tell us the battery</b>Capacity in watt-hours and the chemistry — LiFePO4, lithium-ion or lead-acid. Each one loses a different share of its capacity in the cold.</div>
+      <div class="step"><b>2. Tell us the cold</b>Set the outside temperature. We look up how much usable capacity that chemistry keeps at that temperature, from published datasheet figures.</div>
+      <div class="step"><b>3. Pick your load</b>Choose the appliances you will run. We work out the runtime at that temperature — and how many hours the cold costs you versus a warm day.</div>
+    </div>
+  </div>
+
+  <div class="card faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Why does cold reduce battery capacity?</summary><p>Cold slows the chemical reactions inside the battery and makes the electrolyte thicker, so ions move slower and internal resistance rises. The voltage sags sooner under load, and the battery hits its low-voltage cutoff earlier — with energy still inside that it cannot deliver until it warms up.</p></details>
+    <details><summary>Can I charge my LiFePO4 battery below freezing?</summary><p>No — not a standard one. Below 0°C the lithium ions cannot enter the graphite anode fast enough and plate out as metallic lithium instead. That permanently reduces capacity and can grow needle-like dendrites that risk an internal short. A good battery management system (BMS) simply refuses to charge until the cells warm above freezing.</p></details>
+    <details><summary>Will the lost capacity come back when the battery warms up?</summary><p>Yes — the discharge loss is temporary. Warm the battery back to room temperature and the full capacity returns. But damage from charging below freezing is permanent and never comes back.</p></details>
+    <details><summary>Do solar panels work in snow and cold?</summary><p>Yes — panels actually work slightly better in cold weather, because cold raises their voltage. The problem is snow covering them, and the battery refusing to take the charge while it is below freezing. Clear the snow, warm the battery first, then let the panels work.</p></details>
+    <details><summary>Which battery type is best for cold weather?</summary><p>LiFePO4 is the best all-rounder: it keeps the most capacity down to about -20°C and is the safest chemistry. Lithium-ion (NMC) is close behind. Lead-acid loses the most capacity in the cold, but it is the only one of the three that can still be charged below freezing — slowly, and never while frozen.</p></details>
+    <details><summary>Can a lead-acid battery freeze?</summary><p>Yes — and this is the one to watch. As a lead-acid battery discharges, its acid gets weaker and closer to water, so it freezes at a warmer temperature. A fully charged one freezes only around -50°C, but a flat one can freeze near -7°C. Never charge a frozen battery; let it thaw first.</p></details>
+  </div>
+
+  <div class="card" style="background:#fef2f2;border-color:#fca5a5">
+    <h2>⚠️ Estimates only — and one hard rule</h2>
+    <p style="margin-top:8px">These are planning estimates from typical published figures — your exact battery, its age and its load will shift the numbers. Always check your battery's manual for its real temperature limits. And the hard rule: <b>never charge a lithium battery below 0°C, and never charge any frozen battery.</b></p>
+  </div>
+
+  <p class="hashtags">#ColdWeather #PowerStation #LiFePO4 #WinterCamping #BatteryLife #SolarPower</p>
+  <footer>
+    Sources: <a href="https://overlandsetup.com/guides/winter-camping-power-guide/" target="_blank" rel="noopener">Overland Setup winter camping power guide</a> · <a href="https://solarposition.org/learn/batteries-in-cold-weather/" target="_blank" rel="noopener">SolarPosition — batteries in cold weather</a> · <a href="https://www.wiltsonenergy.com/newsinfo24.html" target="_blank" rel="noopener">Wiltson Energy low-temperature guide</a>. Wattages are typical published averages. Made as a free tool at <a href="https://tool.maliksubhan.top/">tool.maliksubhan.top</a>.
+  </footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  // Usable capacity left (fraction of the 25 C rating) at each temperature.
+  // Typical published datasheet/test values; conservative mid-points.
+  var DERATE = {
+    lifepo4:   [[25,1.00],[10,0.95],[0,0.85],[-10,0.75],[-20,0.60],[-30,0.45]],
+    liion:     [[25,1.00],[10,0.93],[0,0.88],[-10,0.75],[-20,0.55],[-30,0.35]],
+    leadacid:  [[25,1.00],[10,0.90],[0,0.80],[-10,0.65],[-20,0.50],[-30,0.30]]
+  };
+  var CHEM_NAMES = {lifepo4:"LiFePO4", liion:"Lithium-ion (NMC)", leadacid:"Lead-acid (AGM)"};
+  var CHARGE = {
+    lifepo4:   {min:0,  floor:-20, name:"LiFePO4"},
+    liion:     {min:0,  floor:-20, name:"Lithium-ion"},
+    leadacid:  {min:null, floor:-30, name:"Lead-acid"}
+  };
+  var APPS = [
+    {id:"fridge", name:"Fridge (mini / camping)", watts:60, note:"average, compressor cycles"},
+    {id:"tv", name:"LED TV", watts:100, note:"32–43 inch"},
+    {id:"laptop", name:"Laptop", watts:60, note:"charging + use"},
+    {id:"phone", name:"Phone charger", watts:10, note:"USB charging"},
+    {id:"light", name:"LED light", watts:9, note:"one bright bulb"},
+    {id:"blanket", name:"Electric blanket", watts:100, note:"low setting"},
+    {id:"fan", name:"Fan", watts:50, note:"small fan"},
+    {id:"cpap", name:"CPAP machine", watts:40, note:"without humidifier"},
+    {id:"router", name:"Wi-Fi router", watts:15, note:"always on"},
+    {id:"heater", name:"Space heater", watts:1500, note:"small heater"},
+    {id:"kettle", name:"Electric kettle", watts:1500, note:"boiling water"},
+    {id:"microwave", name:"Microwave", watts:1500, note:"running"},
+    {id:"coffee", name:"Coffee maker", watts:1000, note:"brewing"}
+  ];
+  var EFF = 0.88;
+
+  var whEl = document.getElementById("wh"),
+      chemEl = document.getElementById("chem"),
+      tempEl = document.getElementById("temp"),
+      tempNumEl = document.getElementById("temp-num"),
+      tempCEl = document.getElementById("temp-c"),
+      tempFEl = document.getElementById("temp-f"),
+      usableEl = document.getElementById("usable"),
+      idleEl = document.getElementById("idle"),
+      customEl = document.getElementById("custom-w"),
+      appWrap = document.getElementById("appliances"),
+      resultsEl = document.getElementById("results");
+
+  APPS.forEach(function(a){
+    var lab = document.createElement("label");
+    lab.className = "app";
+    lab.innerHTML = '<input type="checkbox" value="' + a.id + '"' + (a.id === "fridge" || a.id === "phone" || a.id === "light" ? " checked" : "") + '><span><b>' + a.name + '</b><span>' + a.watts + ' W · ' + a.note + '</span></span>';
+    lab.querySelector("input").addEventListener("change", function(){ lab.classList.toggle("on", this.checked); calc(); });
+    if (lab.querySelector("input").checked) lab.classList.add("on");
+    appWrap.appendChild(lab);
+  });
+
+  function derate(chem, t){
+    var pts = DERATE[chem];
+    if (t >= 25) return 1.0;
+    if (t <= -30) return pts[pts.length - 1][1];
+    for (var i = 0; i < pts.length - 1; i++){
+      var t1 = pts[i][0], v1 = pts[i][1], t2 = pts[i+1][0], v2 = pts[i+1][1];
+      if (t <= t1 && t >= t2){
+        return v1 + (v2 - v1) * (t1 - t) / (t1 - t2);
+      }
+    }
+    return 1.0;
+  }
+  function fmtHours(h){
+    if (!isFinite(h) || h <= 0) return "—";
+    if (h < 1) return Math.round(h * 60) + " min";
+    if (h < 24) return (Math.round(h * 10) / 10) + " hours";
+    var d = Math.floor(h / 24), r = h - d * 24;
+    return d + " day" + (d > 1 ? "s" : "") + (r >= 0.5 ? " " + (Math.round(r * 10) / 10) + " hours" : "");
+  }
+  function fmtHoursShort(h){
+    if (!isFinite(h) || h <= 0) return "—";
+    if (h < 1) return Math.round(h * 60) + " min";
+    return (Math.round(h * 10) / 10) + " h";
+  }
+  function runtimeHours(wh, usable, factor, loadW, idleW){
+    var effWh = wh * (usable / 100) * factor;
+    var draw = loadW / EFF + idleW;
+    if (draw <= 0) return Infinity;
+    return effWh / draw;
+  }
+
+  function calc(){
+    var wh = parseFloat(whEl.value) || 0,
+        chem = chemEl.value,
+        temp = parseFloat(tempEl.value),
+        usable = parseFloat(usableEl.value) || 85,
+        idle = parseFloat(idleEl.value) || 0,
+        custom = parseFloat(customEl.value) || 0;
+
+    tempCEl.textContent = temp;
+    tempFEl.textContent = Math.round(temp * 9 / 5 + 32);
+    if (parseFloat(tempNumEl.value) !== temp) tempNumEl.value = temp;
+
+    var selected = [];
+    appWrap.querySelectorAll("input:checked").forEach(function(cb){
+      var a = APPS.filter(function(x){ return x.id === cb.value; })[0];
+      if (a) selected.push(a);
+    });
+    var load = selected.reduce(function(s, a){ return s + a.watts; }, 0) + custom;
+
+    var factor = derate(chem, temp);
+    var coldH = runtimeHours(wh, usable, factor, load, idle);
+    var warmH = runtimeHours(wh, usable, 1.0, load, idle);
+    var effWh = Math.round(wh * (usable / 100) * factor);
+
+    resultsEl.style.display = "";
+    document.getElementById("r-hours").textContent = fmtHours(coldH);
+    document.getElementById("r-sub").textContent = load > 0
+      ? "Running " + load + " W of appliances at " + temp + "°C (" + Math.round(temp * 9 / 5 + 32) + "°F) on a " + wh.toLocaleString() + " Wh " + CHEM_NAMES[chem] + " battery."
+      : "Select at least one appliance above to see a runtime.";
+    document.getElementById("r-warm").textContent = fmtHoursShort(warmH);
+    var lostH = warmH - coldH;
+    document.getElementById("r-lost").textContent = (isFinite(lostH) && lostH > 0.05) ? "−" + fmtHoursShort(lostH) + "  (" + Math.round((1 - factor) * 100) + "% capacity)" : "Nothing lost";
+    document.getElementById("r-effective").textContent = effWh.toLocaleString() + " Wh";
+    document.getElementById("r-effective-lbl").textContent = "Effective battery size at " + temp + "°C";
+
+    // Derating chart
+    document.getElementById("chart-chem").textContent = CHEM_NAMES[chem];
+    var temps = [25, 10, 0, -10, -20, -30];
+    document.getElementById("derate-bars").innerHTML = temps.map(function(t){
+      var v = derate(chem, t), you = (t === temp);
+      return '<div class="bar-row"><span>' + (t > 0 ? "+" : "") + t + '°C</span>' +
+        '<div class="bar-track"><div class="bar-fill' + (you ? " you" : "") + '" style="width:' + Math.round(v * 100) + '%"></div></div>' +
+        '<b>' + Math.round(v * 100) + '%' + (you ? " ← you" : "") + '</b></div>';
+    }).join("");
+
+    // Charging warnings
+    var ch = CHARGE[chem], warns = "";
+    if (ch.min !== null && temp < ch.min){
+      warns += '<div class="warn red"><b>⛔ Do NOT charge this battery at ' + temp + '°C.</b>' +
+        'Below 0°C, charging ' + ch.name + ' causes lithium plating — permanent, irreversible damage to the cells. A good BMS will refuse the charge on its own. Warm the battery above 0°C first, then charge it.</div>';
+    } else if (ch.min !== null && temp < 5){
+      warns += '<div class="warn amber"><b>⚠️ Charging is allowed — but go slow.</b>' +
+        'At ' + temp + '°C charging works, but some battery management systems cut off below 5°C, and charging is slower than usual. Keep the battery warm while it charges if you can.</div>';
+    } else if (ch.min !== null){
+      warns += '<div class="warn green"><b>✅ Charging is fine at ' + temp + '°C.</b>' +
+        'Above freezing, ' + ch.name + ' charges normally. Just keep the battery out of extreme heat as well.</div>';
+    } else {
+      if (temp < 0){
+        warns += '<div class="warn amber"><b>⚠️ Lead-acid can charge in the cold — but slowly.</b>' +
+          'Unlike lithium, lead-acid can take a charge below freezing. It charges slower and needs a higher voltage, so give it more time. Never charge a frozen battery — if it is discharged and frozen, let it thaw first.</div>';
+      } else {
+        warns += '<div class="warn green"><b>✅ Charging is fine at ' + temp + '°C.</b>' +
+          'Lead-acid charges normally at this temperature.</div>';
+      }
+    }
+    if (temp <= ch.floor){
+      warns += '<div class="warn amber"><b>⚠️ Near the discharge limit.</b>' +
+        'At ' + temp + '°C you are at or below the usual discharge floor for ' + ch.name + ' (' + ch.floor + '°C). The battery may shut off early even with charge left — keep it as warm as you can.</div>';
+    }
+    if (temp < 5){
+      warns += '<div class="warn amber"><b>☀️ A note on solar: cold helps the panels, not the battery.</b>' +
+        'Solar panels actually work a little better in cold weather. But on a frosty morning your battery may still refuse the charge — warm the battery first, clear any snow off the panels, then let the sun do its work.</div>';
+    }
+    document.getElementById("charge-warnings").innerHTML = warns;
+
+    // Per-appliance table
+    var rows = selected.map(function(a){
+      var h = runtimeHours(wh, usable, factor, a.watts, 0);
+      return "<tr><td>" + a.name + "</td><td>" + a.watts + " W</td><td><b>" + fmtHours(h) + "</b></td></tr>";
+    }).join("");
+    if (custom > 0){
+      var hc = runtimeHours(wh, usable, factor, custom, 0);
+      rows += "<tr><td>Extra load</td><td>" + custom + " W</td><td><b>" + fmtHours(hc) + "</b></td></tr>";
+    }
+    document.getElementById("per-app-rows").innerHTML = rows || "<tr><td colspan='3'>Select an appliance above to see how long it runs on its own.</td></tr>";
+  }
+
+  document.getElementById("calc-btn").addEventListener("click", calc);
+  document.getElementById("wh-presets").addEventListener("click", function(e){
+    var b = e.target.closest("[data-wh]");
+    if (!b) return;
+    whEl.value = b.getAttribute("data-wh");
+    document.querySelectorAll("#wh-presets .chip").forEach(function(c){ c.classList.remove("on"); });
+    b.classList.add("on");
+    calc();
+  });
+  tempEl.addEventListener("input", function(){ tempNumEl.value = tempEl.value; calc(); });
+  tempNumEl.addEventListener("input", function(){
+    var v = Math.max(-30, Math.min(25, parseFloat(tempNumEl.value) || 0));
+    tempEl.value = v; calc();
+  });
+  [whEl, chemEl, usableEl, idleEl, customEl].forEach(function(el){ el.addEventListener("input", calc); el.addEventListener("change", calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
