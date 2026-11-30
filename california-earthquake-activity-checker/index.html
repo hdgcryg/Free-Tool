@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California Earthquake Activity Checker</title>
+<meta name="description" content="How many earthquakes happened near Los Angeles, San Diego or San Francisco today? Live USGS data compared with the recent average for your area. Recorded earthquakes only — this tool never predicts earthquakes.">
+<meta name="keywords" content="california earthquake tracker, earthquakes near me today, los angeles earthquakes today, san francisco earthquakes, california earthquakes last 24 hours, USGS earthquake data, how many earthquakes today">
+<meta property="og:title" content="California Earthquake Activity Checker">
+<meta property="og:description" content="How many earthquakes happened near you today — and is that normal for your area? Live USGS data, compared with the recent average.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.maliksubhan.top/california-earthquake-activity-checker/">
+<meta property="og:image" content="https://tool.maliksubhan.top/og-earthquake.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="California Earthquake Activity Checker">
+<meta name="twitter:description" content="Live USGS earthquake counts for your California city, compared with the recent average. Recorded quakes only — no predictions.">
+<meta name="twitter:image" content="https://tool.maliksubhan.top/og-earthquake.png">
+<link rel="canonical" href="https://tool.maliksubhan.top/california-earthquake-activity-checker/">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"California Earthquake Activity Checker","url":"https://tool.maliksubhan.top/california-earthquake-activity-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Live USGS earthquake counts for California cities, compared with the recent historical average. Shows recorded earthquakes only; it does not predict earthquakes."}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BD70WD6GVM');
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff8f0;color:#1f2937;line-height:1.6}
+  .hero{background:linear-gradient(135deg,#dc2626 0%,#ea580c 55%,#f59e0b 100%);color:#fff;padding:44px 20px 36px;text-align:center}
+  .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:800;max-width:820px;margin:0 auto 12px}
+  .hero p{font-size:clamp(16px,2.4vw,19px);opacity:.96;max-width:760px;margin:0 auto}
+  .hero .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;margin-right:6px;vertical-align:middle;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+  .card{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card h2{font-size:21px;margin-bottom:6px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .muted{color:#6b7280;font-size:14px}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .controls label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .controls select{width:100%;padding:11px 12px;border:1.5px solid #d1d5db;border-radius:999px;font-size:15px;background:#fff;font-family:inherit}
+  .btn{display:inline-block;background:#dc2626;color:#fff;border:none;border-radius:999px;padding:13px 28px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
+  .btn:hover{background:#b91c1c}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+  .stat{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .stat .num{font-size:40px;font-weight:800;line-height:1.1;color:#dc2626}
+  .stat .num.small{font-size:26px}
+  .stat .lbl{font-weight:700;margin-top:6px}
+  .stat .sub{color:#6b7280;font-size:13.5px;margin-top:4px}
+  .verdict{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:16px}
+  .verdict.quiet{background:#ecfdf5;border:1px solid #a7f3d0}
+  .verdict.normal{background:#eff6ff;border:1px solid #bfdbfe}
+  .verdict.busy{background:#fffbeb;border:1px solid #fde68a}
+  .verdict.verybusy{background:#fef2f2;border:1px solid #fecaca}
+  .bars{margin-top:16px}
+  .bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+  .bar-track{background:#f3f4f6;border-radius:999px;height:18px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px}
+  .bar-fill.now{background:#dc2626}
+  .bar-fill.avg{background:#9ca3af}
+  #map{height:420px;border-radius:12px;margin-top:12px;z-index:1}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+  th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #f3f4f6}
+  th{color:#6b7280;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+  td .mag{font-weight:800;color:#dc2626}
+  a{color:#dc2626}
+  .hero-img{width:100%;max-width:760px;border-radius:16px;margin:20px auto 0;display:block}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+  .step{background:#fff8f0;border:1px solid #fde68a;border-radius:12px;padding:16px}
+  .step b{display:block;font-size:16px;margin-bottom:4px}
+  .faq details{background:#fff;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin-top:10px}
+  .faq summary{font-weight:700;cursor:pointer}
+  .faq p{margin-top:8px;color:#374151}
+  .safety{background:#fef2f2;border:2px solid #fca5a5;border-radius:16px;padding:20px 22px;margin-top:20px}
+  .safety h2{color:#991b1b}
+  .hashtags{text-align:center;color:#9ca3af;font-size:13.5px;margin-top:22px}
+  footer{text-align:center;color:#6b7280;font-size:13.5px;margin-top:28px}
+  .status-line{font-size:13.5px;color:#6b7280;margin-top:10px}
+  .legend{font-size:13px;color:#6b7280;margin-top:10px}
+  .legend span{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 4px 0 12px;vertical-align:middle}
+  @media(max-width:560px){.bar-row{grid-template-columns:120px 1fr 56px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>California Earthquake Activity Checker</h1>
+  <p><span class="live-dot"></span>How many earthquakes happened near you today — and is that normal for your area? Live data from the US Geological Survey (USGS), updated every minute.</p>
+</header>
+<div class="wrap">
+
+  <img class="hero-img" src="images/hero-earthquake.png" alt="Illustration of a seismograph trace over a map of California" width="760" height="420">
+
+  <div class="card">
+    <h2>Check your area</h2>
+    <p class="muted">Pick a city and a time period. We ask USGS for every earthquake in that area, then compare it with the 30 days before that — so you can see if today is busier or quieter than usual.</p>
+    <div class="controls" style="margin-top:16px">
+      <div>
+        <label for="city">Area</label>
+        <select id="city">
+          <option value="all">All California</option>
+          <option value="los-angeles" selected>Los Angeles</option>
+          <option value="san-diego">San Diego</option>
+          <option value="san-francisco">San Francisco</option>
+          <option value="san-jose">San Jose</option>
+          <option value="sacramento">Sacramento</option>
+          <option value="fresno">Fresno</option>
+          <option value="bakersfield">Bakersfield</option>
+          <option value="long-beach">Long Beach</option>
+          <option value="oakland">Oakland</option>
+          <option value="riverside">Riverside</option>
+          <option value="palm-springs">Palm Springs</option>
+        </select>
+      </div>
+      <div>
+        <label for="period">Time period</label>
+        <select id="period">
+          <option value="hour">Last hour</option>
+          <option value="day" selected>Last 24 hours</option>
+          <option value="week">Last 7 days</option>
+          <option value="month">Last 30 days</option>
+        </select>
+      </div>
+      <div>
+        <label for="minmag">Minimum magnitude</label>
+        <select id="minmag">
+          <option value="0">All magnitudes</option>
+          <option value="1" selected>1.0 and above</option>
+          <option value="2.5">2.5 and above (felt by people)</option>
+          <option value="4">4.0 and above</option>
+        </select>
+      </div>
+      <div id="radius-wrap">
+        <label for="radius">Distance from the city</label>
+        <select id="radius">
+          <option value="50">Within 50 km</option>
+          <option value="100" selected>Within 100 km</option>
+          <option value="200">Within 200 km</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="check-btn" type="button">Check Earthquakes Near Me</button>
+    <p class="status-line" id="status-line">Ready — press the button to load the latest USGS data.</p>
+  </div>
+
+  <div class="stats" id="stats" style="display:none">
+    <div class="stat">
+      <div class="num" id="stat-count">–</div>
+      <div class="lbl" id="stat-count-lbl">Earthquakes in the last 24 hours</div>
+      <div class="sub" id="stat-count-sub"></div>
+    </div>
+    <div class="stat">
+      <div class="num small" id="stat-compare">–</div>
+      <div class="lbl">Compared with the average</div>
+      <div class="sub" id="stat-compare-sub"></div>
+    </div>
+    <div class="stat">
+      <div class="num" id="stat-largest">–</div>
+      <div class="lbl">Largest earthquake</div>
+      <div class="sub" id="stat-largest-sub"></div>
+    </div>
+    <div class="stat">
+      <div class="num" id="stat-near">–</div>
+      <div class="lbl" id="stat-near-lbl">Within 50 km of Los Angeles</div>
+      <div class="sub" id="stat-near-sub"></div>
+    </div>
+  </div>
+
+  <div class="card" id="compare-card" style="display:none">
+    <h2>Is that more or less than usual?</h2>
+    <p class="muted">The recent average is worked out from the same area and the same minimum magnitude, over the 30 days before the period you picked. Counts are compared as earthquakes per day, so a week and a day can be compared fairly.</p>
+    <div class="bars">
+      <div class="bar-row"><span id="bar-now-lbl">This period (per day)</span><div class="bar-track"><div class="bar-fill now" id="bar-now" style="width:0%"></div></div><b id="bar-now-val">–</b></div>
+      <div class="bar-row"><span>Recent average (per day)</span><div class="bar-track"><div class="bar-fill avg" id="bar-avg" style="width:0%"></div></div><b id="bar-avg-val">–</b></div>
+    </div>
+    <div class="verdict normal" id="verdict"></div>
+    <p class="muted" style="margin-top:10px" id="compare-note"></p>
+  </div>
+
+  <div class="card" id="map-card" style="display:none">
+    <h2>Earthquakes on the map</h2>
+    <p class="muted">Every earthquake in the period you picked, at its real location. Tap a dot for its magnitude, place, depth and time.</p>
+    <div id="map"></div>
+    <p class="legend">Magnitude:
+      <span style="background:#94a3b8"></span>under 1.0
+      <span style="background:#22c55e"></span>1.0–2.4
+      <span style="background:#f59e0b"></span>2.5–3.9
+      <span style="background:#f97316"></span>4.0–4.9
+      <span style="background:#dc2626"></span>5.0+
+    </p>
+    <p class="muted" id="map-note" style="margin-top:8px"></p>
+  </div>
+
+  <div class="card" id="list-card" style="display:none">
+    <h2>Most recent earthquakes</h2>
+    <p class="muted">The newest ones first. Tap a magnitude to open that earthquake's official USGS page.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Mag</th><th>Place</th><th>Depth</th><th>Time</th></tr></thead>
+      <tbody id="quake-rows"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Pick your area</b>Choose a California city — or all of California — plus the time period and the smallest magnitude you care about.</div>
+      <div class="step"><b>2. We ask USGS</b>Your browser reads the official USGS earthquake catalogue live. It updates every minute, so the numbers are always fresh.</div>
+      <div class="step"><b>3. We compare</b>We count the same area over the 30 days before your period, and show whether today is busier, quieter, or about normal — in plain words.</div>
+    </div>
+    <img class="hero-img" src="images/seismograph.png" alt="Illustration of a seismograph recording earthquake waves" width="760" height="300" style="max-width:560px">
+  </div>
+
+  <div class="card faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Can this tool predict the next earthquake?</summary><p>No — and no tool or person can. This page only shows earthquakes that already happened, recorded by USGS. It describes the past; it never forecasts the future. If anyone claims to predict earthquakes, do not trust them.</p></details>
+    <details><summary>Where does the data come from?</summary><p>The US Geological Survey (USGS) Earthquake Hazards Program — the official record. Your browser reads its public earthquake catalogue (the FDSN event service) directly, and the data refreshes about every minute.</p></details>
+    <details><summary>How is the "recent average" worked out?</summary><p>We count earthquakes in the exact same area, with the same minimum magnitude, over the 30 days before the period you picked. Then we compare earthquakes per day — so a 24-hour count and a 7-day count are both judged fairly against the average.</p></details>
+    <details><summary>Why is my count different from another website?</summary><p>Two reasons: the minimum magnitude (counting every tiny quake gives a much bigger number than counting only magnitude 2.5 and above) and the area (a 50 km circle around a city is very different from the whole state). Change those two settings and the numbers change — that is normal.</p></details>
+    <details><summary>What does "near the city" mean?</summary><p>The distance you pick — 50, 100 or 200 km from the city centre. The fourth card always shows the count within 50 km of the city, so you can see what happened right on your doorstep.</p></details>
+    <details><summary>What should I do if a big earthquake happens?</summary><p>Drop, cover, and hold on until the shaking stops. For early warning in California, use the MyShake app or ShakeAlert — they can give seconds of warning before shaking arrives. This tool is for checking what happened, not for warnings.</p></details>
+  </div>
+
+  <div class="safety">
+    <h2>⚠️ Important: this tool does not predict earthquakes</h2>
+    <p style="margin-top:8px">Everything on this page is a record of earthquakes that already happened. No one — not USGS, not this website, not anyone — can predict exactly when or where the next earthquake will strike. A "busier than usual" week does not mean a big earthquake is coming, and a quiet week does not mean you are safe. For warnings, use the official <a href="https://www.shakealert.org/" target="_blank" rel="noopener">ShakeAlert</a> system and the <a href="https://myshake.berkeley.edu/" target="_blank" rel="noopener">MyShake</a> app.</p>
+  </div>
+
+  <p class="hashtags">#CaliforniaEarthquake #EarthquakesToday #USGS #LosAngeles #SanFrancisco #EarthquakeTracker</p>
+  <footer>
+    Data: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">US Geological Survey (USGS)</a>, public domain. Counts depend on the area and minimum magnitude you select. Made as a free tool at <a href="https://tool.maliksubhan.top/">tool.maliksubhan.top</a>.
+  </footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  "use strict";
+  var CITIES = {
+    "all": {name:"All California", lat:36.7783, lon:-119.4179, statewide:true},
+    "los-angeles": {name:"Los Angeles", lat:34.0522, lon:-118.2437},
+    "san-diego": {name:"San Diego", lat:32.7157, lon:-117.1611},
+    "san-francisco": {name:"San Francisco", lat:37.7749, lon:-122.4194},
+    "san-jose": {name:"San Jose", lat:37.3387, lon:-121.8853},
+    "sacramento": {name:"Sacramento", lat:38.5816, lon:-121.4944},
+    "fresno": {name:"Fresno", lat:36.7378, lon:-119.7871},
+    "bakersfield": {name:"Bakersfield", lat:35.3733, lon:-119.0187},
+    "long-beach": {name:"Long Beach", lat:33.7701, lon:-118.1937},
+    "oakland": {name:"Oakland", lat:37.8044, lon:-122.2711},
+    "riverside": {name:"Riverside", lat:33.9533, lon:-117.3962},
+    "palm-springs": {name:"Palm Springs", lat:33.8303, lon:-116.5453}
+  };
+  var CA = {minlat:32.5, maxlat:42.0, minlon:-124.5, maxlon:-114.0};
+  var PERIODS = {
+    "hour": {label:"last hour", days:1/24, ms:3600e3},
+    "day": {label:"last 24 hours", days:1, ms:86400e3},
+    "week": {label:"last 7 days", days:7, ms:7*86400e3},
+    "month": {label:"last 30 days", days:30, ms:30*86400e3}
+  };
+  var citySel = document.getElementById("city"),
+      periodSel = document.getElementById("period"),
+      minmagSel = document.getElementById("minmag"),
+      radiusSel = document.getElementById("radius"),
+      radiusWrap = document.getElementById("radius-wrap"),
+      btn = document.getElementById("check-btn"),
+      statusLine = document.getElementById("status-line"),
+      map = null, markers = null, refreshTimer = null;
+
+  function iso(d){ return d.toISOString().replace(/\.\d{3}Z$/, ""); }
+  function bboxFor(cityKey, radiusKm){
+    var c = CITIES[cityKey];
+    if (c.statewide) return CA;
+    var dLat = radiusKm / 111.0,
+        dLon = radiusKm / (111.0 * Math.cos(c.lat * Math.PI / 180));
+    return {minlat:c.lat - dLat, maxlat:c.lat + dLat, minlon:c.lon - dLon, maxlon:c.lon + dLon};
+  }
+  function usgsUrl(start, end, bbox, minMag){
+    var q = new URLSearchParams({
+      format:"geojson", starttime:iso(start), endtime:iso(end),
+      minlatitude:bbox.minlat.toFixed(3), maxlatitude:bbox.maxlat.toFixed(3),
+      minlongitude:bbox.minlon.toFixed(3), maxlongitude:bbox.maxlon.toFixed(3),
+      minmagnitude:String(minMag), orderby:"time", limit:"20000"
+    });
+    return "https://earthquake.usgs.gov/fdsnws/event/1/query?" + q.toString();
+  }
+  function haversineKm(lat1, lon1, lat2, lon2){
+    var R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
+    var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2*R*Math.asin(Math.sqrt(a));
+  }
+  function magColor(m){
+    if (m >= 5) return "#dc2626";
+    if (m >= 4) return "#f97316";
+    if (m >= 2.5) return "#f59e0b";
+    if (m >= 1) return "#22c55e";
+    return "#94a3b8";
+  }
+  function fmtTime(ms){
+    return new Date(ms).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function show(el){ el.style.display = ""; }
+  function verdictFor(ratio, baseDaily, curDaily){
+    if (baseDaily === 0 && curDaily === 0) return {cls:"normal", text:"No earthquakes of this size in either period.", label:"About normal"};
+    if (baseDaily === 0) return {cls:"verybusy", text:"There were no earthquakes of this size in the 30 days before — so any activity now stands out.", label:"Above the recent average"};
+    if (ratio < 0.5) return {cls:"quiet", text:"Much quieter than usual — less than half the recent daily average.", label:"Much quieter than usual"};
+    if (ratio < 0.8) return {cls:"quiet", text:"Quieter than usual — below the recent daily average.", label:"Quieter than usual"};
+    if (ratio <= 1.25) return {cls:"normal", text:"About normal — close to the recent daily average for this area.", label:"About normal"};
+    if (ratio <= 2) return {cls:"busy", text:"Busier than usual — above the recent daily average for this area.", label:"Busier than usual"};
+    return {cls:"verybusy", text:"Much busier than usual — more than double the recent daily average. This describes the past only; it is not a forecast.", label:"Much busier than usual"};
+  }
+
+  function initMap(){
+    if (typeof L === "undefined") return false;
+    if (!map){
+      map = L.map("map").setView([36.7783, -119.4179], 6);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:12, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+    }
+    if (markers) map.removeLayer(markers);
+    markers = L.layerGroup().addTo(map);
+    return true;
+  }
+
+  function check(){
+    var cityKey = citySel.value, periodKey = periodSel.value,
+        minMag = parseFloat(minmagSel.value), radiusKm = parseInt(radiusSel.value, 10),
+        city = CITIES[cityKey], per = PERIODS[periodKey],
+        now = new Date(), start = new Date(now.getTime() - per.ms),
+        baseEnd = start, baseStart = new Date(start.getTime() - 30*86400e3),
+        bbox = bboxFor(cityKey, radiusKm),
+        areaName = city.statewide ? "California" : city.name + " (within " + radiusKm + " km)";
+
+    btn.disabled = true; btn.textContent = "Loading USGS data…";
+    statusLine.textContent = "Asking USGS for earthquakes in " + areaName + "…";
+
+    Promise.all([
+      fetch(usgsUrl(start, now, bbox, minMag)).then(function(r){ if(!r.ok) throw new Error("USGS answered " + r.status); return r.json(); }),
+      fetch(usgsUrl(baseStart, baseEnd, bbox, minMag)).then(function(r){ if(!r.ok) throw new Error("USGS answered " + r.status); return r.json(); }).catch(function(){ return null; })
+    ]).then(function(res){
+      var cur = res[0].features || [], base = res[1] ? (res[1].features || []) : null;
+      var count = cur.length,
+          curDaily = count / per.days,
+          baseDaily = base === null ? null : base.length / 30,
+          ratio = (baseDaily === null || baseDaily === 0) ? null : curDaily / baseDaily;
+
+      // Largest quake
+      var largest = null;
+      cur.forEach(function(f){ if (!largest || (f.properties.mag||0) > (largest.properties.mag||0)) largest = f; });
+
+      // Near-city count (within 50 km) or M2.5+ count for statewide
+      var nearCount, nearLbl, nearSub;
+      if (city.statewide){
+        nearCount = cur.filter(function(f){ return (f.properties.mag||0) >= 2.5; }).length;
+        nearLbl = "Magnitude 2.5+ in " + per.label;
+        nearSub = "Quakes strong enough that people usually feel them.";
+      } else {
+        nearCount = cur.filter(function(f){
+          var c = f.geometry && f.geometry.coordinates;
+          return c && haversineKm(city.lat, city.lon, c[1], c[0]) <= 50;
+        }).length;
+        nearLbl = "Within 50 km of " + city.name;
+        nearSub = "Right near the city — the closest ones to home.";
+      }
+
+      // Stats cards
+      show(document.getElementById("stats"));
+      document.getElementById("stat-count").textContent = count.toLocaleString();
+      document.getElementById("stat-count-lbl").textContent = "Earthquakes in the " + per.label;
+      document.getElementById("stat-count-sub").textContent = areaName + " · magnitude " + minMag + " and above";
+      var cmpEl = document.getElementById("stat-compare"), cmpSub = document.getElementById("stat-compare-sub");
+      if (baseDaily === null){
+        cmpEl.textContent = "—";
+        cmpSub.textContent = "The 30-day average could not be loaded this time — try again in a minute.";
+      } else {
+        var pct = baseDaily === 0 ? (count > 0 ? "new activity" : "0%") : ((ratio - 1) * 100 >= 0 ? "+" : "") + Math.round((ratio - 1) * 100) + "%";
+        var v = verdictFor(ratio, baseDaily, curDaily);
+        cmpEl.textContent = pct + " vs average";
+        cmpSub.textContent = v.label + " · " + curDaily.toFixed(1) + " per day vs " + baseDaily.toFixed(1) + " per day usually";
+      }
+      if (largest){
+        document.getElementById("stat-largest").textContent = "M" + Number(largest.properties.mag).toFixed(1);
+        document.getElementById("stat-largest-sub").textContent = largest.properties.place + " · " + fmtTime(largest.properties.time);
+      } else {
+        document.getElementById("stat-largest").textContent = "None";
+        document.getElementById("stat-largest-sub").textContent = "No earthquake of this size in the " + per.label + ".";
+      }
+      document.getElementById("stat-near").textContent = nearCount.toLocaleString();
+      document.getElementById("stat-near-lbl").textContent = nearLbl;
+      document.getElementById("stat-near-sub").textContent = nearSub;
+
+      // Comparison panel
+      show(document.getElementById("compare-card"));
+      document.getElementById("bar-now-lbl").textContent = "This period (per day)";
+      if (baseDaily !== null){
+        var maxV = Math.max(curDaily, baseDaily, 0.01);
+        document.getElementById("bar-now").style.width = Math.max(2, curDaily / maxV * 100) + "%";
+        document.getElementById("bar-avg").style.width = Math.max(2, baseDaily / maxV * 100) + "%";
+        document.getElementById("bar-now-val").textContent = curDaily.toFixed(1);
+        document.getElementById("bar-avg-val").textContent = baseDaily.toFixed(1);
+        var vv = verdictFor(ratio, baseDaily, curDaily);
+        var verdictEl = document.getElementById("verdict");
+        verdictEl.className = "verdict " + vv.cls;
+        verdictEl.innerHTML = "<b>" + esc(vv.label) + ".</b> " + esc(vv.text);
+        document.getElementById("compare-note").textContent = "In the " + per.label + ", " + areaName + " had " + count + " earthquake" + (count === 1 ? "" : "s") + " of magnitude " + minMag + " or more (" + curDaily.toFixed(1) + " per day). In the 30 days before that, the same area averaged " + baseDaily.toFixed(1) + " per day. This is a description of what already happened — not a forecast.";
+      } else {
+        document.getElementById("bar-now").style.width = "50%";
+        document.getElementById("bar-avg").style.width = "0%";
+        document.getElementById("bar-now-val").textContent = curDaily.toFixed(1);
+        document.getElementById("bar-avg-val").textContent = "—";
+        var verdictEl2 = document.getElementById("verdict");
+        verdictEl2.className = "verdict normal";
+        verdictEl2.textContent = "The recent average could not be loaded this time. The counts above are still correct — press the button again in a minute for the comparison.";
+        document.getElementById("compare-note").textContent = "";
+      }
+
+      // Map
+      show(document.getElementById("map-card"));
+      var mapOk = initMap();
+      if (mapOk){
+        var plotted = cur.slice().sort(function(a,b){ return (b.properties.mag||0) - (a.properties.mag||0); }).slice(0, 500);
+        plotted.forEach(function(f){
+          var c = f.geometry && f.geometry.coordinates;
+          if (!c) return;
+          var m = f.properties.mag || 0;
+          var marker = L.circleMarker([c[1], c[0]], {
+            radius: 3 + Math.min(10, m * 1.6), color: magColor(m), weight: 1,
+            fillColor: magColor(m), fillOpacity: 0.75
+          });
+          marker.bindPopup("<b>M" + Number(m).toFixed(1) + "</b> — " + esc(f.properties.place) + "<br>Depth: " + (c[2] != null ? c[2].toFixed(1) + " km" : "—") + " · " + fmtTime(f.properties.time) + "<br><a href='" + esc(f.properties.url) + "' target='_blank' rel='noopener'>Open on USGS</a>");
+          markers.addLayer(marker);
+        });
+        if (city.statewide) map.setView([36.7783, -119.4179], 6);
+        else map.setView([city.lat, city.lon], radiusKm <= 50 ? 8 : radiusKm <= 100 ? 7 : 6);
+        document.getElementById("map-note").textContent = "Showing " + plotted.length + " of " + count + " earthquakes" + (count > 500 ? " (the 500 largest, so the map stays readable)" : "") + ". Data: USGS, updated " + new Date().toLocaleTimeString() + ".";
+      } else {
+        document.getElementById("map-note").textContent = "The map could not load (the map library needs an internet connection). The numbers and the list below are still correct.";
+      }
+
+      // List
+      show(document.getElementById("list-card"));
+      var rows = cur.slice(0, 15).map(function(f){
+        var p = f.properties, c = f.geometry && f.geometry.coordinates;
+        return "<tr><td><a class='mag' href='" + esc(p.url) + "' target='_blank' rel='noopener'>M" + Number(p.mag).toFixed(1) + "</a></td><td>" + esc(p.place) + "</td><td>" + (c && c[2] != null ? c[2].toFixed(1) + " km" : "—") + "</td><td>" + fmtTime(p.time) + "</td></tr>";
+      }).join("");
+      document.getElementById("quake-rows").innerHTML = rows || "<tr><td colspan='4'>No earthquakes of this size in this period.</td></tr>";
+
+      statusLine.textContent = "Updated " + new Date().toLocaleTimeString() + " · Source: USGS · Auto-refreshes every minute.";
+      btn.disabled = false; btn.textContent = "Check Earthquakes Near Me";
+      if (refreshTimer) clearInterval(refreshTimer);
+      refreshTimer = setInterval(check, 60000);
+    }).catch(function(err){
+      statusLine.textContent = "USGS did not answer (" + err.message + "). Check your connection and press the button again in a minute.";
+      btn.disabled = false; btn.textContent = "Check Earthquakes Near Me";
+    });
+  }
+
+  citySel.addEventListener("change", function(){
+    radiusWrap.style.display = citySel.value === "all" ? "none" : "";
+  });
+  radiusWrap.style.display = "none";
+  if (citySel.value !== "all") radiusWrap.style.display = "";
+  btn.addEventListener("click", check);
+  check();
+})();
+</script>
+</body>
+</html>
