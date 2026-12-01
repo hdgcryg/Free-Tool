@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When Can I Retire? UK State Pension Age &amp; Pension Gap Calculator</title>
+<meta name="description" content="When can I retire in the UK? Check your State Pension age and date, see your retirement countdown, and work out your pension gap — how much money you need to cover the years between stopping work and your State Pension starting.">
+<meta property="og:title" content="When Can I Retire? UK Pension Gap Calculator">
+<meta property="og:description" content="Your State Pension age, your retirement countdown, and the money gap between stopping work and your State Pension — in one simple calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.maliksubhan.top/when-can-i-retire-uk/">
+<meta property="og:image" content="https://tool.maliksubhan.top/og-retire.png">
+<link rel="canonical" href="https://tool.maliksubhan.top/when-can-i-retire-uk/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BD70WD6GVM');
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BD70WD6GVM');
+</script>
+<style>
+:root{--bg:#f4f7f3;--card:#ffffff;--ink:#14261b;--muted:#5b6b60;--green:#166534;--green2:#15803d;--gold:#b45309;--line:#dfe7de;--soft:#eaf3ea;--amber:#fef3c7;--red:#b91c1c;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header{padding:28px 0 8px;text-align:center}
+.brand{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:10px 0 10px}
+.sub{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto}
+.hero-img{width:100%;max-width:780px;border-radius:18px;margin:22px auto 0;display:block;box-shadow:0 10px 30px rgba(20,38,27,.16)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:26px;box-shadow:0 4px 18px rgba(20,38,27,.06)}
+h2{font-size:24px;line-height:1.25;margin-bottom:8px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+.muted{color:var(--muted);font-size:15px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type=date],input[type=number]{width:100%;padding:13px 14px;font-size:17px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=date]:focus,input[type=number]:focus{outline:none;border-color:var(--green2)}
+input[type=range]{width:100%;accent-color:var(--green2)}
+.range-val{font-size:22px;font-weight:800;color:var(--green)}
+.hint{font-size:13.5px;color:var(--muted);margin-top:4px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:none;padding:15px 26px;font-size:18px;font-weight:800;border-radius:12px;cursor:pointer;margin-top:20px;width:100%}
+.btn:hover{background:var(--green2)}
+.btn2{display:inline-block;background:#fff;color:var(--green);border:2px solid var(--green);padding:12px 20px;font-size:16px;font-weight:700;border-radius:12px;cursor:pointer;margin-top:12px}
+.results{display:none}
+.big{font-size:clamp(34px,7vw,52px);font-weight:800;line-height:1.05;color:var(--green)}
+.big small{font-size:18px;color:var(--muted);font-weight:600}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:560px){.statgrid{grid-template-columns:1fr}}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat .n{font-size:26px;font-weight:800;color:var(--green)}
+.stat .l{font-size:14px;color:var(--muted)}
+.callout{background:var(--amber);border:1px solid #fcd34d;border-radius:14px;padding:16px;margin-top:16px}
+.callout b{color:#92400e}
+.countdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cd{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;min-width:92px;text-align:center}
+.cd .n{font-size:26px;font-weight:800}
+.cd .l{font-size:12.5px;opacity:.8}
+.timeline{margin:18px 0 6px}
+.tl-step{display:flex;gap:14px;padding:12px 0;border-left:3px solid var(--green);padding-left:18px;margin-left:8px;position:relative}
+.tl-step::before{content:"";position:absolute;left:-8px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 0 0 2px var(--green)}
+.tl-step .t{font-weight:800}
+.tl-step .d{color:var(--muted);font-size:15px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fff}
+.faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
+.faq p{margin-top:8px;color:var(--muted)}
+.disclaimer{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+a{color:var(--green2)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+ul.tight{margin:8px 0 8px 20px}
+ul.tight li{margin:5px 0}
+.share-row{display:flex;gap:10px;flex-wrap:wrap}
+#shareCanvas{display:none}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">RetireWhen · tool.maliksubhan.top</div>
+<h1>When Can I Retire?</h1>
+<p class="sub">Check your UK State Pension age, count down to the day you stop work, and find out how much money you need to cover the gap before your State Pension starts.</p>
+<img class="hero-img" src="images/hero-retirement.png" alt="Original illustration of a happy retired couple in a sunny park with a calendar and a piggy bank" width="780" height="420">
+</header>
+
+<div class="card">
+<h2>Your retirement, in 4 answers</h2>
+<p class="muted">Answer the questions people actually search for:</p>
+<ul class="tight">
+<li>At what age can I receive my State Pension?</li>
+<li>How many years do I have left?</li>
+<li>Can I stop working at 60?</li>
+<li>How much money would I need before my State Pension begins?</li>
+</ul>
+
+<label for="dob">When were you born?</label>
+<input type="date" id="dob" max="2010-12-01" min="1930-01-01">
+<div class="hint">We only use this in your browser to work out your State Pension age. Nothing is sent or saved anywhere.</div>
+
+<label for="retireAge">At what age would you like to stop working? <span class="range-val" id="retireAgeVal">60 years</span></label>
+<input type="range" id="retireAge" min="50" max="70" value="60" step="1">
+<div class="hint">Drag the slider. 60 is the most common early-retirement age people ask about.</div>
+
+<label for="expenses">Your estimated monthly living expenses (£)</label>
+<input type="number" id="expenses" min="0" step="10" value="1800">
+<div class="hint">Rent or mortgage, bills, food, transport — everything you need each month to live.</div>
+
+<label for="otherIncome">Other monthly income after you stop work (£)</label>
+<input type="number" id="otherIncome" min="0" step="10" value="300">
+<div class="hint">For example a workplace pension, rental income or part-time work. Put 0 if you will have none.</div>
+
+<button class="btn" id="calcBtn">Work out my retirement →</button>
+</div>
+
+<div class="card results" id="results">
+<div class="kicker">Your State Pension</div>
+<h2 id="spaLine">Your State Pension age is 67</h2>
+<p id="spaDateLine" class="muted"></p>
+<p id="spaNote" class="muted"></p>
+
+<h3>Your retirement countdown</h3>
+<p class="muted" id="countLabel">Time until you stop work:</p>
+<div class="countdown" id="countdown"></div>
+<p class="muted" id="spaCountLabel" style="margin-top:12px"></p>
+<div class="countdown" id="spaCountdown"></div>
+
+<h3>Your retirement gap</h3>
+<p class="big" id="gapYears">7 years <small>between stopping work and your State Pension</small></p>
+<p id="gapDetail" class="muted"></p>
+<div class="statgrid">
+<div class="stat"><div class="n" id="fundGap">£126,000</div><div class="l">Estimated funding gap — the money you need to cover the gap years</div></div>
+<div class="stat"><div class="n" id="shortfall">£1,500 / month</div><div class="l">Monthly shortfall during the gap (expenses minus other income)</div></div>
+<div class="stat"><div class="n" id="saveMonthly">—</div><div class="l">To save each month from now until you stop work</div></div>
+<div class="stat"><div class="n" id="saveYearly">—</div><div class="l">That is the same as this much per year</div></div>
+</div>
+<div class="callout" id="gapCallout"></div>
+<div class="note" id="pensionWorth"></div>
+
+<h3>Your retirement timeline</h3>
+<div class="timeline" id="timeline"></div>
+<div class="share-row">
+<button class="btn2" id="shareCardBtn">Download my timeline card (PNG)</button>
+<button class="btn2" id="copyBtn">Copy my summary</button>
+</div>
+<canvas id="shareCanvas" width="1080" height="1080"></canvas>
+<p class="hint" id="copyMsg"></p>
+</div>
+
+<div class="card">
+<h2>What is the State Pension worth?</h2>
+<p>The full new State Pension in 2026/27 is <b>£241.30 a week</b> — about <b>£1,046 a month</b> or <b>£12,548 a year</b>. You usually need 35 qualifying National Insurance years to get the full amount, and at least 10 years to get anything at all.</p>
+<p>That is why the gap matters: the State Pension alone is often less than what people spend each month. In the example above, £1,800 of expenses minus £1,046 of State Pension still leaves about £754 a month to find from somewhere else — even after the State Pension starts.</p>
+<img src="images/savings-jar.png" alt="Original illustration of a savings jar with coins and a growing plant" width="780" height="420" style="width:100%;border-radius:14px;margin-top:10px">
+<p class="muted">Figures checked 1 December 2026. The State Pension rises each year under the triple lock — the highest of inflation, average earnings growth, or 2.5%.</p>
+</div>
+
+<div class="card faq">
+<h2>Questions people ask</h2>
+<details><summary>Can I stop working at 60?</summary><p>Yes — you can stop working at any age if you can afford it. But you cannot claim your State Pension until you reach State Pension age (66, 67 or 68 depending on when you were born). Stopping at 60 with a State Pension age of 67 means 7 years with no State Pension — that is the gap this calculator works out.</p></details>
+<details><summary>What is my State Pension age?</summary><p>It depends on your date of birth. Born on or before 5 April 1960: 66. Born 6 April 1960 to 5 March 1961: between 66 and 67 (it is rising month by month right now, and finishes at 67 in March 2028). Born 6 March 1961 to 5 April 1977: 67. Born after that: 67 rising to 68. Use the calculator above for your exact age and date.</p></details>
+<details><summary>Will the State Pension age go up again?</summary><p>Under current law it rises to 68 between 2044 and 2046. The government is reviewing that timetable and it could be brought forward — but nothing is decided yet, and the government says it will give at least 10 years' notice of any change. This calculator uses the law as it stands today.</p></details>
+<details><summary>Do I get the full £241.30 a week?</summary><p>Only if you have 35 qualifying National Insurance years. With fewer years you get a share of it — for example 20 years gives you 20/35 of the full rate, about £137.88 a week in 2026/27. You can check your own forecast free on GOV.UK.</p></details>
+<details><summary>Does the gap include inflation or investment returns?</summary><p>No. The funding gap is simple maths: your monthly shortfall times the number of gap months. It does not add inflation, investment growth, interest or tax. In real life your savings may grow, but prices will also rise — treat the number as a starting target, not a promise.</p></details>
+<details><summary>Where do I check my official State Pension age?</summary><p>On GOV.UK — search "Check your State Pension age". It is the official checker and it gives you your exact date. You can also get a State Pension forecast there, which tells you how much you are on track to receive.</p></details>
+</div>
+
+<div class="card">
+<h2>How this calculator works</h2>
+<p><b>1. State Pension age.</b> From your date of birth, using the rules in law today: 66 if you were born on or before 5 April 1960; 66 plus 1–11 months if born between 6 April 1960 and 5 March 1961; 67 if born between 6 March 1961 and 5 April 1977; 67 rising to 68 if born after that.</p>
+<p><b>2. Your gap.</b> The time between the age you want to stop working and your State Pension age. Example: stop at 60, State Pension at 67 → 7 years, or 84 months.</p>
+<p><b>3. Your funding gap.</b> Your monthly shortfall (monthly expenses minus other monthly income) times the gap months. Example: £1,800 − £300 = £1,500 a month × 84 months = £126,000.</p>
+<p><b>4. What to save.</b> The funding gap divided by the months left until you stop work. That is the monthly amount to save from today.</p>
+<p class="disclaimer">This tool is a simple guide, not financial advice. State Pension rules, rates and ages can change, and your own pension depends on your National Insurance record. Always check your exact State Pension age and forecast on GOV.UK before making retirement decisions. Figures ignore investment returns, inflation and tax. Last checked 1 December 2026.</p>
+<p style="margin-top:14px"><a href="/">← Back to all free tools</a></p>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>"£"+Math.round(n).toLocaleString("en-GB");
+const D=(y,m,d)=>new Date(y,m,d);
+function addMonths(date,years,months){
+  const d=new Date(date.getTime());
+  const day=d.getDate();
+  d.setDate(1); d.setFullYear(d.getFullYear()+years); d.setMonth(d.getMonth()+months);
+  const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  d.setDate(Math.min(day,last));
+  return d;
+}
+function spa(dob){
+  const y=dob.getFullYear(), m=dob.getMonth();
+  if(dob<=D(1960,3,5)) return {y:66,mo:0,note:""};
+  if(dob<=D(1961,2,5)) return {y:66,mo:(y-1960)*12+(m-3)+1,note:"Your State Pension age is rising month by month right now — the rise from 66 to 67 finishes in March 2028."};
+  if(dob<=D(1977,3,5)) return {y:67,mo:0,note:""};
+  if(dob<=D(1978,3,5)){
+    let mo=(y-1977)*12+(m-3)+1;
+    if(mo>=12) return {y:68,mo:0,note:"The rise to 68 is phased in between 2044 and 2046 and is under government review — check your exact date on GOV.UK."};
+    return {y:67,mo:mo,note:"The rise to 68 is phased in between 2044 and 2046 and is under government review — check your exact date on GOV.UK."};
+  }
+  return {y:68,mo:0,note:"Under current law your State Pension age is 68. The timetable for the rise to 68 is under government review and could change — check GOV.UK."};
+}
+function fmtDate(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
+function diffParts(from,to){
+  let y=to.getFullYear()-from.getFullYear();
+  let m=to.getMonth()-from.getMonth();
+  let d=to.getDate()-from.getDate();
+  if(d<0){m--; const prev=new Date(to.getFullYear(),to.getMonth(),0).getDate(); d+=prev;}
+  if(m<0){y--; m+=12;}
+  return {y:y,m:m,d:d};
+}
+function monthsBetween(a,b){return (b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+((b.getDate()-a.getDate())/30);}
+function cdHTML(p){
+  return '<div class="cd"><div class="n">'+p.y+'</div><div class="l">years</div></div>'
+    +'<div class="cd"><div class="n">'+p.m+'</div><div class="l">months</div></div>'
+    +'<div class="cd"><div class="n">'+p.d+'</div><div class="l">days</div></div>';
+}
+const FULL_SP_MONTH=241.30*52/12;
+let last={};
+$("retireAge").addEventListener("input",e=>{$("retireAgeVal").textContent=e.target.value+" years";});
+$("calcBtn").addEventListener("click",()=>{
+  const dobVal=$("dob").value;
+  if(!dobVal){alert("Please enter your date of birth first.");$("dob").focus();return;}
+  const dob=new Date(dobVal+"T00:00:00");
+  const today=new Date(); today.setHours(0,0,0,0);
+  if(dob>today){alert("Your date of birth cannot be in the future.");return;}
+  const retireAge=parseInt($("retireAge").value,10);
+  const expenses=parseFloat($("expenses").value)||0;
+  const other=parseFloat($("otherIncome").value)||0;
+  const s=spa(dob);
+  const spaDate=addMonths(dob,s.y,s.mo);
+  const retireDate=addMonths(dob,retireAge,0);
+  const spaText=s.mo? (s.y+" years "+s.mo+" months") : (s.y+" years");
+  $("spaLine").textContent="Your State Pension age is "+spaText;
+  $("spaDateLine").textContent="You will reach State Pension age on "+fmtDate(spaDate)+".";
+  $("spaNote").textContent=s.note;
+  // countdowns
+  if(retireDate>today){
+    $("countLabel").textContent="Time until you stop work (on "+fmtDate(retireDate)+", when you turn "+retireAge+"):";
+    $("countdown").innerHTML=cdHTML(diffParts(today,retireDate));
+  }else{
+    $("countLabel").textContent="You have already passed the age of "+retireAge+" — your stop-work date was "+fmtDate(retireDate)+".";
+    $("countdown").innerHTML="";
+  }
+  if(spaDate>today){
+    $("spaCountLabel").textContent="Time until your State Pension starts:";
+    $("spaCountdown").innerHTML=cdHTML(diffParts(today,spaDate));
+  }else{
+    $("spaCountLabel").textContent="You have already reached State Pension age — your State Pension started on "+fmtDate(spaDate)+".";
+    $("spaCountdown").innerHTML="";
+  }
+  // gap
+  const gapMonths=Math.max(0,Math.round(monthsBetween(retireDate,spaDate)));
+  const gapY=Math.floor(gapMonths/12), gapM=gapMonths%12;
+  const gapStr=gapY+(gapY===1?" year":" years")+(gapM?(" "+gapM+(gapM===1?" month":" months")):"");
+  $("gapYears").innerHTML=gapMonths>0 ? (gapStr+' <small>between stopping work and your State Pension</small>') : ('No gap <small>your State Pension starts before you stop work</small>');
+  $("gapDetail").textContent=gapMonths>0
+    ? "You stop work at "+retireAge+" and your State Pension starts at "+spaText+" — that is "+gapMonths+" months to cover yourself."
+    : "You stop work at "+retireAge+", which is after your State Pension age of "+spaText+", so there is no gap to fund.";
+  const shortfall=Math.max(0,expenses-other);
+  const fundGap=shortfall*gapMonths;
+  $("fundGap").textContent=fmt(fundGap);
+  $("shortfall").textContent=fmt(shortfall)+" / month";
+  const monthsLeft=Math.max(0,Math.round(monthsBetween(today,retireDate)));
+  let saveM=0;
+  if(monthsLeft>0 && fundGap>0){saveM=fundGap/monthsLeft;}
+  $("saveMonthly").textContent=(fundGap>0&&monthsLeft>0)?fmt(saveM)+" / month":"—";
+  $("saveYearly").textContent=(fundGap>0&&monthsLeft>0)?fmt(saveM*12)+" / year":"—";
+  $("gapCallout").innerHTML=gapMonths>0
+    ? "<b>What this means:</b> for "+gapStr+" you need "+fmt(shortfall)+" a month from your own money — "+fmt(fundGap)+" in total. Save "+(monthsLeft>0?fmt(saveM)+" a month from today":"")+" and you will have it covered by the time you stop work."
+    : "<b>Good news:</b> there is no gap to fund. Your State Pension starts before — or at the same time as — the day you stop work.";
+  const afterSP=Math.max(0,expenses-(other+FULL_SP_MONTH));
+  $("pensionWorth").innerHTML="<b>And after your State Pension starts?</b> The full new State Pension is worth about <b>"+fmt(FULL_SP_MONTH)+" a month</b> (2026/27). With your other income of "+fmt(other)+", that gives you "+fmt(other+FULL_SP_MONTH)+" a month against expenses of "+fmt(expenses)+" — "+(afterSP>0?("still about <b>"+fmt(afterSP)+" a month short</b>."):"which covers your expenses.")+" Check your own forecast on GOV.UK — you may get less than the full rate.";
+  // timeline
+  const tl=[
+    {t:"You were born",d:fmtDate(dob)},
+    {t:"Today",d:fmtDate(today)+" — you are "+Math.floor((today-dob)/31557600000)+" years old"},
+    {t:"You stop work",d:fmtDate(retireDate)+" — age "+retireAge},
+    {t:"Your State Pension starts",d:fmtDate(spaDate)+" — age "+spaText}
+  ];
+  $("timeline").innerHTML=tl.map(s=>'<div class="tl-step"><div><div class="t">'+s.t+'</div><div class="d">'+s.d+'</div></div></div>').join("");
+  last={dob:fmtDate(dob),retireAge:retireAge,spaText:spaText,spaDate:fmtDate(spaDate),retireDate:fmtDate(retireDate),gapStr:gapStr,gapMonths:gapMonths,fundGap:fundGap,shortfall:shortfall,saveM:saveM,expenses:expenses,other:other};
+  $("results").style.display="block";
+  $("results").scrollIntoView({behavior:"smooth"});
+});
+$("copyBtn").addEventListener("click",()=>{
+  if(!last.dob){$("copyMsg").textContent="Work out your retirement first.";return;}
+  const txt="My retirement plan (RetireWhen): I was born "+last.dob+". I plan to stop work at "+last.retireAge+" ("+last.retireDate+"). My State Pension age is "+last.spaText+" — it starts "+last.spaDate+". My retirement gap is "+last.gapStr+" ("+last.gapMonths+" months), and I need "+fmt(last.fundGap)+" to cover it ("+fmt(last.shortfall)+" a month). Made with tool.maliksubhan.top/when-can-i-retire-uk/";
+  navigator.clipboard.writeText(txt).then(()=>{$("copyMsg").textContent="Copied — paste it anywhere to share your plan.";});
+});
+$("shareCardBtn").addEventListener("click",()=>{
+  if(!last.dob){alert("Work out your retirement first.");return;}
+  const c=$("shareCanvas"),x=c.getContext("2d");
+  x.fillStyle="#14261b"; x.fillRect(0,0,1080,1080);
+  x.fillStyle="#166534"; x.fillRect(0,0,1080,300);
+  x.fillStyle="#ffffff"; x.font="bold 64px system-ui, sans-serif"; x.textAlign="center";
+  x.fillText("MY RETIREMENT PLAN",540,110);
+  x.font="34px system-ui, sans-serif"; x.fillStyle="#d1fae5";
+  x.fillText("RetireWhen · tool.maliksubhan.top",540,180);
+  x.fillStyle="#ffffff"; x.textAlign="left";
+  const rows=[
+    ["I stop work at", last.retireAge+"  ·  "+last.retireDate],
+    ["My State Pension age", last.spaText+"  ·  starts "+last.spaDate],
+    ["My retirement gap", last.gapStr+"  ("+last.gapMonths+" months)"],
+    ["Money I need for the gap", fmt(last.fundGap)],
+    ["That is", fmt(last.shortfall)+" a month"],
+    ["To save from today", last.saveM>0?fmt(last.saveM)+" a month":"—"]
+  ];
+  let yy=400;
+  rows.forEach(r=>{
+    x.font="bold 34px system-ui, sans-serif"; x.fillStyle="#a7f3d0"; x.fillText(r[0],90,yy);
+    x.font="bold 40px system-ui, sans-serif"; x.fillStyle="#ffffff"; x.fillText(r[1],90,yy+52);
+    yy+=130;
+  });
+  x.fillStyle="#a7f3d0"; x.font="28px system-ui, sans-serif"; x.textAlign="center";
+  x.fillText("Check yours: tool.maliksubhan.top/when-can-i-retire-uk/",540,1020);
+  const a=document.createElement("a");
+  a.download="my-retirement-plan.png";
+  a.href=c.toDataURL("image/png");
+  a.click();
+});
+</script>
+</body>
+</html>
