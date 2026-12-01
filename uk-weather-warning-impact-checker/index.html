@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Weather Warning Impact Checker — Will the Warning Affect My Plans?</title>
+<meta name="description" content="There's a Met Office weather warning — but will it affect YOUR plans? Pick your area and what you're doing: driving, train journey, dog walking or an outdoor event, and get a checklist made for that warning.">
+<meta name="keywords" content="UK weather warning, Met Office warning, will my journey be affected, weather warning checker, driving in heavy rain, amber warning, yellow warning, red warning, outdoor event weather, dog walking weather">
+<meta property="og:title" content="UK Weather Warning Impact Checker — Will It Affect My Plans?">
+<meta property="og:description" content="A Met Office warning is in force — but what does it mean for YOUR drive, train, dog walk or outdoor event? Get a verdict and a checklist in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.maliksubhan.top/uk-weather-warning-impact-checker/">
+<meta property="og:image" content="https://tool.maliksubhan.top/og-weather-impact.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UK Weather Warning Impact Checker — Will It Affect My Plans?">
+<meta name="twitter:description" content="Turn a Met Office warning into a plan: driving, train, dog walking or outdoor event — get the verdict and checklist for your area.">
+<meta name="twitter:image" content="https://tool.maliksubhan.top/og-weather-impact.png">
+<link rel="canonical" href="https://tool.maliksubhan.top/uk-weather-warning-impact-checker/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UK Weather Warning Impact Checker","url":"https://tool.maliksubhan.top/uk-weather-warning-impact-checker/","description":"Check how a Met Office weather warning affects your driving, train journey, dog walk or outdoor event, and get a checklist made for that warning.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BD70WD6GVM');
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BD70WD6GVM');
+</script>
+<style>
+:root{--bg:#eef4f6;--card:#ffffff;--ink:#12242e;--muted:#54666f;--teal:#0e7490;--teal2:#155e75;--gold:#b45309;--line:#dbe7ea;--soft:#e8f3f6;--amberbg:#fef3c7;--amber:#92400e;--red:#b91c1c;--redbg:#fee2e2;--yellow:#a16207;--yellowbg:#fef9c3;--green:#166534;--greenbg:#dcfce7;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header{padding:28px 0 8px;text-align:center}
+.brand{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:10px 0 10px}
+.sub{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto}
+.tags{font-size:14px;color:var(--muted);margin-top:10px}
+.hero-img{width:100%;max-width:780px;border-radius:18px;margin:22px auto 0;display:block;box-shadow:0 10px 30px rgba(18,36,46,.16)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:26px;box-shadow:0 4px 18px rgba(18,36,46,.06)}
+h2{font-size:24px;line-height:1.25;margin-bottom:8px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+.muted{color:var(--muted);font-size:15px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],input[type=date],select{width:100%;padding:13px 14px;font-size:17px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text]:focus,input[type=date]:focus,select:focus{outline:none;border-color:var(--teal)}
+.hint{font-size:13.5px;color:var(--muted);margin-top:4px}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:none;padding:15px 26px;font-size:18px;font-weight:800;border-radius:12px;cursor:pointer;margin-top:20px;width:100%}
+.btn:hover{background:var(--teal2)}
+.btn2{display:inline-block;background:#fff;color:var(--teal);border:2px solid var(--teal);padding:12px 20px;font-size:16px;font-weight:700;border-radius:12px;cursor:pointer;margin-top:12px}
+.results{display:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:15.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.pill:hover{border-color:var(--teal)}
+.pill.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pill.on.yellow{background:#eab308;border-color:#eab308;color:#422006}
+.pill.on.amber{background:#f59e0b;border-color:#f59e0b;color:#451a03}
+.pill.on.red{background:#dc2626;border-color:#dc2626;color:#fff}
+.pill.on.none{background:var(--green);border-color:var(--green);color:#fff}
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:560px){.actgrid{grid-template-columns:1fr 1fr}}
+.act{border:2px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer;background:#fff}
+.act .ic{font-size:30px;display:block}
+.act .t{font-weight:800;font-size:16.5px;margin-top:4px}
+.act .d{font-size:13.5px;color:var(--muted)}
+.act.on{border-color:var(--teal);background:var(--soft);box-shadow:0 0 0 2px var(--teal)}
+.badge{display:inline-block;font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px;margin-bottom:8px}
+.badge.yellow{background:var(--yellowbg);color:var(--yellow);border:1px solid #fde047}
+.badge.amber{background:var(--amberbg);color:var(--amber);border:1px solid #fcd34d}
+.badge.red{background:var(--redbg);color:var(--red);border:1px solid #fca5a5}
+.badge.none{background:var(--greenbg);color:var(--green);border:1px solid #86efac}
+.big{font-size:clamp(28px,5.6vw,40px);font-weight:800;line-height:1.12}
+.verdict{border-radius:14px;padding:16px;margin-top:16px}
+.verdict.yellow{background:var(--yellowbg);border:1px solid #fde047}
+.verdict.amber{background:var(--amberbg);border:1px solid #fcd34d}
+.verdict.red{background:var(--redbg);border:1px solid #fca5a5}
+.verdict.none{background:var(--greenbg);border:1px solid #86efac}
+.verdict .t{font-size:20px;font-weight:800}
+.checklist{margin-top:8px}
+.check{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;background:#fff;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex-shrink:0}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.check b{display:block}
+.check .s{font-size:14px;color:var(--muted)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:560px){.statgrid{grid-template-columns:1fr}}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat .n{font-size:22px;font-weight:800;color:var(--teal2)}
+.stat .l{font-size:14px;color:var(--muted)}
+.callout{background:var(--amberbg);border:1px solid #fcd34d;border-radius:14px;padding:16px;margin-top:16px}
+.callout b{color:#92400e}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15px}
+.warnrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.warnrow:last-child{border-bottom:none}
+.dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.dot.amber{background:#f59e0b}
+.dot.yellow{background:#eab308}
+.dot.red{background:#dc2626}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fff}
+.faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
+.faq p{margin-top:8px;color:var(--muted)}
+.disclaimer{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+a{color:var(--teal2)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+ul.tight{margin:8px 0 8px 20px}
+ul.tight li{margin:5px 0}
+.share-row{display:flex;gap:10px;flex-wrap:wrap}
+#shareCanvas{display:none}
+.inline-img{width:100%;border-radius:14px;margin-top:10px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .n{font-size:22px;font-weight:800;color:var(--teal)}
+.step .t{font-weight:800;margin-top:2px}
+.step .d{font-size:14.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">WeatherImpact · tool.maliksubhan.top</div>
+<h1>Will the weather warning affect my plans?</h1>
+<p class="sub">The Met Office has issued a warning — but what does it mean for YOUR drive, train journey, dog walk or outdoor event? Pick your area and your plan, and get a verdict and a checklist made for it.</p>
+<p class="tags">#UKWeather #WeatherWarning #MetOffice #AmberWarning #YellowWarning #Driving #DogWalking</p>
+<img class="hero-img" src="images/hero-uk-warnings.png" alt="Original illustration of a map of the United Kingdom with yellow and amber weather warning zones, rain clouds and wind" width="780" height="420">
+</header>
+
+<div class="card">
+<h2>⚠️ Warnings in force right now</h2>
+<p class="muted">Checked 1 December 2026. Warnings change fast — always check the Met Office before you travel.</p>
+<div class="warnrow"><span class="dot amber"></span><div><b>Amber — Rain · Wales</b><br><span class="muted">Tue 1 Dec, 13:00 to Wed 2 Dec, 04:00. Heavy rain, flooding likely in places.</span></div></div>
+<div class="warnrow"><span class="dot yellow"></span><div><b>Yellow — Rain · Scotland</b> (Dumfries, Galloway, Lothian &amp; Borders, Grampian, Highlands &amp; Eilean Siar, Central, Tayside &amp; Fife, Strathclyde)<br><span class="muted">Sun 29 Nov, 19:00 to Tue 1 Dec, 12:00.</span></div></div>
+<div class="warnrow"><span class="dot yellow"></span><div><b>Yellow — Rain · North West England, Wales, Yorkshire &amp; Humber</b><br><span class="muted">Mon 30 Nov, 01:00 to Tue 1 Dec, 15:59.</span></div></div>
+<div class="warnrow"><span class="dot yellow"></span><div><b>Yellow — Rain · South West England &amp; Wales</b><br><span class="muted">Mon 30 Nov, 04:00 to Wed 2 Dec, 04:00.</span></div></div>
+<div class="warnrow"><span class="dot yellow"></span><div><b>Yellow — Rain · South West England</b><br><span class="muted">Mon 30 Nov, 13:00 to Wed 2 Dec, 04:00.</span></div></div>
+<p style="margin-top:12px">The Met Office week ahead: <b>Amber on Tue 1 Dec and Wed 2 Dec</b>, then no warnings Thu 3 Dec to Mon 7 Dec. <a href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings" target="_blank" rel="noopener">Check live warnings on the Met Office site →</a></p>
+</div>
+
+<div class="card">
+<h2>Check your plans</h2>
+<p class="muted">Four quick answers — then your verdict and checklist.</p>
+
+<label for="postcode">Your UK postcode <span style="font-weight:400;color:var(--muted)">(optional — it finds your region)</span></label>
+<input type="text" id="postcode" placeholder="e.g. CF10 1EP" autocomplete="off">
+<div class="hint" id="pcHint">Or pick your region below. Postcodes from the Channel Islands (GY, JE) and Isle of Man (IM) are not covered by Met Office UK warnings.</div>
+
+<label for="region">Your region</label>
+<select id="region">
+<option value="">Select a region…</option>
+<option>Scotland</option>
+<option>North East England</option>
+<option>North West England</option>
+<option>Yorkshire &amp; the Humber</option>
+<option>East Midlands</option>
+<option>West Midlands</option>
+<option>East of England</option>
+<option>London</option>
+<option>South East England</option>
+<option>South West England</option>
+<option selected>Wales</option>
+<option>Northern Ireland</option>
+</select>
+
+<label>What are you planning?</label>
+<div class="actgrid" id="actGrid">
+<div class="act on" data-act="driving"><span class="ic">🚗</span><span class="t">Driving</span><span class="d">Car journey</span></div>
+<div class="act" data-act="train"><span class="ic">🚆</span><span class="t">Train journey</span><span class="d">Rail travel</span></div>
+<div class="act" data-act="dog"><span class="ic">🐕</span><span class="t">Dog walking</span><span class="d">Walk the dog</span></div>
+<div class="act" data-act="event"><span class="ic">⛺</span><span class="t">Outdoor event</span><span class="d">Party, fete, match</span></div>
+</div>
+
+<label>When are you planning to go?</label>
+<div class="pills" id="whenPills">
+<button type="button" class="pill on" data-when="today">Today</button>
+<button type="button" class="pill" data-when="tomorrow">Tomorrow</button>
+<button type="button" class="pill" data-when="date">Choose a date</button>
+</div>
+<div id="dateWrap" style="display:none;margin-top:10px"><input type="date" id="planDate"></div>
+<div class="hint">Met Office warnings go up to 7 days ahead.</div>
+
+<label>What warning is in force for your area?</label>
+<div class="pills" id="typePills">
+<button type="button" class="pill on" data-type="rain">🌧 Rain</button>
+<button type="button" class="pill" data-type="wind">💨 Wind</button>
+<button type="button" class="pill" data-type="snow">❄️ Snow</button>
+<button type="button" class="pill" data-type="ice">🧊 Ice</button>
+<button type="button" class="pill" data-type="thunderstorm">⛈️ Thunderstorm</button>
+<button type="button" class="pill" data-type="lightning">⚡ Lightning</button>
+<button type="button" class="pill" data-type="fog">🌫️ Fog</button>
+<button type="button" class="pill" data-type="heat">☀️ Extreme heat</button>
+</div>
+<div class="pills" id="levelPills" style="margin-top:12px">
+<button type="button" class="pill none" data-level="none">No warning</button>
+<button type="button" class="pill yellow" data-level="yellow">Yellow warning</button>
+<button type="button" class="pill amber on" data-level="amber">Amber warning</button>
+<button type="button" class="pill red" data-level="red">Red warning</button>
+</div>
+<div class="hint">Not sure? <a href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings" target="_blank" rel="noopener">Check the Met Office warnings page for your area</a> — it shows the colour and the weather type. The example above is the Amber rain warning in Wales today.</div>
+
+<button class="btn" id="checkBtn">Check my plans →</button>
+</div>
+
+<div class="card results" id="results">
+<div class="kicker" id="resKicker">Your plan</div>
+<span class="badge amber" id="resBadge">Amber weather warning</span>
+<h2 class="big" id="resHeadline">Heavy rain may affect your journey.</h2>
+<p class="muted" id="resMeta"></p>
+<div class="verdict amber" id="resVerdict"><div class="t" id="verdictTitle"></div><div id="verdictText"></div></div>
+
+<h3>What to expect</h3>
+<ul class="tight" id="impactList"></ul>
+
+<h3>Your checklist <span class="muted" id="checkCount" style="font-size:15px"></span></h3>
+<div class="checklist" id="checklist"></div>
+
+<h3>Before you go</h3>
+<div class="statgrid">
+<div class="stat"><div class="n">1 · Met Office</div><div class="l"><a href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings" target="_blank" rel="noopener">Check the live warning for your area</a> — warnings are updated when they are issued, changed or cancelled.</div></div>
+<div class="stat"><div class="n">2 · Travel</div><div class="l">Driving: <a href="https://www.trafficengland.com" target="_blank" rel="noopener">Traffic England</a>. Train: <a href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">National Rail live departures</a>. Check again just before you leave.</div></div>
+<div class="stat"><div class="n">3 · Flooding</div><div class="l">If rain is the warning, check flood warnings too: <a href="https://check-for-flooding.service.gov.uk" target="_blank" rel="noopener">Environment Agency flood service (England)</a>. Never drive through flood water.</div></div>
+<div class="stat"><div class="n">4 · Phone</div><div class="l">Charge your phone and take a charger. In a power cut, your phone is your map, your torch and your way to call for help.</div></div>
+</div>
+
+<div class="callout" id="redCallout" style="display:none"><b>Red warning — take action now.</b> Dangerous weather is expected and there is a real risk to life. Follow the advice of the emergency services and only travel if it is truly essential.</div>
+
+<div class="share-row">
+<button class="btn2" id="shareCardBtn">Download my plan card (PNG)</button>
+<button class="btn2" id="copyBtn">Copy my summary</button>
+</div>
+<canvas id="shareCanvas" width="1080" height="1080"></canvas>
+<p class="hint" id="copyMsg"></p>
+</div>
+
+<div class="card">
+<h2>Why a warning is not enough on its own</h2>
+<p>The Met Office tells you there <i>is</i> a warning. This tool tells you what to do about it — because the same warning means a different thing for a driver, a train passenger, a dog walker and someone running an outdoor event.</p>
+<img class="inline-img" src="images/driving-rain.png" alt="Original illustration of a car driving on a wet road in heavy rain in the UK countryside" width="780" height="420">
+<p class="muted">For example: in heavy rain, a driver needs to know never to drive through flood water. A dog owner needs a shorter walk away from rivers. An event organiser needs shelter and a wet-weather plan. A commuter needs the live train times. Same rain, four different answers.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><div class="t">Pick your area</div><div class="d">Postcode or region — warnings are issued by region, so your area is what matters.</div></div>
+<div class="step"><div class="n">2</div><div class="t">Pick your plan</div><div class="d">Driving, train, dog walking or an outdoor event — and the day you are going.</div></div>
+<div class="step"><div class="n">3</div><div class="t">Enter the warning</div><div class="d">Colour and weather type, from the Met Office warnings page for your area.</div></div>
+<div class="step"><div class="n">4</div><div class="t">Get your checklist</div><div class="d">A verdict, what to expect, and a tick-off checklist made for your activity.</div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>What the warning colours mean</h2>
+<p class="muted">The Met Office colours are about impact and likelihood together — not just how bad the weather will be.</p>
+<div class="warnrow"><span class="dot yellow"></span><div><b>Yellow — be aware.</b> Some disruption is possible. Most people carry on as normal, but check your plans and the forecast.</div></div>
+<div class="warnrow"><span class="dot amber"></span><div><b>Amber — be prepared.</b> There is an increased chance of disruption: travel delays, road and rail closures, power cuts and a possible risk to life and property. Be ready to change your plans.</div></div>
+<div class="warnrow"><span class="dot red"></span><div><b>Red — take action.</b> Dangerous weather is expected. There is a real risk to life, with widespread disruption to travel, power and property. Take action now to keep yourself and others safe.</div></div>
+</div>
+
+<div class="card faq">
+<h2>Questions people ask</h2>
+<details><summary>Where do the warnings come from?</summary><p>From the Met Office National Severe Weather Warnings Service (NSWWS). It is the UK's official warning service, and warnings are issued up to 7 days ahead for rain, thunderstorms, wind, snow, lightning, ice, extreme heat and fog. This tool turns the warning into advice for your activity — it does not issue warnings itself.</p></details>
+<details><summary>Does this tool show live warnings?</summary><p>Not directly. The Met Office warnings feed needs an API key, so a free one-page tool cannot pull it live. The "warnings in force" box above is checked by hand and dated. For the live picture, always use the <a href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings" target="_blank" rel="noopener">Met Office warnings page</a> — then enter the colour and weather type here to get your checklist.</p></details>
+<details><summary>Does it cover flood warnings?</summary><p>No. Met Office warnings cover rain, but flood warnings come from the Environment Agency (England), SEPA (Scotland) and Natural Resources Wales. If rain is the warning, check flooding for your area too — the link is in the "Before you go" box above.</p></details>
+<details><summary>How far ahead do warnings go?</summary><p>Up to 7 days ahead. That is why the date picker here only goes 7 days forward — a warning for a day further out does not exist yet.</p></details>
+<details><summary>There is an amber warning and I have an outdoor event — what should I do?</summary><p>An amber warning means a real chance of disruption, so if you can move it, move it. If you cannot, secure every structure, provide covered shelter, check the ground and access, and have a clear point where you call it off. Never hold an outdoor event under trees or near metal structures in a thunderstorm or lightning warning.</p></details>
+<details><summary>Is it safe to drive in a yellow warning?</summary><p>Usually yes — a yellow warning means some disruption is possible, not that travel is unsafe. Slow down, leave more space, and never drive through flood water: just 30 cm of water can float a car, and 15 cm can knock a person off their feet. In an amber warning, only travel if you must. In a red warning, do not travel.</p></details>
+</div>
+
+<div class="card">
+<h2>How this checker works</h2>
+<p><b>1. Your area.</b> Warnings are issued by region, so the checker starts with where you are. A postcode finds your region automatically from its first letters.</p>
+<p><b>2. Your activity.</b> Driving, train, dog walking and outdoor events each get different advice for the same warning — that is the whole point of the tool.</p>
+<p><b>3. The warning.</b> You enter the colour (yellow, amber, red) and the weather type, as shown on the Met Office warnings page for your area. The checker then gives you a verdict, what to expect, and a checklist.</p>
+<p><b>4. The verdict.</b> Yellow means go with care. Amber means think twice and be ready to change plans. Red means do not travel. The checklist is the practical part — tick it off before you go.</p>
+<p class="muted">Sources: <a href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings" target="_blank" rel="noopener">Met Office UK weather warnings</a> · <a href="https://metoffice.github.io/nswws-public-api/" target="_blank" rel="noopener">Met Office NSWWS Public API guide</a> · <a href="https://check-for-flooding.service.gov.uk" target="_blank" rel="noopener">Environment Agency flood service</a>. Warning colours and meanings are the Met Office's own definitions.</p>
+<p class="disclaimer">This tool is a planning guide, not official advice. Warnings change fast — always check the Met Office warnings page before you travel. In a red warning, follow the advice of the emergency services. Never drive through flood water. Last checked 1 December 2026.</p>
+<p style="margin-top:14px"><a href="/">← Back to all free tools</a></p>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const REGIONS=["Scotland","North East England","North West England","Yorkshire & the Humber","East Midlands","West Midlands","East of England","London","South East England","South West England","Wales","Northern Ireland"];
+const PC={AB:"Scotland",DD:"Scotland",DG:"Scotland",EH:"Scotland",FK:"Scotland",G:"Scotland",HS:"Scotland",IV:"Scotland",KA:"Scotland",KW:"Scotland",KY:"Scotland",ML:"Scotland",PA:"Scotland",PH:"Scotland",TD:"Scotland",ZE:"Scotland",DH:"North East England",DL:"North East England",NE:"North East England",SR:"North East England",TS:"North East England",BB:"North West England",BL:"North West England",CA:"North West England",CH:"North West England",CW:"North West England",FY:"North West England",L:"North West England",LA:"North West England",M:"North West England",OL:"North West England",PR:"North West England",SK:"North West England",WA:"North West England",WN:"North West England",BD:"Yorkshire & the Humber",DN:"Yorkshire & the Humber",HD:"Yorkshire & the Humber",HG:"Yorkshire & the Humber",HU:"Yorkshire & the Humber",HX:"Yorkshire & the Humber",LS:"Yorkshire & the Humber",S:"Yorkshire & the Humber",WF:"Yorkshire & the Humber",YO:"Yorkshire & the Humber",DE:"East Midlands",LE:"East Midlands",LN:"East Midlands",NG:"East Midlands",NN:"East Midlands",B:"West Midlands",CV:"West Midlands",DY:"West Midlands",ST:"West Midlands",TF:"West Midlands",WR:"West Midlands",WS:"West Midlands",WV:"West Midlands",CB:"East of England",CM:"East of England",CO:"East of England",IP:"East of England",NR:"East of England",PE:"East of England",SG:"East of England",E:"London",EC:"London",N:"London",NW:"London",SE:"London",SW:"London",W:"London",WC:"London",BR:"South East England",CR:"South East England",DA:"South East England",GU:"South East England",KT:"South East England",ME:"South East England",RH:"South East England",RM:"South East England",SL:"South East England",SM:"South East England",SO:"South East England",TN:"South East England",TW:"South East England",BA:"South West England",BH:"South West England",BS:"South West England",DT:"South West England",EX:"South West England",GL:"South West England",PL:"South West England",SN:"South West England",SP:"South West England",TA:"South West England",TQ:"South West England",TR:"South West England",CF:"Wales",LD:"Wales",LL:"Wales",NP:"Wales",SA:"Wales",SY:"Wales",BT:"Northern Ireland"};
+const TYPES={
+ rain:{label:"Rain",icon:"🌧",headline:"Heavy rain may affect {plan}."},
+ wind:{label:"Wind",icon:"💨",headline:"Strong winds may affect {plan}."},
+ snow:{label:"Snow",icon:"❄️",headline:"Snow may affect {plan}."},
+ ice:{label:"Ice",icon:"🧊",headline:"Ice may affect {plan}."},
+ thunderstorm:{label:"Thunderstorms",icon:"⛈️",headline:"Thunderstorms may affect {plan}."},
+ lightning:{label:"Lightning",icon:"⚡",headline:"Lightning may affect {plan}."},
+ fog:{label:"Fog",icon:"🌫️",headline:"Fog may affect {plan}."},
+ heat:{label:"Extreme heat",icon:"☀️",headline:"Extreme heat may affect {plan}."}
+};
+const ACTS={
+ driving:{label:"Driving",noun:"your journey"},
+ train:{label:"Train journey",noun:"your train journey"},
+ dog:{label:"Dog walking",noun:"your dog walk"},
+ event:{label:"Outdoor event",noun:"your outdoor event"}
+};
+const IMPACT={
+ rain:{yellow:["Some roads may flood, especially in low-lying spots and under bridges.","Journeys may take longer than usual."],amber:["Flooding of homes and businesses is possible, and some roads are likely to close.","Expect delays or cancellations on roads and rail — and fast-flowing flood water."],red:["Dangerous flooding is expected, with fast-flowing water a danger to life.","Expect widespread road and rail closures. Do not travel unless it is essential."]},
+ wind:{yellow:["Some delays to road, rail, air and ferry transport are possible.","Fallen branches and loose objects may cause short delays."],amber:["Power cuts are likely, and some roads and bridges may close.","Fallen trees and flying debris are possible — journeys will take much longer."],red:["Dangerous winds are expected, with flying debris a danger to life.","Expect widespread damage, power cuts and closed roads, bridges and rail lines."]},
+ snow:{yellow:["Some roads and railways are likely to be affected, with longer journey times.","Icy patches may form on untreated roads and pavements."],amber:["Long delays and cancellations are likely on roads and rail.","Some rural communities could be cut off, and power cuts are possible."],red:["Dangerous snow is expected. Travel will be extremely difficult or impossible.","Expect widespread closures and a risk to life. Do not travel."]},
+ ice:{yellow:["Icy patches may form on untreated roads, pavements and cycle paths.","Journeys may take longer, especially first thing in the morning."],amber:["Icy stretches are likely on untreated roads, with longer journey times and a risk of accidents.","Pavements and cycle paths may be very slippery — falls are likely."],red:["Widespread ice is expected, making travel extremely dangerous.","Expect road closures and a serious risk of accidents. Do not travel unless essential."]},
+ thunderstorm:{yellow:["Some flooding of homes and businesses is possible from heavy downpours.","Lightning, hail and gusty winds may cause short delays."],amber:["Flooding is likely in places, with delays and cancellations to transport.","Frequent lightning and hail may damage property and make driving dangerous."],red:["Dangerous thunderstorms are expected, with flooding and damage likely.","Expect widespread disruption. Avoid travel and stay indoors if you can."]},
+ lightning:{yellow:["Lightning strikes are possible — stay away from open ground and water.","Short delays to transport are possible if strikes hit power or signalling."],amber:["Frequent lightning is likely, with a risk of strikes to buildings and power lines.","Expect delays to rail and air travel."],red:["Dangerous and frequent lightning is expected.","Stay indoors. Avoid travel and keep away from water, trees and metal structures."]},
+ fog:{yellow:["Some delays to air, road and rail travel are possible in thick fog.","Visibility may fall below 100 metres in places."],amber:["Thick fog is likely, with longer journey times and a higher chance of delays.","Driving will be difficult — expect slow traffic and possible flight delays."],red:["Dense fog is expected, with visibility near zero in places.","Travel will be very difficult. Avoid driving unless it is essential."]},
+ heat:{yellow:["Hot weather may make journeys uncomfortable, especially on crowded trains.","Road surfaces can soften and rail lines may run slower in the heat."],amber:["Extreme heat is likely, with delays possible as rails and roads are affected.","Heat can be dangerous for older people, children and pets — plan around the hottest hours."],red:["Dangerous heat is expected, with a risk to life for vulnerable people.","Expect serious disruption to transport and power. Avoid travel in the hottest part of the day."]}
+};
+const BASE={
+ driving:[["Tell someone your route and when you expect to arrive.","So someone knows where you are if you are delayed."],["Charge your phone and keep a car charger with you.","Your phone is your map and your way to call for help."],["Check fuel or charge before you set off.","Do not start a long journey nearly empty in bad weather."]],
+ train:[["Check live departures before you leave home.","The timetable is not the reality when warnings are in force."],["Allow at least 30 minutes extra for the journey.","Delays build up through the day in bad weather."],["Keep your ticket and delay-repay details safe.","If your train is delayed, you may be able to claim money back."]],
+ dog:[["Keep your dog on a lead in bad weather.","Dogs can bolt if they are scared by wind, thunder or lightning."],["Take your phone and a torch if you are walking in the dark.","You may need light and help on a slippery or flooded path."],["Tell someone where you are walking and when you will be back.","So someone can raise the alarm if you do not return."]],
+ event:[["Have a bad-weather plan ready before the day.","Know in advance what you will do if conditions turn."],["Tell guests in advance what to bring and where to shelter.","Guests who know the plan are safer and happier."],["Check the site the day before.","Ground, access and shelter — walk it yourself before the event."]]
+};
+const ADVICE={
+ driving:{
+  rain:[["Never drive through flood water.","30 cm of water can float a car, and just 15 cm can knock a person off their feet."],["Slow down and double your following distance.","Use dipped headlights, not full beam, in heavy rain."]],
+  wind:[["Grip the wheel firmly and slow down on exposed roads and bridges.","Gusts can push a car sideways without warning."],["Watch for fallen trees and debris.","Give high-sided vehicles and caravans extra room."]],
+  snow:[["Only drive if you must.","Clear all snow from the car, including the roof, before you set off."],["Pack a blanket, warm clothes, water, a shovel and a phone charger.","If you get stuck, you may be waiting a long time for help."]],
+  ice:[["Drive slowly and brake gently.","Sudden braking can send you into a skid on ice."],["Watch for ice on bridges and in shaded spots.","Ice forms there first and melts last."]],
+  thunderstorm:[["If hail or lightning gets heavy, pull over somewhere safe and wait it out.","Do not keep driving through a severe storm."],["Avoid parking under trees.","Branches can come down in a storm."]],
+  lightning:[["Stay inside the car if lightning is close.","A car is one of the safest places to be in a lightning storm."],["Avoid touching metal parts inside the car.","While lightning is overhead, keep your hands off the steering wheel and radio."]],
+  fog:[["Use dipped headlights and fog lights.","Never use full beam — it reflects back and makes visibility worse."],["Slow right down and leave a bigger gap.","You need time to stop for what you cannot see yet."]],
+  heat:[["Check your coolant and tyre pressure before a long drive.","Hot weather is when cooling systems and tyres fail."],["Carry water — and never leave children or pets in a parked car.","Even for a few minutes, a parked car becomes dangerously hot."]]
+ },
+ train:{
+  rain:[["Check National Rail before you leave.","Flooding can close lines with no warning."],["Allow extra time.","Wet-weather delays build up through the day."]],
+  wind:[["Check before you travel.","Trees on the line are the biggest cause of wind delays."],["Expect cancellations on some routes.","Overhead wires can fail in strong winds."]],
+  snow:[["Check live departures, not the timetable.","Services are often reduced in snow."],["Dress warmly.","Station waits can be long when services are delayed."]],
+  ice:[["Hold the handrail on platforms.","Platforms can be icy — walk, do not run for a train."],["Allow extra time.","Ice slows boarding and can delay services."]],
+  thunderstorm:[["Check live departures again before you head to the station.","Lightning can knock out signalling — expect delays even after the storm passes."],["Wait inside if the storm is overhead.","Do not stand on an open platform in lightning."]],
+  lightning:[["Wait inside the station building if lightning is overhead.","Stay away from open platforms and metal structures."],["Check for delays.","Strikes can affect power and signalling."]],
+  fog:[["Allow extra time, especially if you have a connection.","Trains usually keep running in fog, but services can run slower than normal."],["Check live departures.","Fog can delay flights and connecting services too."]],
+  heat:[["Carry water.","Trains can get very hot when air conditioning struggles in extreme heat."],["Expect speed limits and delays.","Rails can buckle in extreme heat, so trains run slower."]]
+ },
+ dog:{
+  rain:[["Keep walks shorter and avoid rivers and streams.","Water levels rise fast in heavy rain."],["Dry your dog off when you get home.","Especially ears and paws, which stay damp and cold."]],
+  wind:[["Keep your dog on a lead near trees.","Branches can fall without warning."],["Avoid coastal paths and cliff tops.","Strong gusts can knock a dog — or you — off balance."]],
+  snow:[["Keep walks short and wipe your dog's paws after.","Salt and grit sting cracked pads."],["Put a coat on short-haired or older dogs.","They feel the cold fast in snow."]],
+  ice:[["Keep your dog on a lead on icy paths.","A slip can injure you both."],["Never let your dog walk on a frozen lake or pond.","The ice can break — and dogs cannot climb out easily."]],
+  thunderstorm:[["Walk early, before the storms arrive.","Dogs can panic at thunder — keep them on a lead."],["If thunder starts while you are out, head home calmly.","Do not run — a calm walk home is safest."]],
+  lightning:[["Get indoors as soon as you hear thunder.","Never shelter under a tree."],["Keep your dog close and on a lead.","Until the storm has fully passed."]],
+  fog:[["Keep your dog on a lead.","You cannot see them if they run off in fog."],["Wear something bright and put a light or hi-vis on your dog.","So others — and you — can see them."]],
+  heat:[["Walk early in the morning or late in the evening.","Never in the midday heat."],["Test the pavement with your hand for 5 seconds.","If it is too hot for you, it is too hot for paws. Bring water."]]
+ },
+ event:{
+  rain:[["Check the ground the day before.","Wet ground turns to mud fast underfoot."],["Provide covered shelter and tell guests to bring waterproofs.","A dry place to stand changes everything."]],
+  wind:[["Check the wind rating of gazebos and tents.","Peg or weigh them down properly."],["Have a plan to take structures down quickly.","If gusts pick up, a gazebo becomes a sail."]],
+  snow:[["Check access roads and grit paths and steps before guests arrive.","Guests cannot enjoy an event they cannot reach safely."],["Consider moving the event indoors.","If snow is forecast to settle, an indoor venue is the safe call."]],
+  ice:[["Grit walkways and car parks.","Warn guests about icy patches."],["If paths cannot be made safe, postpone.","A fall can ruin the day — and a guest."]],
+  thunderstorm:[["Have an indoor backup ready.","And a clear point where you call the event off."],["Never hold an outdoor event under trees or near metal structures.","In a storm, both attract lightning."]],
+  lightning:[["If lightning is forecast, move the event indoors or postpone it.","No event is worth a lightning strike."],["Have a safe building nearby.","Somewhere everyone can shelter quickly."]],
+  fog:[["Tell guests to allow extra travel time.","Fog slows every kind of journey."],["Make sure the site is easy to find and well lit.","In low visibility, signs and lights matter."]],
+  heat:[["Provide shade and free water.","And set up a cool rest area."],["Move the event to the morning or evening if you can.","Watch for signs of heatstroke in guests."]]
+ }
+};
+const VERDICT={
+ none:{t:"Go ahead",d:"No weather warning for your area on that day. Normal plans — but keep an eye on the forecast, because warnings can be issued at short notice."},
+ yellow:{
+  driving:{t:"Go, with care",d:"You can still go, but allow extra time and check conditions before you leave."},
+  train:{t:"Go, allow extra time",d:"Trains should run, but delays are possible — check live departures before you leave."},
+  dog:{t:"Go, keep it short",d:"A shorter walk near home is fine. Keep your dog on a lead."},
+  event:{t:"Go, with a backup plan",d:"The event can go ahead, but have shelter and a wet-weather plan ready."}
+ },
+ amber:{
+  driving:{t:"Think twice",d:"Only travel if you must. If you do go, allow a lot of extra time and check conditions first."},
+  train:{t:"Expect delays",d:"Delays and cancellations are likely. Check live departures and have a backup plan."},
+  dog:{t:"Short walk only",d:"Keep it short and close to home, on a lead. Skip it if conditions worsen."},
+  event:{t:"Postpone if you can",d:"An amber warning means a real chance of disruption. If you can move it, move it."}
+ },
+ red:{
+  driving:{t:"Do not travel",d:"Dangerous weather is expected. Stay home unless your journey is truly essential."},
+  train:{t:"Do not travel",d:"Services are likely to be cancelled. Only travel if it is essential."},
+  dog:{t:"Stay home",d:"Do not walk in a red warning. Keep your dog inside and wait for the warning to pass."},
+  event:{t:"Cancel or postpone",d:"A red warning means dangerous weather. Cancel or move the event — no event is worth the risk."}
+ }
+};
+let state={act:"driving",when:"today",date:null,type:"rain",level:"amber"};
+function pickPills(container,attr,val){
+  container.querySelectorAll(".pill").forEach(p=>p.classList.toggle("on",p.dataset[attr]===val));
+}
+function initPills(){
+  document.querySelectorAll("#actGrid .act").forEach(el=>{
+    el.addEventListener("click",()=>{
+      document.querySelectorAll("#actGrid .act").forEach(a=>a.classList.remove("on"));
+      el.classList.add("on"); state.act=el.dataset.act;
+    });
+  });
+  document.querySelectorAll("#whenPills .pill").forEach(el=>{
+    el.addEventListener("click",()=>{
+      pickPills($("whenPills"),"when",el.dataset.when);
+      state.when=el.dataset.when;
+      $("dateWrap").style.display=el.dataset.when==="date"?"block":"none";
+      if(el.dataset.when==="date"&&!$("planDate").value){$("planDate").value=isoDate(new Date());}
+    });
+  });
+  document.querySelectorAll("#typePills .pill").forEach(el=>{
+    el.addEventListener("click",()=>{pickPills($("typePills"),"type",el.dataset.type);state.type=el.dataset.type;});
+  });
+  document.querySelectorAll("#levelPills .pill").forEach(el=>{
+    el.addEventListener("click",()=>{pickPills($("levelPills"),"level",el.dataset.level);state.level=el.dataset.level;});
+  });
+  const today=new Date();
+  const max=new Date(today); max.setDate(max.getDate()+7);
+  $("planDate").min=isoDate(today); $("planDate").max=isoDate(max); $("planDate").value=isoDate(today);
+  $("planDate").addEventListener("change",()=>{state.date=$("planDate").value;});
+}
+function isoDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function planDateObj(){
+  const t=new Date();
+  if(state.when==="tomorrow"){const d=new Date(t);d.setDate(d.getDate()+1);return d;}
+  if(state.when==="date"&&$("planDate").value){return new Date($("planDate").value+"T12:00:00");}
+  return t;
+}
+function fmtDate(d){return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+function pcArea(v){
+  const m=v.trim().toUpperCase().match(/^([A-Z]{1,2})\d/);
+  return m?m[1]:null;
+}
+$("postcode").addEventListener("input",()=>{
+  const v=$("postcode").value.trim().toUpperCase();
+  const area=pcArea(v);
+  if(!area){$("pcHint").textContent="Or pick your region below. Postcodes from the Channel Islands (GY, JE) and Isle of Man (IM) are not covered by Met Office UK warnings.";return;}
+  if(area==="GY"||area==="JE"||area==="IM"){$("pcHint").textContent="That postcode is the Channel Islands or Isle of Man — they are not covered by Met Office UK warnings, so pick the nearest UK region or check your local service.";return;}
+  const reg=PC[area];
+  if(reg){$("region").value=reg;$("pcHint").textContent="Postcode area "+area+" — that's "+reg+". Region set automatically.";}
+  else{$("pcHint").textContent="That postcode area is not recognised — please pick your region below.";}
+});
+function check(){
+  const region=$("region").value;
+  if(!region){alert("Please pick your region first.");$("region").focus();return;}
+  const act=ACTS[state.act], type=TYPES[state.type], lvl=state.level;
+  const date=planDateObj();
+  const dateLabel=state.when==="today"?"Today":state.when==="tomorrow"?"Tomorrow":fmtDate(date);
+  $("resKicker").textContent=act.label+" · "+region+" · "+dateLabel;
+  const badge=$("resBadge");
+  if(lvl==="none"){
+    badge.className="badge none"; badge.textContent="No weather warning";
+    $("resHeadline").textContent="No warning for "+region+" — "+act.noun+" looks fine.";
+    $("resMeta").textContent="Checked for "+dateLabel+". Warnings can be issued at short notice, so check the Met Office page again before you go.";
+    $("resVerdict").className="verdict none";
+    $("verdictTitle").textContent=VERDICT.none.t;
+    $("verdictText").textContent=VERDICT.none.d;
+    $("impactList").innerHTML="<li>No severe weather is expected for your area on that day.</li><li>Normal plans — just check the forecast once more before you leave.</li>";
+    $("redCallout").style.display="none";
+  }else{
+    const lvlLabel=lvl.charAt(0).toUpperCase()+lvl.slice(1);
+    badge.className="badge "+lvl; badge.textContent=lvlLabel+" weather warning";
+    $("resHeadline").textContent=type.headline.replace("{plan}",act.noun);
+    $("resMeta").textContent=lvlLabel+" "+type.label.toLowerCase()+" warning · "+region+" · "+dateLabel+".";
+    $("resVerdict").className="verdict "+lvl;
+    const v=VERDICT[lvl][state.act];
+    $("verdictTitle").textContent=v.t;
+    $("verdictText").textContent=v.d;
+    $("impactList").innerHTML=IMPACT[state.type][lvl].map(i=>"<li>"+i+"</li>").join("");
+    $("redCallout").style.display=lvl==="red"?"block":"none";
+  }
+  const items=[...BASE[state.act],...(lvl==="none"?[]:ADVICE[state.act][state.type])];
+  $("checklist").innerHTML=items.map((it,i)=>'<label class="check"><input type="checkbox" data-i="'+i+'"><span><b>'+it[0]+'</b><span class="s">'+it[1]+'</span></span></label>').join("");
+  updateCount();
+  $("checklist").querySelectorAll("input").forEach(cb=>{
+    cb.addEventListener("change",()=>{
+      cb.closest(".check").classList.toggle("done",cb.checked);
+      updateCount();
+    });
+  });
+  $("results").style.display="block";
+  $("results").scrollIntoView({behavior:"smooth"});
+  state.lastResult={region:region,dateLabel:dateLabel,act:act,type:type,level:lvl,items:items};
+}
+function updateCount(){
+  const boxes=$("checklist").querySelectorAll("input");
+  const done=[...boxes].filter(b=>b.checked).length;
+  $("checkCount").textContent="— "+done+" of "+boxes.length+" ticked";
+}
+$("checkBtn").addEventListener("click",check);
+$("copyBtn").addEventListener("click",()=>{
+  const r=state.lastResult; if(!r)return;
+  const lvl=r.level==="none"?"No weather warning":r.level.charAt(0).toUpperCase()+r.level.slice(1)+" "+r.type.label.toLowerCase()+" warning";
+  const v=r.level==="none"?VERDICT.none:VERDICT[r.level][state.act];
+  const lines=[lvl+" — "+r.act.label+" in "+r.region+" ("+r.dateLabel+")","Verdict: "+v.t+" — "+v.d,"","Checklist:"];
+  r.items.forEach(it=>lines.push("• "+it[0]));
+  lines.push("","Checked on tool.maliksubhan.top/uk-weather-warning-impact-checker/ — always confirm live warnings on the Met Office site.");
+  navigator.clipboard.writeText(lines.join("\n")).then(()=>{$("copyMsg").textContent="Copied — paste it anywhere.";}).catch(()=>{$("copyMsg").textContent="Copy did not work in this browser — select the text above instead.";});
+});
+$("shareCardBtn").addEventListener("click",()=>{
+  const r=state.lastResult; if(!r)return;
+  const c=$("shareCanvas"),ctx=c.getContext("2d");
+  const lvl=r.level==="none"?"none":r.level;
+  const colors={none:"#166534",yellow:"#a16207",amber:"#b45309",red:"#b91c1c"};
+  ctx.fillStyle="#12242e";ctx.fillRect(0,0,1080,1080);
+  ctx.fillStyle=colors[lvl];ctx.fillRect(0,0,1080,180);
+  ctx.fillStyle="#fff";ctx.font="800 44px system-ui, sans-serif";ctx.textAlign="left";
+  const lvlText=r.level==="none"?"NO WEATHER WARNING":r.level.toUpperCase()+" WEATHER WARNING";
+  ctx.fillText(lvlText,60,110);
+  ctx.fillStyle="#fff";ctx.font="800 58px system-ui, sans-serif";
+  const head=r.level==="none"?"No warning for "+r.region:r.type.headline.replace("{plan}",r.act.noun);
+  wrapText(ctx,head,60,280,960,70);
+  ctx.font="700 40px system-ui, sans-serif";ctx.fillStyle="#fde68a";
+  const v=r.level==="none"?VERDICT.none:VERDICT[r.level][state.act];
+  wrapText(ctx,"Verdict: "+v.t,60,480,960,52);
+  ctx.font="400 36px system-ui, sans-serif";ctx.fillStyle="#e2e8f0";
+  wrapText(ctx,v.d,60,560,960,50);
+  ctx.font="800 36px system-ui, sans-serif";ctx.fillStyle="#fff";
+  ctx.fillText("Your checklist:",60,720);
+  ctx.font="400 34px system-ui, sans-serif";ctx.fillStyle="#e2e8f0";
+  let y=780;
+  r.items.slice(0,4).forEach(it=>{wrapText(ctx,"• "+it[0],60,y,960,46);y+=92;});
+  ctx.font="700 32px system-ui, sans-serif";ctx.fillStyle="#94a3b8";
+  ctx.fillText("tool.maliksubhan.top",60,1010);
+  const a=document.createElement("a");
+  a.download="weather-warning-plan.png";a.href=c.toDataURL("image/png");a.click();
+});
+function wrapText(ctx,text,x,y,maxW,lh){
+  const words=text.split(" ");let line="",yy=y;
+  for(const w of words){
+    const test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;}
+    else{line=test;}
+  }
+  ctx.fillText(line,x,yy);
+}
+initPills();
+</script>
+</body>
+</html>
