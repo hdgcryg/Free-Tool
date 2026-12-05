@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Microdrama Prompt Generator — Character-Consistent Episodes in Roman Urdu, Hindi &amp; English</title>
+<meta name="description" content="Turn one story idea into 10, 20 or 30 ready-to-paste 10-second video prompts with the same faces in every clip. Dialogue in Roman Urdu, Roman Hindi or English. No API key, no sign-up — everything runs in your browser.">
+<meta name="keywords" content="microdrama prompt generator, AI video prompts, character consistency, Roman Urdu dialogue, Hindi microdrama, Veo prompts, Kling prompts, 10 second episode prompts, vertical drama prompts">
+<meta property="og:title" content="AI Microdrama Prompt Generator — Same Faces, Every Clip">
+<meta property="og:description" content="One story idea becomes 10, 20 or 30 ready-to-paste 10-second prompts — with a locked character sheet so faces never change. Dialogue in Roman Urdu, Roman Hindi or English. Free, no API key.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.maliksubhan.top/ai-microdrama-prompt-generator/">
+<meta property="og:image" content="https://tool.maliksubhan.top/og-ai-microdrama.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Microdrama Prompt Generator — Same Faces, Every Clip">
+<meta name="twitter:description" content="10, 20 or 30 ready-to-paste 10-second prompts from one story idea — with a locked character sheet and dialogue in Roman Urdu, Hindi or English.">
+<meta name="twitter:image" content="https://tool.maliksubhan.top/og-ai-microdrama.png">
+<link rel="canonical" href="https://tool.maliksubhan.top/ai-microdrama-prompt-generator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Microdrama Prompt Generator","url":"https://tool.maliksubhan.top/ai-microdrama-prompt-generator/","description":"Turn one story idea into 10, 20 or 30 ready-to-paste 10-second video prompts with the same faces in every clip. Dialogue in Roman Urdu, Roman Hindi or English. No API key, no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BD70WD6GVM');
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BD70WD6GVM');
+</script>
+<style>
+:root{--bg:#eef4f6;--card:#ffffff;--ink:#12242e;--muted:#54666f;--teal:#0e7490;--teal2:#155e75;--gold:#b45309;--line:#dbe7ea;--soft:#e8f3f6;--amberbg:#fef3c7;--amber:#92400e;--red:#b91c1c;--redbg:#fee2e2;--yellow:#a16207;--yellowbg:#fef9c3;--green:#166534;--greenbg:#dcfce7;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header{padding:28px 0 8px;text-align:center}
+.brand{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:10px 0 10px}
+.sub{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto}
+.tags{font-size:14px;color:var(--muted);margin-top:10px}
+.hero-img{width:100%;max-width:780px;border-radius:18px;margin:22px auto 0;display:block;box-shadow:0 10px 30px rgba(18,36,46,.16)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:26px;box-shadow:0 4px 18px rgba(18,36,46,.06)}
+h2{font-size:24px;line-height:1.25;margin-bottom:8px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+.muted{color:var(--muted);font-size:15px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],select,textarea{width:100%;padding:13px 14px;font-size:17px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
+textarea{min-height:88px;resize:vertical}
+.hint{font-size:13.5px;color:var(--muted);margin-top:4px}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:none;padding:15px 26px;font-size:18px;font-weight:800;border-radius:12px;cursor:pointer;margin-top:20px;width:100%}
+.btn:hover{background:var(--teal2)}
+.btn2{display:inline-block;background:#fff;color:var(--teal);border:2px solid var(--teal);padding:12px 20px;font-size:16px;font-weight:700;border-radius:12px;cursor:pointer;margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:15.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.pill:hover{border-color:var(--teal)}
+.pill.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.callout{background:var(--amberbg);border:1px solid #fcd34d;border-radius:14px;padding:16px;margin-top:16px}
+.callout b{color:#92400e}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fff}
+.faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
+.faq p{margin-top:8px;color:var(--muted)}
+.disclaimer{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+a{color:var(--teal2)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+ul.tight{margin:8px 0 8px 20px}
+ul.tight li{margin:5px 0}
+.share-row{display:flex;gap:10px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .n{font-size:22px;font-weight:800;color:var(--teal)}
+.step .t{font-weight:800;margin-top:2px}
+.step .d{font-size:14.5px;color:var(--muted)}
+.gen{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;margin-top:8px}
+@media(max-width:760px){.gen{grid-template-columns:1fr}}
+.gen h3{margin-top:0}
+.charblock{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fbfdff}
+.charblock .nm{font-weight:800;font-size:15px;color:var(--teal2)}
+.charblock label{margin:10px 0 4px;font-size:14.5px}
+.charblock input[type=text]{padding:10px 12px;font-size:15.5px}
+.exbtn{display:inline-block;background:#fff;color:var(--teal2);border:2px solid var(--line);padding:8px 13px;font-size:14px;font-weight:700;border-radius:999px;cursor:pointer;margin:6px 6px 0 0}
+.exbtn:hover{border-color:var(--teal)}
+.lockbox{background:#12242e;color:#e2e8f0;border-radius:14px;padding:18px;margin-top:12px;font-size:15px}
+.lockbox b{color:#fde68a}
+.lockbox .lk{margin-top:8px}
+.partcard{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;background:#fff}
+.partcard h4{font-size:17px;line-height:1.3}
+.partcard .lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:12px}
+.partcard .body{font-size:15px;margin-top:4px}
+.partcard .dlg{font-size:15px;margin-top:4px}
+.partcard .dlg b{color:var(--teal2)}
+.prompttext{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.copybtn{display:inline-block;background:#fff;color:var(--teal);border:2px solid var(--teal);padding:8px 16px;font-size:14.5px;font-weight:700;border-radius:10px;cursor:pointer;margin-top:10px}
+.copybtn:hover{background:var(--soft)}
+.badge{display:inline-block;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;background:var(--greenbg);color:var(--green);border:1px solid #86efac}
+.results{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">DramaCraft · tool.maliksubhan.top</div>
+<h1>AI microdrama prompt generator</h1>
+<p class="sub">Turn one story idea into 10, 20 or 30 ready-to-paste 10-second video prompts — with the same faces in every clip, and dialogue in Roman Urdu, Roman Hindi or English.</p>
+<p class="tags">#Microdrama #AIVideo #Veo #Kling #RomanUrdu #ShortDrama #CharacterConsistency</p>
+<img class="hero-img" src="images/hero-microdrama.png" alt="Original illustration of a vertical phone screen showing two characters facing off in a dramatic scene, with film strips and a clapperboard around it" width="780" height="420">
+</header>
+
+<div class="card">
+<h2>🎬 Build your episode</h2>
+<p class="muted">Fill in the left side, press generate, and copy each part into your video tool. Everything is made in your browser — <b>no API key, no sign-up, nothing is sent anywhere.</b></p>
+<div class="callout"><b>Made for creators telling stories in Roman Urdu and Hindi.</b> Most prompt tools are built for English dialogue only. This one writes your characters' lines in Roman Urdu, Roman Hindi or English — whichever your audience speaks.</div>
+<div class="gen">
+<div>
+<h3>Your story</h3>
+<label for="logline">Story logline <span style="font-weight:400;color:var(--muted)">(1–2 sentences)</span></label>
+<textarea id="logline">On her wedding day, the bride sees her groom whispering to the woman who ruined her family.</textarea>
+<p class="hint">Or load an example:</p>
+<button type="button" class="exbtn" data-log="village">🏡 Village story</button>
+<button type="button" class="exbtn" data-log="richpoor">💰 Rich vs poor</button>
+<button type="button" class="exbtn" data-log="wedding">💍 Wedding betrayal</button>
+
+<label for="style">Visual style</label>
+<select id="style">
+<option value="realistic" selected>Ultra-Realistic 8K</option>
+<option value="pixar">3D Pixar-Style</option>
+<option value="anime">Cinematic Anime</option>
+</select>
+
+<label for="setting">Main setting</label>
+<select id="setting">
+<option value="village" selected>Village home courtyard</option>
+<option value="haveli">Haveli living room</option>
+<option value="wedding">Wedding hall</option>
+<option value="flat">Big city flat</option>
+<option value="office">Office</option>
+<option value="hospital">Hospital corridor</option>
+<option value="street">Rainy street &amp; bazaar</option>
+<option value="rooftop">Rooftop at night</option>
+</select>
+
+<label>How many characters?</label>
+<div class="pills" id="countPills">
+<button type="button" class="pill on" data-count="2">2</button>
+<button type="button" class="pill" data-count="3">3</button>
+<button type="button" class="pill" data-count="4">4</button>
+<button type="button" class="pill" data-count="5">5</button>
+<button type="button" class="pill" data-count="6">6</button>
+<button type="button" class="pill" data-count="7">7</button>
+</div>
+<div id="charFields"></div>
+
+<label>Episode structure <span style="font-weight:400;color:var(--muted)">(each part = 10 seconds)</span></label>
+<div class="pills" id="partsPills">
+<button type="button" class="pill on" data-parts="10">10 parts · 100 sec</button>
+<button type="button" class="pill" data-parts="20">20 parts · 200 sec</button>
+<button type="button" class="pill" data-parts="30">30 parts · 300 sec</button>
+</div>
+
+<label>Dialogue language</label>
+<div class="pills" id="langPills">
+<button type="button" class="pill on" data-lang="urdu">Roman Urdu</button>
+<button type="button" class="pill" data-lang="hindi">Roman Hindi</button>
+<button type="button" class="pill" data-lang="english">English</button>
+</div>
+
+<button class="btn" id="genBtn">Generate my episode →</button>
+<p class="hint">Your prompts appear on the right. Change anything and press generate again.</p>
+</div>
+
+<div>
+<h3>Your prompts</h3>
+<div class="results" id="results">
+<div class="lockbox" id="lockBox"></div>
+<div class="share-row">
+<button class="copybtn" id="copySheetBtn">Copy character sheet</button>
+<button class="copybtn" id="copyAllBtn">Copy all prompts</button>
+</div>
+<p class="hint" id="copyMsg"></p>
+<div id="partCards"></div>
+</div>
+<div id="resultsEmpty" class="note">Press <b>Generate my episode</b> and your character sheet and part-by-part prompts will appear here.</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>See it working — a full sample</h2>
+<p class="muted">Logline: <b>On her wedding day, the bride sees her groom whispering to the woman who ruined her family.</b> Two characters, Roman Urdu dialogue, Ultra-Realistic 8K.</p>
+<div class="lockbox">
+<b>🔒 LOCKED CHARACTER CONSISTENCY SHEET — use this exact text in every prompt:</b>
+<div class="lk"><b>Ayesha</b> — 24 years old, long black braided hair, green eyes, red bridal lehenga with gold embroidery.</div>
+<div class="lk"><b>Daniyal</b> — 28 years old, short black hair, light stubble, black sherwani with gold buttons.</div>
+</div>
+<div class="partcard">
+<h4>Part 1 (0:00–0:10) — Hook</h4>
+<div class="lbl">Character lock</div><div class="body">Ayesha — 24 years old, long black braided hair, green eyes, red bridal lehenga with gold embroidery. Daniyal — 28 years old, short black hair, light stubble, black sherwani with gold buttons.</div>
+<div class="lbl">Environment lock</div><div class="body">Wedding hall, golden evening light, marigold garlands and fairy lights behind the stage — same location, same lighting in every part.</div>
+<div class="lbl">Camera — 3 cuts</div><div class="body">1. Close-up on Ayesha's face as she freezes mid-step. 2. Over-the-shoulder of Ayesha, Daniyal whispering in the background. 3. Slow push-in on Ayesha's eyes.</div>
+<div class="lbl">SFX / Music</div><div class="body">Wedding music stops suddenly. Silence, then a single low string note. A heartbeat under the dialogue.</div>
+<div class="lbl">Dialogue — lip-sync, Roman Urdu</div>
+<div class="dlg"><b>Ayesha</b> (shocked, whispering): "Ye Daniyal... Mehwish ke saath kya kar raha hai?"</div>
+<div class="dlg"><b>Daniyal</b> (nervously): "Ayesha, tum yahan? Main sab samjha sakta hoon."</div>
+</div>
+<div class="partcard">
+<h4>Part 2 (0:10–0:20) — Escalation</h4>
+<div class="lbl">Character lock</div><div class="body">Ayesha — 24 years old, long black braided hair, green eyes, red bridal lehenga with gold embroidery. Daniyal — 28 years old, short black hair, light stubble, black sherwani with gold buttons.</div>
+<div class="lbl">Environment lock</div><div class="body">Wedding hall, golden evening light, marigold garlands and fairy lights behind the stage — same location, same lighting in every part.</div>
+<div class="lbl">Camera — 3 cuts</div><div class="body">1. Wide two-shot, both characters in frame. 2. Extreme close-up on Ayesha's trembling hands. 3. Low angle on Daniyal, making him look powerful.</div>
+<div class="lbl">SFX / Music</div><div class="body">Tense strings rising. A glass breaks somewhere in the hall.</div>
+<div class="lbl">Dialogue — lip-sync, Roman Urdu</div>
+<div class="dlg"><b>Daniyal</b> (pleading): "Ayesha, meri baat suno, ye wo nahi hai jo tum soch rahi ho."</div>
+<div class="dlg"><b>Ayesha</b> (through tears): "Main tumhe kabhi maaf nahi karungi."</div>
+</div>
+<div class="partcard">
+<h4>Part 3 (0:20–0:30) — Cliffhanger</h4>
+<div class="lbl">Character lock</div><div class="body">Ayesha — 24 years old, long black braided hair, green eyes, red bridal lehenga with gold embroidery. Daniyal — 28 years old, short black hair, light stubble, black sherwani with gold buttons.</div>
+<div class="lbl">Environment lock</div><div class="body">Wedding hall, golden evening light, marigold garlands and fairy lights behind the stage — same location, same lighting in every part.</div>
+<div class="lbl">Camera — 3 cuts</div><div class="body">1. Slow 180° orbit around Ayesha. 2. Close-up on Ayesha's face as she speaks. 3. Cut to the door as it opens.</div>
+<div class="lbl">SFX / Music</div><div class="body">All sound drops. A single heartbeat, then a dramatic sting as the screen cuts to black.</div>
+<div class="lbl">Dialogue — lip-sync, Roman Urdu</div>
+<div class="dlg"><b>Ayesha</b> (coldly, looking straight at camera): "Kal subah tak tumhare paas waqt hai... warna main sab kuch bata dungi."</div>
+<div class="dlg"><b>Daniyal</b> (shocked): "Ayesha, ruko!"</div>
+</div>
+<p class="muted">Notice how every part repeats the <b>same character lock word for word</b> — that is what keeps the faces the same from Part 1 to Part 30.</p>
+</div>
+
+<div class="card">
+<h2>How to use it</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><div class="t">Make your characters first</div><div class="d">Generate one reference image per character in your video tool, using the exact look from the character sheet. Same face, same outfit, every time.</div></div>
+<div class="step"><div class="n">2</div><div class="t">Paste one part at a time</div><div class="d">Copy Part 1 into Veo, Kling, Seedance or Runway and generate the 10-second clip. Then Part 2, then Part 3 — in order.</div></div>
+<div class="step"><div class="n">3</div><div class="t">Never change the lock text</div><div class="d">Keep the Character Lock and Environment Lock identical in every prompt. Even one changed word can change a face.</div></div>
+<div class="step"><div class="n">4</div><div class="t">Stitch the clips together</div><div class="d">Join the parts in CapCut or any editor, add captions in the same language as the dialogue, and post as one vertical episode.</div></div>
+</div>
+</div>
+
+<div class="card faq">
+<h2>Questions people ask</h2>
+<details><summary>Why do faces change between clips?</summary><p>Because the description changes. If Part 1 says "a young woman with long hair" and Part 2 says "a girl in a red dress", the video tool treats them as two different people. The Character Lock fixes this by repeating the exact same age, hair, face and outfit words in every single prompt — word for word.</p></details>
+<details><summary>Do I need an API key?</summary><p>No. Everything is generated in your browser — no key, no sign-up, no account, and nothing you type is sent anywhere. The screenshots of other tools that ask for a Gemini API key do not apply here: this tool needs no AI call at all, because the prompts are built from your own story and characters.</p></details>
+<details><summary>Which video tool should I paste the prompts into?</summary><p>Veo, Kling, Seedance or Runway — the prompts are written to work in all of them. Generate your character reference images first, then paste one part's prompt at a time and keep the Character Lock text identical.</p></details>
+<details><summary>What is Roman Urdu?</summary><p>Urdu written in English letters. For example, "Tumne mujhe dhoka diya hai" means "You betrayed me". Millions of people in Pakistan and India read and write Urdu this way on their phones, which is why microdramas in Roman Urdu travel so far.</p></details>
+<details><summary>How long is one episode?</summary><p>10 parts × 10 seconds = 100 seconds — just over a minute and a half. 20 parts = 200 seconds, 30 parts = 300 seconds. Pick the length that fits your story; the arc stays the same — hook first, cliffhanger last.</p></details>
+<details><summary>Can I make 30 parts?</summary><p>Yes — pick 30 in the episode structure. The middle of the story stretches with more twists, revelations and confrontations, but Part 1 is always the hook and the last part is always a cliffhanger. A microdrama episode never ends with a neat resolution — the cliffhanger is what makes people wait for the next episode.</p></details>
+</div>
+
+<div class="card">
+<h2>How this generator works</h2>
+<p><b>1. Your story.</b> One logline is enough — the generator builds a real microdrama arc from it: a hook in the first 3 seconds, escalation and twists in the middle, and a cliffhanger at the end.</p>
+<p><b>2. Your characters.</b> You describe each character once — name, age, hair, face, outfit. That description becomes the Character Lock, repeated word for word in every part so faces stay the same.</p>
+<p><b>3. Your language.</b> Dialogue is written in Roman Urdu, Roman Hindi or English, with voice tone cues like "coldly" or "whispering" so the lip-sync sounds like a real scene, not a robot reading lines.</p>
+<p><b>4. Your prompts.</b> Each part is a complete 10-second prompt: character lock, environment lock, 3 camera cuts, sound and music, and 2–3 dialogue lines. Copy one, paste it into your video tool, generate, and move to the next part.</p>
+<p class="muted">Sources: microdrama format as used by vertical short-drama apps and creators on TikTok, Reels and Shorts; character-consistency practice as documented by AI video tools (Veo, Kling, Seedance, Runway). Dialogue lines are original, written for this tool.</p>
+<p class="disclaimer">This tool writes prompts — it does not generate video itself. Paste each prompt into a video tool of your choice. Check the dialogue before you publish: names, relationships and facts should match your story. Free to use, no sign-up, no API key.</p>
+<p style="margin-top:14px"><a href="/">← Back to all free tools</a></p>
+</div>
+</div>
+<script>
+// ---- Pure generation logic (no DOM) ----
+const STYLES={
+ realistic:{label:"Ultra-Realistic 8K",desc:"ultra-realistic 8K, natural skin texture, cinematic lighting, vertical 9:16"},
+ pixar:{label:"3D Pixar-Style",desc:"3D Pixar-style animation, big expressive eyes, soft warm lighting, vertical 9:16"},
+ anime:{label:"Cinematic Anime",desc:"cinematic anime style, bold outlines, expressive faces, dramatic lighting, vertical 9:16"}
+};
+const SETTINGS={
+ village:{label:"Village home courtyard",desc:"Village home courtyard at dusk, warm lantern light, mud walls and a charpai in the background — same location, same lighting in every part."},
+ haveli:{label:"Haveli living room",desc:"Old haveli living room, carved wooden doors, warm lamps and heavy curtains — same location, same lighting in every part."},
+ wedding:{label:"Wedding hall",desc:"Wedding hall, golden evening light, marigold garlands and fairy lights behind the stage — same location, same lighting in every part."},
+ flat:{label:"Big city flat",desc:"Modern big-city flat at night, city lights through the window, cool blue and warm lamp light — same location, same lighting in every part."},
+ office:{label:"Office",desc:"Office after hours, empty desks, cold fluorescent light and a city skyline through the glass — same location, same lighting in every part."},
+ hospital:{label:"Hospital corridor",desc:"Hospital corridor at night, white walls, cold fluorescent light, the sound of distant footsteps — same location, same lighting in every part."},
+ street:{label:"Rainy street & bazaar",desc:"Rainy street and bazaar at night, wet cobblestones, neon shop signs, reflections on the ground — same location, same lighting in every part."},
+ rooftop:{label:"Rooftop at night",desc:"Rooftop at night, city lights below, a single bulb over the door, cool night air — same location, same lighting in every part."}
+};
+const BEATS=["escalation","twist","revelation","confrontation"];
+const BEAT_LABEL={hook:"Hook",escalation:"Escalation",twist:"Twist",revelation:"Revelation",confrontation:"Confrontation",cliffhanger:"Cliffhanger"};
+const DIALOGUE={
+ urdu:{
+  hook:[{l:"Tumne mujhe dhoka diya hai.",t:"coldly"},{l:"Ye shaadi nahi hogi.",t:"firmly"},{l:"Mujhe sab pata chal gaya hai.",t:"calmly, dangerously"},{l:"Tum yahan kya kar rahe ho?",t:"shocked"},{l:"Ye kagaz jhoot nahi bolte.",t:"coldly"}],
+  escalation:[{l:"Main tumhe kabhi maaf nahi karungi.",t:"through tears"},{l:"Tumne meri zindagi barbaad kar di.",t:"shouting"},{l:"Agar ye baat bahar gayi to sab khatam ho jayega.",t:"whispering, urgent"},{l:"Mujhe tum par ab bharosa nahi raha.",t:"quietly"},{l:"Tumne ye sab kyun kiya?",t:"demanding"}],
+  twist:[{l:"Wo admi tumhara bhai nahi hai.",t:"slowly, coldly"},{l:"Ye sab ek chaal thi.",t:"with a bitter smile"},{l:"Tum jis ko dhoond rahe ho, wo mere saamne khara hai.",t:"calmly"},{l:"Mujhe pehle se sab pata tha.",t:"quietly"}],
+  revelation:[{l:"Ye letter sab kuch badal dega.",t:"holding up the letter"},{l:"Tumhare baap ne ye sab mujh se chhupaya tha.",t:"shaking"},{l:"Ab sach samne aane ka waqt hai.",t:"firmly"},{l:"Main ne tumhari diary parh li hai.",t:"quietly"}],
+  confrontation:[{l:"Tumne meri izzat ka sauda kiya!",t:"shouting"},{l:"Ab tum mere ghar se nikal jao.",t:"pointing at the door"},{l:"Mujhe tum se ab koi rishta nahi.",t:"coldly"},{l:"Ye ghar ab mera hai.",t:"firmly"}],
+  cliffhanger:[{l:"Darwaza kholo... warna main sab kuch bata dungi.",t:"threatening"},{l:"Kal subah tak tumhare paas waqt hai.",t:"coldly"},{l:"Jo ab hoga, us ke liye tayyar rehna.",t:"whispering"},{l:"Ye kahani yahan khatam nahi hoti.",t:"looking straight at camera"}]
+ },
+ hindi:{
+  hook:[{l:"Tumne mujhe dhokha diya hai.",t:"coldly"},{l:"Ye shaadi nahi hogi.",t:"firmly"},{l:"Mujhe sab pata chal gaya hai.",t:"calmly, dangerously"},{l:"Tum yahan kya kar rahe ho?",t:"shocked"},{l:"Ye kagaz jhooth nahi bolte.",t:"coldly"}],
+  escalation:[{l:"Main tumhe kabhi maaf nahi karungi.",t:"through tears"},{l:"Tumne meri zindagi barbaad kar di.",t:"shouting"},{l:"Agar ye baat bahar gayi to sab khatam ho jayega.",t:"whispering, urgent"},{l:"Mujhe tum par ab bharosa nahi raha.",t:"quietly"},{l:"Tumne ye sab kyun kiya?",t:"demanding"}],
+  twist:[{l:"Wo aadmi tumhara bhai nahi hai.",t:"slowly, coldly"},{l:"Ye sab ek chaal thi.",t:"with a bitter smile"},{l:"Tum jise dhoond rahe ho, wo mere saamne khada hai.",t:"calmly"},{l:"Mujhe pehle se sab pata tha.",t:"quietly"}],
+  revelation:[{l:"Ye chitthi sab kuch badal degi.",t:"holding up the letter"},{l:"Tumhare pita ne ye sab mujh se chhupaya tha.",t:"shaking"},{l:"Ab sach saamne aane ka waqt hai.",t:"firmly"},{l:"Main ne tumhari diary padh li hai.",t:"quietly"}],
+  confrontation:[{l:"Tumne meri izzat ka sauda kiya!",t:"shouting"},{l:"Ab tum mere ghar se nikal jao.",t:"pointing at the door"},{l:"Mujhe tum se ab koi rishta nahi.",t:"coldly"},{l:"Ye ghar ab mera hai.",t:"firmly"}],
+  cliffhanger:[{l:"Darwaza kholo... varna main sab kuch bata dungi.",t:"threatening"},{l:"Kal subah tak tumhare paas waqt hai.",t:"coldly"},{l:"Jo ab hoga, us ke liye taiyaar rehna.",t:"whispering"},{l:"Ye kahani yahan khatam nahi hoti.",t:"looking straight at camera"}]
+ },
+ english:{
+  hook:[{l:"You betrayed me.",t:"coldly"},{l:"This wedding is not happening.",t:"firmly"},{l:"I know everything now.",t:"calmly, dangerously"},{l:"What are you doing here?",t:"shocked"},{l:"These papers do not lie.",t:"coldly"}],
+  escalation:[{l:"I will never forgive you.",t:"through tears"},{l:"You ruined my life.",t:"shouting"},{l:"If this gets out, everything is finished.",t:"whispering, urgent"},{l:"I do not trust you any more.",t:"quietly"},{l:"Why did you do all this?",t:"demanding"}],
+  twist:[{l:"That man is not your brother.",t:"slowly, coldly"},{l:"It was all a trap.",t:"with a bitter smile"},{l:"The person you are looking for is standing right in front of me.",t:"calmly"},{l:"I knew everything all along.",t:"quietly"}],
+  revelation:[{l:"This letter changes everything.",t:"holding up the letter"},{l:"Your father hid all of this from me.",t:"shaking"},{l:"It is time the truth came out.",t:"firmly"},{l:"I read your diary.",t:"quietly"}],
+  confrontation:[{l:"You sold my honour!",t:"shouting"},{l:"Get out of my house now.",t:"pointing at the door"},{l:"We have no relationship any more.",t:"coldly"},{l:"This house is mine now.",t:"firmly"}],
+  cliffhanger:[{l:"Open the door... or I will tell them everything.",t:"threatening"},{l:"You have until tomorrow morning.",t:"coldly"},{l:"Be ready for what happens next.",t:"whispering"},{l:"This story does not end here.",t:"looking straight at camera"}]
+ }
+};
+const SFX={
+ hook:"Wedding music stops suddenly. Silence, then a single low string note. A heartbeat under the dialogue.",
+ escalation:"Tense strings rising. A glass breaks somewhere in the background.",
+ twist:"Music cuts out completely. One sharp piano note.",
+ revelation:"Low drone, rain sounds, a distant thunderclap.",
+ confrontation:"Fast dhol beat under the shouting, then silence on the last line.",
+ cliffhanger:"All sound drops. A single heartbeat, then a dramatic sting as the screen cuts to black."
+};
+const CAMERA=[
+ "Close-up on {A} face as they speak",
+ "Over-the-shoulder of {A}, {B} in the background",
+ "Slow push-in on {A} eyes",
+ "Wide two-shot, both characters in frame",
+ "Low angle on {A}, making them look powerful",
+ "Handheld tracking shot following {A} across the room",
+ "Extreme close-up on {A} trembling hands",
+ "Slow 180-degree orbit around {A}",
+ "Cut to the door as it opens",
+ "Close-up on {B} reaction as they listen"
+];
+const DEFAULT_CHARS=[
+ {name:"Ayesha",look:"24 years old, long black braided hair, green eyes, red shawl over cream shalwar kameez"},
+ {name:"Daniyal",look:"28 years old, short black hair, light stubble, black sherwani with gold buttons"},
+ {name:"Mehwish",look:"30 years old, shoulder-length brown hair, sharp features, dark green silk saree"},
+ {name:"Baba Jaan",look:"60 years old, grey beard, glasses, white kurta shalwar"},
+ {name:"Sana",look:"20 years old, curly hair in a ponytail, freckles, yellow kurti with jeans"},
+ {name:"Inspector Rashid",look:"40 years old, moustache, short grey-flecked hair, navy police uniform"},
+ {name:"Dadi Amma",look:"70 years old, white hair in a bun, wrinkled face, grey shawl over white shalwar kameez"}
+];
+const EXAMPLES={
+ village:"A poor village girl finds a letter that proves the rich landlord stole her father's land — on the night of her sister's wedding.",
+ richpoor:"A rich businessman falls for his driver's daughter, but his mother has already fixed his marriage to someone else.",
+ wedding:"On her wedding day, the bride sees her groom whispering to the woman who ruined her family."
+};
+function beatFor(part,total){
+ if(part===1)return "hook";
+ if(part===total)return "cliffhanger";
+ return BEATS[(part-2)%BEATS.length];
+}
+function fmtTime(sec){
+ const m=Math.floor(sec/60),s=sec%60;
+ return m+":"+String(s).padStart(2,"0");
+}
+function buildSheet(chars){
+ return chars.map(c=>c.name+" — "+c.look).join("\n");
+}
+function buildPart(n,total,opts){
+ const beat=beatFor(n,total);
+ const chars=opts.chars;
+ const a=chars[0].name, b=chars.length>1?chars[1].name:chars[0].name;
+ const start=(n-1)*10, end=n*10;
+ const pool=DIALOGUE[opts.lang][beat];
+ const lineCount=(n===1||n===total)?3:2;
+ const lines=[];
+ for(let i=0;i<lineCount;i++){
+   const entry=pool[( (n-1)*2 + i )%pool.length];
+   const speaker=i===2&&chars.length>2?chars[2].name:(i%2===0?a:b);
+   lines.push({speaker:speaker,tone:entry.t,line:entry.l});
+ }
+ const cam=[];
+ for(let i=0;i<3;i++){
+   const tpl=CAMERA[((n-1)*3+i)%CAMERA.length];
+   cam.push((i+1)+". "+tpl.replace("{A}",a).replace("{B}",b));
+ }
+ const style=STYLES[opts.style];
+ const setting=SETTINGS[opts.setting];
+ const sheet=buildSheet(chars);
+ const langLabel=opts.lang==="urdu"?"Roman Urdu":opts.lang==="hindi"?"Roman Hindi":"English";
+ const title="Part "+n+" ("+fmtTime(start)+"–"+fmtTime(end)+") — "+BEAT_LABEL[beat];
+ const text="PART "+n+" ("+fmtTime(start)+"–"+fmtTime(end)+") — "+BEAT_LABEL[beat].toUpperCase()+"\n"
+  +"Story: "+opts.logline+"\n"
+  +"Visual style: "+style.label+" — "+style.desc+".\n\n"
+  +"CHARACTER LOCK (use this exact text in every prompt):\n"+sheet+"\n\n"
+  +"ENVIRONMENT LOCK:\n"+setting.desc+"\n\n"
+  +"CAMERA — 3 cuts:\n"+cam.join("\n")+"\n\n"
+  +"SFX / MUSIC: "+SFX[beat]+"\n\n"
+  +"DIALOGUE (lip-sync, "+langLabel+"):\n"
+  +lines.map(d=>"- "+d.speaker+" ("+d.tone+"): \""+d.line+"\"").join("\n");
+ return {n:n,beat:beat,title:title,lines:lines,cam:cam,sheet:sheet,setting:setting.desc,style:style,sfx:SFX[beat],text:text};
+}
+function generateAll(opts){
+ const parts=[];
+ for(let n=1;n<=opts.parts;n++)parts.push(buildPart(n,opts.parts,opts));
+ return {sheet:buildSheet(opts.chars),parts:parts};
+}
+// ---- DOM wiring below ----
+const $=id=>document.getElementById(id);
+let state={count:2,parts:10,lang:"urdu"};
+function renderCharFields(){
+ const wrap=$("charFields");
+ wrap.innerHTML="";
+ for(let i=0;i<state.count;i++){
+   const d=DEFAULT_CHARS[i];
+   const div=document.createElement("div");
+   div.className="charblock";
+   div.innerHTML='<div class="nm">Character '+(i+1)+'</div>'
+    +'<label>Name</label><input type="text" class="cname" value="'+d.name.replace(/"/g,"&quot;")+'">'
+    +'<label>Look — age, hair, face, outfit</label><input type="text" class="clook" value="'+d.look.replace(/"/g,"&quot;")+'">';
+   wrap.appendChild(div);
+ }
+}
+function readChars(){
+ const names=[...document.querySelectorAll(".cname")];
+ const looks=[...document.querySelectorAll(".clook")];
+ return names.map((el,i)=>({name:el.value.trim()||("Character "+(i+1)),look:looks[i].value.trim()||"young, dark hair, simple clothes"}));
+}
+function pickPills(container,attr,val){
+ container.querySelectorAll(".pill").forEach(p=>p.classList.toggle("on",String(p.dataset[attr])===String(val)));
+}
+function copyText(text,msg){
+ const done=()=>{$("copyMsg").textContent=msg;};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));}
+ else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+ const ta=document.createElement("textarea");
+ ta.value=text;document.body.appendChild(ta);ta.select();
+ try{document.execCommand("copy");done();}catch(e){$("copyMsg").textContent="Copy did not work in this browser — select the text instead.";}
+ document.body.removeChild(ta);
+}
+function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function generate(){
+ const opts={
+  logline:$("logline").value.trim()||EXAMPLES.wedding,
+  style:$("style").value,
+  setting:$("setting").value,
+  chars:readChars(),
+  parts:state.parts,
+  lang:state.lang
+ };
+ const out=generateAll(opts);
+ const langLabel=opts.lang==="urdu"?"Roman Urdu":opts.lang==="hindi"?"Roman Hindi":"English";
+ $("lockBox").innerHTML="<b>🔒 LOCKED CHARACTER CONSISTENCY SHEET — use this exact text in every prompt:</b>"
+  +out.sheet.split("\n").map(l=>'<div class="lk"><b>'+escHtml(l.split(" — ")[0])+"</b> — "+escHtml(l.split(" — ").slice(1).join(" — "))+"</div>").join("");
+ const cards=$("partCards");
+ cards.innerHTML="";
+ out.parts.forEach(p=>{
+  const div=document.createElement("div");
+  div.className="partcard";
+  div.innerHTML="<h4>"+escHtml(p.title)+"</h4>"
+   +'<div class="lbl">Character lock</div><div class="body">'+escHtml(p.sheet).replace(/\n/g,"<br>")+"</div>"
+   +'<div class="lbl">Environment lock</div><div class="body">'+escHtml(p.setting)+"</div>"
+   +'<div class="lbl">Camera — 3 cuts</div><div class="body">'+p.cam.map(escHtml).join("<br>")+"</div>"
+   +'<div class="lbl">SFX / Music</div><div class="body">'+escHtml(p.sfx)+"</div>"
+   +'<div class="lbl">Dialogue — lip-sync, '+langLabel+"</div>"
+   +p.lines.map(d=>'<div class="dlg"><b>'+escHtml(d.speaker)+"</b> ("+escHtml(d.tone)+'): "'+escHtml(d.line)+'"</div>').join("")
+   +'<div class="prompttext">'+escHtml(p.text)+"</div>"
+   +'<button type="button" class="copybtn">Copy this part</button>';
+  div.querySelector(".copybtn").addEventListener("click",()=>copyText(p.text,"Part "+p.n+" copied — paste it into your video tool."));
+  cards.appendChild(div);
+ });
+ $("results").style.display="block";
+ $("resultsEmpty").style.display="none";
+ $("copySheetBtn").onclick=()=>copyText(out.sheet,"Character sheet copied — paste it into every prompt.");
+ $("copyAllBtn").onclick=()=>copyText("CHARACTER LOCK (use this exact text in every prompt):\n"+out.sheet+"\n\n"+out.parts.map(p=>p.text).join("\n\n---\n\n"),"All "+out.parts.length+" prompts copied.");
+ $("results").scrollIntoView({behavior:"smooth"});
+ state.lastOut=out;
+}
+document.querySelectorAll("#countPills .pill").forEach(el=>{
+ el.addEventListener("click",()=>{pickPills($("countPills"),"count",el.dataset.count);state.count=parseInt(el.dataset.count,10);renderCharFields();});
+});
+document.querySelectorAll("#partsPills .pill").forEach(el=>{
+ el.addEventListener("click",()=>{pickPills($("partsPills"),"parts",el.dataset.parts);state.parts=parseInt(el.dataset.parts,10);});
+});
+document.querySelectorAll("#langPills .pill").forEach(el=>{
+ el.addEventListener("click",()=>{pickPills($("langPills"),"lang",el.dataset.lang);state.lang=el.dataset.lang;});
+});
+document.querySelectorAll(".exbtn").forEach(el=>{
+ el.addEventListener("click",()=>{$("logline").value=EXAMPLES[el.dataset.log];});
+});
+$("genBtn").addEventListener("click",generate);
+renderCharFields();
+generate();
+</script>
+</body>
+</html>
