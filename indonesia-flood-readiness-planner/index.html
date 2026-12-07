@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indonesia Flood Readiness Planner &amp; Emergency Bag</title><meta name="description" content="Free flood readiness planner for Indonesia: build your family checklist, 72-hour emergency bag quantities and document list before the rainy season peak.">
+<meta name="keywords" content="flood readiness Indonesia,emergency bag calculator,flood preparedness checklist,BMKG rainy season">
+<meta property="og:type" content="website"><meta property="og:title" content="Indonesia Flood Readiness Planner &amp; Emergency Bag"><meta property="og:description" content="Build your family flood checklist and 72-hour emergency bag quantities before heavy rain arrives.">
+<meta property="og:url" content="https://tool.maliksubhan.top/indonesia-flood-readiness-planner/"><meta property="og:image" content="https://tool.maliksubhan.top/og-flood-ready.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Indonesia Flood Readiness Planner &amp; Emergency Bag"><meta name="twitter:description" content="Build your family flood checklist and 72-hour emergency bag quantities."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-flood-ready.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Indonesia Flood Readiness Planner","url":"https://tool.maliksubhan.top/indonesia-flood-readiness-planner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Family flood preparedness checklist and 72-hour emergency bag calculator for Indonesia."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#17202a;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#075985,#0f766e)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}header p{margin:0 auto;max-width:720px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#0369a1;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:26px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}footer,.tags{text-align:center;color:#64748b;font-size:13px;margin-top:28px}a{color:#0369a1}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}li{margin:6px 0}@media print{button{display:none}}</style></head><body><div class="wrap"><header><h1>🌧️ Indonesia Flood Readiness Planner</h1><p>Prepare before the water rises: a family checklist for your home, exact 72-hour emergency bag quantities, and the documents to keep waterproof. This is a preparation planner — it is <b>not</b> a live flood forecast. For live warnings, always check BMKG.</p></header>
+<img class="hero" src="images/hero-flood-ready.png" alt="Illustration of a family home ready for heavy rain with an emergency bag by the door">
+<section class="card"><h2>Live warnings — check these first</h2><ul>
+<li><a href="https://www.bmkg.go.id/cuaca/peringatan-dini-cuaca">BMKG active weather early warnings</a></li>
+<li><a href="https://www.bmkg.go.id/cuaca/potensi-cuaca-ekstrem">BMKG extreme weather potential</a></li>
+<li><a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca">BMKG weather forecast by area</a></li></ul>
+<p>Follow instructions from your local BPBD and local officials. In an emergency call <b>112</b> where available.</p></section>
+<section class="card"><h2>Your household</h2><div class="grid">
+<div><label>Province / city</label><input id="city" value="Jakarta"></div>
+<div><label>Where is your home?</label><select id="loc"><option value="river">Near a river or canal</option><option value="low" selected>Low-lying area / floods before</option><option value="normal">Normal residential area</option><option value="slope">Near a slope / hillside</option></select></div>
+<div><label>People in the household</label><input id="people" type="number" value="4" min="1"></div>
+<div><label>Babies / small children</label><input id="kids" type="number" value="1" min="0"></div>
+<div><label>Older adults or anyone needing extra help</label><input id="elder" type="number" value="1" min="0"></div>
+<div><label>Days to prepare for</label><input id="days" type="number" value="3" min="1" max="7"></div></div>
+<button onclick="plan()">Build my flood plan</button><button class="alt" onclick="window.print()">Print checklist</button><button class="alt" onclick="copyResult()">Copy plan</button>
+<div class="result" id="out"></div></section>
+<section class="card"><h2>What goes in the bag?</h2><div class="pics"><div><img src="images/emergency-bag.png" alt="Illustration of a packed 72-hour emergency bag"><p><b>72-hour bag</b><br>Ready by the door, easy to grab</p></div><div><img src="images/documents-waterproof.png" alt="Illustration of documents in a waterproof pouch"><p><b>Waterproof documents</b><br>Copies in a sealed pouch</p></div><div><img src="images/power-bank.png" alt="Illustration of a charged power bank and torch"><p><b>Power and light</b><br>Charged power bank + torch</p></div></div></section>
+<section class="card"><h2>How it works</h2><p>Indonesia's disaster agency BNPB recommends every family keep a <b>72-hour emergency bag</b> with at least <b>2 litres of drinking water per person per day</b>, ready-to-eat long-life food, torch and spare batteries, a charged power bank, radio, whistle, mask and gloves, essential medicines and first aid, waterproof document copies, spare clothing, a blanket and some cash — kept reachable and checked at least every six months.</p>
+<p>Worked example: 4 people × 3 days × 2 litres = <b>24 litres of drinking water</b>.</p>
+<div class="note"><b>Sources:</b> <a href="https://readinesswire.org/country/indonesia/">BNPB Keluarga Siaga Bencana 2026 family guide summary (72-hour bag, 2 L per person per day)</a>; <a href="https://www.baharrahnama.com/indonesias-wet-season-makes-household-flood-readiness-a-practical-home-priority/">wet-season household readiness (BNPB and BMKG guidance, November 2026)</a>. Local BPBD instructions always come first.</div></section>
+<section class="card"><h2>FAQ</h2><h3>Does this tell me if my street will flood?</h3><p>No. No planner can promise that. It helps you prepare; live risk information comes from BMKG warnings and your local BPBD.</p>
+<h3>When should I leave home?</h3><p>When officials tell you to, or when water is rising fast, entering the house, or you live near a river or slope and heavy rain will not stop. Do not walk or drive through flood water — a small depth can knock you down or stall a vehicle.</p>
+<h3>What about electricity?</h3><p>Keep electrical items above likely water levels. If water reaches sockets or appliances, do not touch them with wet hands; switch power off only if you can do so safely and dry.</p>
+<p class="tags">#FloodReadiness #Indonesia #EmergencyBag #RainySeason #FreeTools</p></section>
+<footer>Free tools by Malik Subhan · <a href="/">All free tools</a></footer></div><script>
+const v=id=>+document.getElementById(id).value||0;
+let summary='';
+function plan(){const people=Math.max(1,v('people')),days=Math.max(1,v('days')),loc=document.getElementById('loc').value,city=document.getElementById('city').value||'your area';
+const water=people*days*2,meals=people*days*3;
+const extra={river:'<li>Watch the river level during long heavy rain and be ready to leave early — do not wait for water at the door.</li><li>Move vehicles and valuables to higher ground first.</li>',
+low:'<li>Clear drains and gutters around the house so water can flow away.</li><li>Raise furniture, electronics and stored food above the highest water level you have seen.</li>',
+normal:'<li>Clear drains and gutters before the heaviest rain.</li><li>Know the highest safe place nearby and the route to it.</li>',
+slope:'<li>Watch for cracks in soil, tilting trees or unusual muddy water — landslide warning signs. Leave early.</li><li>Do not shelter at the foot of a steep slope during extreme rain.</li>'}[loc];
+const kids=v('kids')?`<li>Infant food / formula, nappies and a change of clothes for ${v('kids')} small child(ren).</li>`:'';
+const elder=v('elder')?`<li>Extra medicines, glasses and mobility help for ${v('elder')} person/people who need extra support; plan who assists them.</li>`:'';
+summary=`Flood plan for ${city}: ${people} people, ${days} days — ${water} L drinking water, ${meals} ready-to-eat meals, 72-hour bag by the door.`;
+document.getElementById('out').innerHTML=`<div class="big">Your plan for ${city}</div>
+<h3>🎒 Emergency bag quantities (${people} people × ${days} days)</h3><table>
+<tr><td>Drinking water (2 L per person per day)</td><td><b>${water} litres</b></td></tr>
+<tr><td>Ready-to-eat meals (3 per day)</td><td><b>${meals} meals</b></td></tr>
+<tr><td>Spare clothing sets</td><td><b>${people}</b> (one per person)</td></tr>
+<tr><td>Raincoats / ponchos</td><td><b>${people}</b></td></tr>
+<tr><td>Torch + spare batteries, charged power bank, whistle, mask, gloves</td><td><b>1 set minimum</b></td></tr>
+<tr><td>Cash in small notes, essential medicines, first aid</td><td><b>Yes</b></td></tr></table>
+<h3>✅ Before heavy rain</h3><ul>${extra}
+<li>Charge phones and power banks; keep a torch where you can find it in the dark.</li>
+<li>Agree a family meeting point outside the flood area and one out-of-area contact.</li>
+<li>Check BMKG early warnings for ${city} and follow local BPBD instructions.</li>${kids}${elder}</ul>
+<h3>🗂️ Documents — waterproof pouch</h3><ul>
+<li>ID cards (KTP), family card (KK), birth certificates — copies in a sealed pouch</li>
+<li>Land / house documents, insurance papers, bank book</li>
+<li>Printed emergency contacts and medicines list</li></ul>
+<h3>🚨 If water rises</h3><ul>
+<li>Move to higher ground early; take the bag, documents, medicines and phone.</li>
+<li>Never walk or drive through flood water.</li>
+<li>Keep away from fallen power lines and fast-moving water.</li></ul>`;return summary}
+function copyResult(){if(!summary)plan();navigator.clipboard&&navigator.clipboard.writeText(summary+' — made with tool.maliksubhan.top/indonesia-flood-readiness-planner/');alert('Copied: '+summary)}
+plan();
+</script></body></html>
