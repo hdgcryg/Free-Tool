@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indonesia Import Cost Calculator — Landed Cost in Rp</title><meta name="description" content="Free Indonesia import cost calculator for online shopping parcels: estimate import duty, VAT (PPN) and PPh 22, and your total landed cost in rupiah (Rp)."><meta name="keywords" content="Indonesia import cost calculator,import duty Indonesia,bea cukai tax calculator,landed cost rupiah,PPN PPh 22 parcel">
+<meta property="og:type" content="website"><meta property="og:title" content="Indonesia Import Cost Calculator — Landed Cost in Rp"><meta property="og:description" content="Estimate duty, VAT (PPN) and PPh 22 on an international shopping parcel to Indonesia, and see the total landed cost in rupiah.">
+<meta property="og:url" content="https://tool.maliksubhan.top/indonesia-import-cost-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-indonesia-import.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Indonesia Import Cost Calculator — Landed Cost in Rp"><meta name="twitter:description" content="Estimate duty, VAT (PPN) and PPh 22 on a parcel to Indonesia, in rupiah."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-indonesia-import.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Indonesia Import Cost Calculator — Landed Cost in Rp","url":"https://tool.maliksubhan.top/indonesia-import-cost-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate Indonesian import duty, VAT (PPN) and PPh 22 on an international shopping parcel and the total landed cost in rupiah."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#17202a;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#0f766e,#059669)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}header p{margin:0 auto;max-width:720px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:26px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left}.ok{color:#047857;font-weight:bold}.warn{color:#b45309;font-weight:bold}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}footer,.tags{text-align:center;color:#64748b;font-size:13px;margin-top:28px}a{color:#0f766e}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}</style></head><body><div class="wrap"><header><h1>📦 Indonesia Import Cost Calculator</h1><p>Shopping from abroad and shipping to Indonesia? Estimate the import duty, VAT (PPN) and PPh 22 on your parcel, and see the true landed cost in rupiah (Rp) before you order.</p></header>
+<img class="hero" src="images/hero-indonesia-import.png" alt="Illustration of a parcel box, a cargo plane and a shopping bag">
+<section class="card"><h2>How your parcel is taxed</h2><div class="pics"><div><img src="images/parcel.png" alt="Illustration of a sealed cardboard parcel box"><p><b>Your parcel</b><br>Product price + shipping + insurance = CIF value</p></div><div><img src="images/receipt.png" alt="Illustration of a calculator and a customs receipt"><p><b>Duty, VAT &amp; PPh 22</b><br>Charged under the parcel rules (PMK 96/2023, amended by PMK 4/2025)</p></div><div><img src="images/courier.png" alt="Illustration of a delivery courier carrying a parcel"><p><b>Delivery</b><br>The courier may add a handling fee on top</p></div></div></section>
+<section class="card"><h2>Your order</h2><div class="grid">
+<div><label>Product price (USD, per item)</label><input id="price" type="number" value="100" min="0" step="0.01"></div>
+<div><label>Shipping (USD)</label><input id="ship" type="number" value="20" min="0" step="0.01"></div>
+<div><label>Insurance (USD)</label><input id="ins" type="number" value="0" min="0" step="0.01"></div>
+<div><label>Quantity</label><input id="qty" type="number" value="1" min="1" step="1"></div>
+<div><label>Product category</label><select id="cat">
+<option value="7.5|0" selected>General goods — duty 7.5%</option>
+<option value="0|0">Books — duty 0%</option>
+<option value="15|5">Cosmetics, iron or steel, watches — duty 15% + PPh 22 5%</option>
+<option value="25|5">Bags, textiles, footwear, bicycles — duty 25% + PPh 22 5%</option>
+</select></div>
+<div><label>Exchange rate (Rp per USD — enter today's rate)</label><input id="rate" type="number" value="17000" min="0" step="1"></div>
+<div><label>Courier / handling fee (Rp, optional)</label><input id="fee" type="number" value="0" min="0" step="1000"></div></div>
+<p class="note">The pre-filled exchange rate of <b>Rp 17,000 per USD is an example only</b> — enter today's rate. Customs (Bea Cukai) uses its own official exchange rate, so the final bill can differ.</p>
+<button onclick="calc()">Calculate landed cost</button><button class="alt" onclick="copyResult()">Copy result</button>
+<div class="result" id="out"></div></section>
+<section class="card"><h2>Compare two offers</h2><p>Found the same item in two shops? Enter Offer B below. It is compared with your order above using the same category, quantity, exchange rate and courier fee, so you can see which one is really cheaper after Indonesian taxes.</p><div class="grid">
+<div><label>Offer B product price (USD, per item)</label><input id="priceB" type="number" value="90" min="0" step="0.01"></div>
+<div><label>Offer B shipping (USD)</label><input id="shipB" type="number" value="35" min="0" step="0.01"></div></div>
+<button onclick="calc()">Compare offers</button>
+<div class="result" id="outB"></div></section>
+<section class="card"><h2>How it works</h2>
+<p>Indonesia taxes international shopping parcels under PMK 96/2023, as amended by PMK 4/2025. In this parcel regime:</p>
+<ul>
+<li><b>FOB value up to USD 3:</b> exempt from import duty, but VAT (PPN) still applies.</li>
+<li><b>FOB value USD 3 to USD 1,500:</b> a flat import duty of <b>7.5%</b> for most goods, with exceptions — <b>books 0%</b>; <b>cosmetics, iron or steel goods and watches 15%</b>; <b>bags, textiles, footwear and bicycles 25%</b>.</li>
+<li><b>PPh 22 (income tax) of 5%</b> is charged only on the 15% and 25% categories above; for other parcel goods it is not charged in this regime.</li>
+<li><b>VAT (PPN)</b> applies at an effective <b>11%</b> on the import value (CIF value + duty).</li>
+</ul>
+<p><b>CIF = (product price × quantity) + shipping + insurance.</b> Duty is charged on the CIF value, VAT on CIF + duty, and PPh 22 (where it applies) on CIF + duty. The total is then converted to rupiah at the rate you enter, plus any courier handling fee.</p>
+<p>Worked example with the defaults: a USD 100 product + USD 20 shipping at Rp 17,000 per USD = <b>Rp 2,040,000 before taxes</b>. General category: CIF USD 120, duty 7.5% = USD 9, VAT 11% of USD 129 = USD 14.19, no PPh 22. Total USD 143.19 = <b>Rp 2,434,230</b> landed.</p>
+<div class="note"><b>Important:</b> above <b>USD 1,500 FOB</b> a different regime applies — duty follows the product's HS code and PPh 22 of 2.5–10% can apply, so this calculator does not cover that case. This is an <b>estimate only</b>; Bea Cukai and your courier make the final assessment. Official information: <a href="https://www.beacukai.go.id">Bea Cukai (Indonesian Customs)</a>.<br><b>Sources:</b> <a href="https://www.cekindo.com/blog/import-duty-indonesia">import duty in Indonesia — parcel thresholds and rates (Cekindo)</a>; <a href="https://www.midireccioneuropea.com/en/send-packages-to-indonesia/">sending packages to Indonesia — taxes and parcel rules</a>.</div></section>
+<section class="card"><h2>Tips before you order</h2><ul>
+<li>A cheaper product with expensive shipping can cost more landed than a pricier product with free shipping — use the compare section above.</li>
+<li>Bags, textiles, footwear and bicycles carry the highest parcel duty (25%) plus PPh 22 — check the landed cost before assuming an overseas deal is a bargain.</li>
+<li>Keep your invoice and payment proof; customs can ask for them to confirm the declared value.</li>
+<li>Ask the courier about handling or disbursement fees — they are separate from government taxes.</li>
+<li>Do not under-declare the value: customs can reassess the parcel and add penalties.</li></ul></section>
+<section class="card"><h2>FAQ</h2><h3>Is there still a tax-free limit for parcels to Indonesia?</h3><p>Only a very small one: goods with an FOB value up to USD 3 are exempt from import duty, but VAT (PPN) still applies. Above USD 3, duty applies under the flat-rate parcel regime up to USD 1,500 FOB.</p>
+<h3>Why is VAT charged on shipping too?</h3><p>Because the taxable import value is the CIF value — product price plus shipping plus insurance — and VAT is charged on that value plus the duty.</p>
+<h3>When do I pay PPh 22?</h3><p>In the parcel regime, only on the higher-duty categories: cosmetics, iron or steel goods and watches (15% duty), and bags, textiles, footwear and bicycles (25% duty). For general goods and books it is not charged here.</p>
+<h3>Why is my courier's bill different?</h3><p>Bea Cukai uses its own official exchange rate and can reassess the value or category of your goods, and couriers add their own handling fees. Treat this result as an estimate, not a quote.</p>
+<p class="tags">#IndonesiaImport #ImportDuty #BeaCukai #LandedCost #FreeTools</p></section>
+<footer>Free tools by Malik Subhan · <a href="/">All free tools</a></footer></div><script>
+const v=id=>+document.getElementById(id).value||0;
+const rp=n=>'Rp '+Math.round(n).toLocaleString('en-US');
+const usd=n=>'USD '+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let summary='';
+function landed(price,ship){const qty=Math.max(1,v('qty')),rate=v('rate'),fee=v('fee');
+const parts=document.getElementById('cat').value.split('|');let dutyRate=+parts[0]/100,pphRate=+parts[1]/100;
+const fob=price*qty,cif=fob+ship+v('ins');
+if(fob<=3){dutyRate=0;pphRate=0}
+const duty=cif*dutyRate,vat=(cif+duty)*0.11,pph=(cif+duty)*pphRate;
+const tax=duty+vat+pph,totalUsd=cif+tax,totalIdr=totalUsd*rate+fee;
+return{fob,cif,duty,vat,pph,tax,totalUsd,totalIdr,perItem:totalIdr/qty,beforeIdr:cif*rate,taxPct:cif?tax/cif*100:0,dutyRate,pphRate}}
+function calc(){const r=landed(v('price'),v('ship')),qty=Math.max(1,v('qty'));
+const warn=r.fob>1500?'<p class="warn">⚠️ Your FOB value is above USD 1,500, so the flat parcel rates do not apply — duty follows the HS code and PPh 22 of 2.5–10% can apply. The figures below are only a rough guide.</p>':'';
+summary=`Indonesia landed cost: ${rp(r.totalIdr)} total (${rp(r.perItem)} per item), taxes ${usd(r.tax)} on CIF ${usd(r.cif)}`;
+document.getElementById('out').innerHTML=`<div class="big">Total landed cost: ${rp(r.totalIdr)}</div><p>That is <b>${rp(r.perItem)} per item</b> for ${qty} item(s). Before taxes the parcel is ${rp(r.beforeIdr)}; taxes add <b>${r.taxPct.toFixed(1)}% on top</b> of the CIF value.</p>${warn}<table><tr><th>Item</th><th>USD</th><th>Rupiah</th></tr>`+
+[['CIF value (product + shipping + insurance)',r.cif],
+['Import duty ('+(r.dutyRate*100).toFixed(1)+'%)',r.duty],
+['VAT / PPN 11% on CIF + duty',r.vat],
+['PPh 22 ('+(r.pphRate*100).toFixed(0)+'%)',r.pph],
+['Total landed (before courier fee)',r.totalUsd]].map(x=>`<tr><td>${x[0]}</td><td>${usd(x[1])}</td><td>${rp(x[1]*v('rate'))}</td></tr>`).join('')+
+`<tr><td>Courier / handling fee</td><td>—</td><td>${rp(v('fee'))}</td></tr><tr><td><b>Total landed cost</b></td><td><b>${usd(r.totalUsd)}</b></td><td><b>${rp(r.totalIdr)}</b></td></tr></table>`;
+const b=landed(v('priceB'),v('shipB'));
+const diff=Math.abs(r.totalIdr-b.totalIdr);
+const verdict=diff<1?'Both offers land at almost exactly the same cost.':(r.totalIdr<b.totalIdr?`<span class="ok">Offer A (your order above) is cheaper landed</span> by <b>${rp(diff)}</b>.`:`<span class="ok">Offer B is cheaper landed</span> by <b>${rp(diff)}</b>.`);
+document.getElementById('outB').innerHTML=`<p>${verdict}</p><table><tr><th>Offer</th><th>CIF</th><th>Taxes</th><th>Landed cost</th></tr><tr><td>Offer A</td><td>${usd(r.cif)}</td><td>${usd(r.tax)}</td><td><b>${rp(r.totalIdr)}</b></td></tr><tr><td>Offer B</td><td>${usd(b.cif)}</td><td>${usd(b.tax)}</td><td><b>${rp(b.totalIdr)}</b></td></tr></table>`;
+return r}
+function copyResult(){if(!summary)calc();navigator.clipboard&&navigator.clipboard.writeText(summary+' — made with tool.maliksubhan.top/indonesia-import-cost-calculator/');alert('Copied: '+summary)}
+calc();
+</script></body></html>
