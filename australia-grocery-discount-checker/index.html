@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Australia Grocery Discount Checker — Unit Price</title><meta name="description" content="Free Australian grocery discount checker: enter the was price, sale price and pack sizes to see the real discount, unit price per kg or litre, and any shrinkflation."><meta name="keywords" content="grocery discount checker Australia,unit price calculator,shrinkflation checker,was price special,Woolworths Prices Dropped,Coles Down Down">
+<meta property="og:type" content="website"><meta property="og:title" content="Australia Grocery Discount Checker — Unit Price"><meta property="og:description" content="Is that special really cheaper? Check the real discount, the unit price and whether the pack quietly shrank.">
+<meta property="og:url" content="https://tool.maliksubhan.top/australia-grocery-discount-checker/"><meta property="og:image" content="https://tool.maliksubhan.top/og-australia-grocery-discount.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Australia Grocery Discount Checker — Unit Price"><meta name="twitter:description" content="Real discount, unit price per kg/litre and shrinkflation check for Australian supermarket specials."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-australia-grocery-discount.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Australia Grocery Discount Checker","url":"https://tool.maliksubhan.top/australia-grocery-discount-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"description":"Check Australian supermarket discounts by real discount percentage, unit price and pack-size change."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#17202a;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#92400e,#f59e0b)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}header p{margin:0 auto;max-width:720px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#d97706;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:26px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left}.ok{color:#047857;font-weight:bold}.warn{color:#b91c1c;font-weight:bold}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}footer,.tags{text-align:center;color:#64748b;font-size:13px;margin-top:28px}a{color:#b45309}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}</style></head><body><div class="wrap"><header><h1>🛒 Australia Grocery Discount Checker</h1><p>A red ticket says the price dropped — but did it? And is the pack the same size as before? Enter the old (“was”) price, the sale price and both pack sizes to see the <b>real discount</b>, the <b>unit price</b> per kilo or litre, and whether shrinkflation quietly ate the saving. No account, no supermarket database — just the maths on the ticket in front of you.</p></header>
+<img class="hero" src="images/hero-australia-grocery.png" alt="Illustration for the Australia grocery discount checker">
+<section class="card"><h2>Three things to check on every special</h2><div class="pics"><div><img src="images/shelf-ticket.png" alt="Illustration of a supermarket shelf ticket"><p><b>Shelf ticket</b><br>Check the was price and pack size</p></div><div><img src="images/smaller-pack.png" alt="Illustration of a smaller grocery pack"><p><b>Smaller pack</b><br>Same look, less inside</p></div><div><img src="images/unit-price.png" alt="Illustration of unit price calculation"><p><b>Unit price</b><br>Per 100 g, per kg, per litre or each</p></div></div></section>
+<section class="card"><h2>Check a special</h2><div class="grid">
+<div><label>Old / “was” price ($)</label><input id="was" type="number" value="10" min="0" step="0.01"></div>
+<div><label>Sale / new price ($)</label><input id="now" type="number" value="9.50" min="0" step="0.01"></div>
+<div><label>Old pack size</label><input id="oldsize" type="number" value="1" min="0" step="any"></div>
+<div><label>New pack size</label><input id="newsize" type="number" value="800" min="0" step="any"></div>
+<div><label>Old size unit</label><select id="oldunit"><option value="kg" selected>kg</option><option value="g">g</option><option value="L">L</option><option value="ml">mL</option><option value="each">each / items</option></select></div>
+<div><label>New size unit</label><select id="newunit"><option value="kg">kg</option><option value="g" selected>g</option><option value="L">L</option><option value="ml">mL</option><option value="each">each / items</option></select></div>
+<div><label>How many packs do you buy a week?</label><input id="perweek" type="number" value="1" min="0" step="1"></div>
+</div>
+<h2 style="margin-top:26px">Multi-buy check (optional)</h2><div class="grid">
+<div><label>Single pack price ($)</label><input id="single" type="number" value="4.50" min="0" step="0.01"></div>
+<div><label>Multi-buy: number of packs</label><input id="mbpacks" type="number" value="2" min="1" step="1"></div>
+<div><label>Multi-buy total price ($)</label><input id="mbprice" type="number" value="7" min="0" step="0.01"></div>
+</div>
+<button onclick="calc()">Check this deal</button><button class="alt" onclick="copyResult()">Copy result</button>
+<div class="result" id="out"></div></section>
+<section class="card"><h2>Why this matters in Australia right now</h2><p>On <b>4 December 2026</b> the Federal Court found that Woolworths made false or misleading representations in its “Prices Dropped” program, in breach of Australian Consumer Law. The case covered <b>266 common products</b> (pasta, pet food, laundry powder and more); all 12 sample products tested in court were found misleading, because the higher “was” prices had not applied for a reasonable period — identified as at least <b>12 weeks</b> — after temporary increases of at least 15%. Penalties are still to be decided. A similar finding was made against Coles’ “Down Down” program in May 2026 (13 of 14 promotions tested).</p>
+<p class="note"><b>Plainly:</b> this checker does unit-price maths only. It can show that a smaller pack costs more per kilo, but it <b>cannot prove misleading advertising</b> — that depends on the price history, which only the supermarket and the ACCC can see. If a “was” price looks invented, you can report it to the ACCC.</p>
+<div class="note"><b>Sources:</b> <a href="https://www.accc.gov.au/media-release/woolworths-misled-customers-over-prices-dropped-claims-federal-court-rules">ACCC — Woolworths misled customers over “Prices Dropped” claims, Federal Court rules (266 products, 12 sample products)</a>; <a href="https://www.choice.com.au/shopping/everyday-shopping/supermarkets/articles/court-rules-that-woolworths-misled-shoppers-with-fake-promos">CHOICE — court rules Woolworths misled shoppers with fake promos, was price needed at least 12 weeks</a>.</div></section>
+<section class="card"><h2>How it works</h2><p><b>Claimed discount = (was price − sale price) ÷ was price.</b> <b>Unit price = price ÷ pack size</b>, converted to per kg, per litre or per item (and per 100 g / 100 mL, the way Australian shelf labels show it under the Unit Pricing Code). <b>Real change = new unit price ÷ old unit price − 1.</b></p>
+<p>Worked example with the defaults: was $10.00 for 1 kg, now $9.50 for 800 g. The ticket looks like <b>5% off</b>. But the old unit price was $10.00/kg and the new one is $9.50 ÷ 0.8 = <b>$11.88/kg</b> — so per kilo you are paying <b>18.8% more</b>, not less. The smaller pack costs more per kg: that is shrinkflation hiding inside a “special”.</p>
+<p>The multi-buy check does the same trick for “2 for $7” deals: deal price per pack versus the single price, so you can see whether you must buy two to save anything — and how much you actually save per pack.</p></section>
+<section class="card"><h2>Shop smarter</h2><ul><li><b>Read the small print:</b> Australian shelf labels must show a unit price (per 100 g, per kg, per litre) for most groceries — compare that number, not the big ticket price.</li><li><b>Remember your regular price:</b> a genuine special is cheaper than what you normally pay, not just cheaper than a “was” price you never saw. The court’s 12-week point is the test: was that higher price real for long enough?</li><li><b>Watch pack sizes:</b> if the pack shrank, compare per kilo — this checker does it in one tap.</li><li><b>Multi-buys only save if you use them:</b> perishables bought in twos can cost more if half is wasted.</li><li><b>Report fake specials:</b> misleading discount claims breach Australian Consumer Law — the ACCC accepts reports from shoppers.</li></ul></section>
+<section class="card"><h2>FAQ</h2><h3>Does this prove a supermarket misled me?</h3><p>No. It proves the arithmetic: the real discount and the unit price of the two packs you entered. Whether a “was” price was genuine depends on how long it applied before the special — price history this page cannot see. The December 2026 Woolworths ruling turned on exactly that history.</p>
+<h3>What is shrinkflation?</h3><p>The pack gets smaller while the price stays the same (or even “drops” a little), so the price per kilo quietly rises. In the default example the pack fell from 1 kg to 800 g and the unit price rose 18.8% behind a 5%-off ticket.</p>
+<h3>Why per 100 g as well as per kg?</h3><p>Australia’s Unit Pricing Code requires shelf labels to show unit prices in a standard amount — often per 100 g or per 100 mL for smaller packs, per kg or per litre for larger ones. Showing both lets you match the number on the shelf.</p>
+<h3>Can I compare weight with volume?</h3><p>Not fairly — converting grams to millilitres needs the product’s density, which the ticket does not show. The checker warns you if you mix weight and volume units.</p>
+<p class="tags">#GroceryDeals #UnitPrice #Shrinkflation #Australia #FreeTools</p></section>
+<footer>Free tools by Malik Subhan · <a href="/">All free tools</a></footer></div><script>
+const v=id=>+document.getElementById(id).value||0;
+const aud=n=>'$'+n.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const FACTOR={kg:1000,g:1,L:1000,ml:1,each:1};
+const KIND={kg:'weight',g:'weight',L:'volume',ml:'volume',each:'count'};
+let summary='';
+function calc(){const was=v('was'),now=v('now');
+const ou=document.getElementById('oldunit').value,nu=document.getElementById('newunit').value;
+const oldBase=v('oldsize')*FACTOR[ou],newBase=v('newsize')*FACTOR[nu];
+const claimed=was>0?(was-now)/was*100:0;
+const oldUnit=oldBase>0?was/oldBase*1000:0,newUnit=newBase>0?now/newBase*1000:0;
+const old100=oldBase>0?was/oldBase*100:0,new100=newBase>0?now/newBase*100:0;
+const realChange=oldUnit>0?(newUnit/oldUnit-1)*100:0;
+const sizeChange=oldBase>0?(newBase/oldBase-1)*100:0;
+const kind=KIND[ou],mixed=KIND[ou]!==KIND[nu];
+const perLabel=kind==='weight'?'per kg':kind==='volume'?'per litre':'per 1,000 items';
+const per100Label=kind==='weight'?'per 100 g':kind==='volume'?'per 100 mL':'per item';
+const old100d=kind==='count'?(oldBase>0?was/oldBase:0):old100;
+const new100d=kind==='count'?(newBase>0?now/newBase:0):new100;
+const weeklyExtra=(newUnit-oldUnit)/1000*newBase*v('perweek');
+const yearlyExtra=weeklyExtra*52;
+const single=v('single'),mbpacks=Math.max(1,v('mbpacks')),mbprice=v('mbprice');
+const mbEach=mbprice/mbpacks,mbSaving=single-mbEach,mbPct=single>0?mbSaving/single*100:0;
+let verdict;
+if(mixed)verdict='⚠️ You are comparing weight with volume or items — enter the same kind of unit for both packs for a fair check.';
+else if(realChange>0.5&&claimed>0)verdict='🚩 Not a real saving: the ticket price fell, but per '+(kind==='weight'?'kilo':kind==='volume'?'litre':'item')+' you pay '+realChange.toFixed(1)+'% MORE. The smaller pack costs more per unit.';
+else if(realChange>0.5)verdict='🚩 Price rise in disguise: per unit this costs '+realChange.toFixed(1)+'% more than before.';
+else if(realChange<-0.5)verdict='✅ Genuine saving: per unit this is '+Math.abs(realChange).toFixed(1)+'% cheaper than the old pack.';
+else verdict='➖ No real change: the unit price is about the same as before.';
+summary=`Grocery check: was ${aud(was)}, now ${aud(now)} (${claimed.toFixed(1)}% claimed off) but unit price ${aud(oldUnit)} → ${aud(newUnit)} ${perLabel} (${realChange>=0?'+':''}${realChange.toFixed(1)}%)`;
+document.getElementById('out').innerHTML=`<div class="big">${verdict}</div>
+<p>Ticket maths: ${aud(was)} → ${aud(now)} is a claimed <b>${claimed.toFixed(1)}% off</b>. Pack size changed by <b>${sizeChange>=0?'+':''}${sizeChange.toFixed(1)}%</b>. Unit price: <b>${aud(oldUnit)} ${perLabel}</b> before, <b>${aud(newUnit)} ${perLabel}</b> now — a real change of <b class="${realChange>0.5?'warn':'ok'}">${realChange>=0?'+':''}${realChange.toFixed(1)}%</b>. ${v('perweek')>0?'Buying '+v('perweek')+' pack(s) a week at the new unit price '+(weeklyExtra>=0?'costs you about <b>'+aud(weeklyExtra)+' a week ('+aud(yearlyExtra)+' a year) more</b> than the old unit price.':'saves you about <b>'+aud(-weeklyExtra)+' a week ('+aud(-yearlyExtra)+' a year)</b> versus the old unit price.'):''}</p>
+<table><tr><th></th><th>Old pack</th><th>New / sale pack</th></tr>
+<tr><td>Price</td><td>${aud(was)}</td><td>${aud(now)}</td></tr>
+<tr><td>Unit price ${perLabel}</td><td>${aud(oldUnit)}</td><td><b>${aud(newUnit)}</b></td></tr>
+<tr><td>Unit price ${per100Label}</td><td>${aud(old100d)}</td><td><b>${aud(new100d)}</b></td></tr>
+<tr><td>Claimed discount</td><td colspan="2">${claimed.toFixed(1)}% off the ticket price</td></tr>
+<tr><td>Real unit-price change</td><td colspan="2" class="${realChange>0.5?'warn':'ok'}">${realChange>=0?'+':''}${realChange.toFixed(1)}%</td></tr></table>
+<h3>Multi-buy check</h3>
+<p>${mbpacks} for ${aud(mbprice)} = <b>${aud(mbEach)} per pack</b>, versus ${aud(single)} single — ${mbSaving>0?'you save <b>'+aud(mbSaving)+' per pack ('+mbPct.toFixed(1)+'%)</b>, but only if you actually use all '+mbpacks+'.':mbSaving<0?'that is <b>'+aud(-mbSaving)+' MORE per pack</b> than buying singles. 🚩':'exactly the same as buying singles — no saving at all.'}</p>
+<p class="note">Unit-price maths only — this cannot prove a “was” price was misleading; that depends on the price history (the Federal Court’s December 2026 Woolworths ruling used a 12-week test). Compare the unit price on the shelf label, and report fake specials to the ACCC.</p>`;
+return{claimed,oldUnit,newUnit,realChange,sizeChange,weeklyExtra,yearlyExtra,mbEach,mbSaving,mbPct,mixed}}
+function copyResult(){if(!summary)calc();navigator.clipboard&&navigator.clipboard.writeText(summary+' — made with tool.maliksubhan.top/australia-grocery-discount-checker/');alert('Copied: '+summary)}
+calc();
+</script></body></html>
