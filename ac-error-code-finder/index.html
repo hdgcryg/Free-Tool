@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AC Error Code Finder — What Your Code Means</title><meta name="description" content="Free AC error code finder: pick Daikin, LG, Samsung, Panasonic, Midea or Mitsubishi Electric, enter the code, and see the meaning, likely causes and safe checks."><meta name="keywords" content="AC error code finder,Daikin U4 error,LG CH05,Samsung E101,Panasonic H11,Midea E1 error,air conditioner fault code">
+<meta property="og:type" content="website"><meta property="og:title" content="AC Error Code Finder — What Your Code Means"><meta property="og:description" content="Brand + code = plain-English meaning, likely causes, safe checks you can do, and what to tell the technician.">
+<meta property="og:url" content="https://tool.maliksubhan.top/ac-error-code-finder/"><meta property="og:image" content="https://tool.maliksubhan.top/og-ac-error-code.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AC Error Code Finder"><meta name="twitter:description" content="Decode Daikin, LG, Samsung, Panasonic, Midea and Mitsubishi AC fault codes safely."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-ac-error-code.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AC Error Code Finder","url":"https://tool.maliksubhan.top/ac-error-code-finder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Look up split air conditioner error codes by brand with meaning, likely causes and safe first checks."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f0f7fa;color:#14232e;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#084a6e,#0d9488)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}header p{margin:0 auto;max-width:720px}.card{background:#fff;border:1px solid #dbe7ee;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #b8ccd8;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#0e7490;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#ecfeff;border:1px solid #a5f3fc;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left}.ok{color:#047857;font-weight:bold}.warn{color:#b91c1c;font-weight:bold}.amber{color:#b45309;font-weight:bold}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}footer,.tags{text-align:center;color:#5b7282;font-size:13px;margin-top:28px}a{color:#0e7490}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}</style></head><body><div class="wrap"><header><h1>❄️ AC Error Code Finder</h1><p>Your split air conditioner is showing a code like <b>U4</b>, <b>CH05</b> or <b>E101</b>. Pick the brand, type the code exactly as shown, and get the <b>plain-English meaning</b>, the likely causes, the checks that are safe to do yourself — and the point where you must stop and call a technician. The same code means different things on different brands, so brand first, always.</p></header>
+<img class="hero" src="images/hero-ac-error.png" alt="Illustration of a split air conditioner showing an error code">
+<section class="card"><h2>Where the code comes from</h2><div class="pics"><div><img src="images/indoor-unit.png" alt="Illustration of an indoor AC wall unit"><p><b>Indoor unit</b><br>Display, blinking lamp or remote readout</p></div><div><img src="images/outdoor-unit.png" alt="Illustration of an outdoor AC condenser unit"><p><b>Outdoor unit</b><br>Fan, compressor and control board</p></div><div><img src="images/remote.png" alt="Illustration of an AC remote control"><p><b>Remote</b><br>Daikin and Panasonic read codes here</p></div></div></section>
+<section class="card"><h2>Find your code</h2><div class="grid">
+<div><label>Brand</label><select id="brand"><option>Daikin</option><option>LG</option><option>Samsung</option><option>Panasonic</option><option>Midea</option><option>Mitsubishi Electric</option></select></div>
+<div><label>Error code (as shown)</label><input id="code" value="U4" placeholder="e.g. U4, CH05, E101, H11"></div>
+<div><label>Model (optional, from the sticker)</label><input id="model" placeholder="e.g. FTXM35, AR12, CS-TZ25"></div>
+<div><label>What is it doing?</label><select id="symptom"><option value="">Not sure</option><option>Stopped completely</option><option>Blowing warm air</option><option>Fan runs, no cooling</option><option>Blinking light only</option><option>Works, then stops</option></select></div>
+</div>
+<button onclick="find()">Decode this code</button><button class="alt" onclick="copySummary()">Copy summary for technician</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Safety first:</b> the only checks this page ever suggests are switching off at the breaker/isolator once, cleaning filters, clearing blocked airflow, and looking — never opening covers, touching wiring, or anything involving refrigerant gas. Refrigerant and electrical work is licensed-technician work in most countries. If you smell burning, see sparks or water near electrics, switch off at the breaker and call a technician.</p></section>
+<section class="card"><h2>How it works</h2><p>1. Codes are <b>brand-specific</b>: E6 is a compressor start fault on a Daikin split, an indoor fan fault on some LG models, and a communication error on a Mitsubishi Electric. That is why this finder asks for the brand before the code.</p><p>2. Meanings below come from manufacturers' own manuals and help pages (Daikin operation manuals, Panasonic's self-diagnosis table, LG's CH-code guide, Samsung service-manual code lists, Midea's error-code system) — sources are linked at the bottom. Not every code exists on every model, so your model's manual is always the final word.</p><p>3. Reading the code: <b>Daikin</b> wall splits — hold the remote's Cancel/Timer Cancel button about 5 seconds until “00” blinks, then press repeatedly until a long beep; the code shown then is the fault. <b>Panasonic</b> — TIMER lamp blinks; hold CHECK on the remote for 5 seconds and step through codes until it beeps. <b>LG</b> — CH codes on the display, or count LED flashes (CH05 = 5 flashes). <b>Samsung</b> — E or C plus three digits on the indoor display (E101 and C101 are the same fault; the letter depends on model year).</p></section>
+<section class="card"><h2>Common codes at a glance</h2><table><tr><th>Brand</th><th>Code</th><th>Means</th></tr>
+<tr><td>Daikin</td><td>U4</td><td>Indoor–outdoor communication failure</td></tr>
+<tr><td>LG</td><td>CH05</td><td>Indoor–outdoor communication error</td></tr>
+<tr><td>Samsung</td><td>E101 / C101</td><td>No communication for 1 minute</td></tr>
+<tr><td>Panasonic</td><td>H11</td><td>Indoor/outdoor abnormal communication</td></tr>
+<tr><td>Midea</td><td>E1 / EL 01</td><td>Indoor/outdoor communication error</td></tr>
+<tr><td>Daikin</td><td>U0</td><td>Refrigerant shortage</td></tr>
+<tr><td>LG</td><td>CH38</td><td>Refrigerant leakage detection</td></tr>
+<tr><td>Midea</td><td>EC / EL 0C</td><td>Refrigerant leakage detection</td></tr></table>
+<p>Notice the pattern: the most-searched code on almost every brand is the same fault — the indoor and outdoor units have stopped talking to each other.</p></section>
+<section class="card"><h2>FAQ</h2>
+<p><b>Can I just reset it and keep using it?</b><br>One power reset is the manufacturers' own first step for communication codes. If the code comes back, resetting again only hides the fault — Daikin's own guidance is to tell the installer the code before it is reset.</p>
+<p><b>My code is not in the finder. What now?</b><br>Write down the brand, exact model from the sticker, the code, and what the unit was doing. Check the manual for that model, then give the technician those four things — it saves a diagnostic visit. This finder covers the most common verified codes per brand, not every code ever made.</p>
+<p><b>Is a refrigerant code (U0, CH38, EC, F91) urgent?</b><br>Stop running it and book a technician. Low refrigerant usually means a leak; running on can overheat and damage the compressor. Never top up gas yourself.</p>
+<p><b>Why does the same code mean different things?</b><br>Each manufacturer invented its own system. Even within one brand, cassette/ducted models can reuse a number differently from wall splits (Samsung 422 is a good example). Model + code together identify the fault.</p></section>
+<section class="card"><h2>Sources</h2><ul>
+<li><a href="https://www.daikin.eu/content/dam/document-library/operation-manuals/ac/split/fdks-c/FDKXS25-35EAVMB_FDKXS50-60CVMB_3P196326-9B_Operation%20manuals_English.pdf">Daikin split operation manual — fault code table</a></li>
+<li><a href="https://www.panasonic.com/ph/air-solutions/learn-more/panasonic-air-conditioner-error-codes-using-the-self-diagnosis-function.html">Panasonic — self-diagnosis error code table</a></li>
+<li><a href="https://www.tradesnotepad.com/blog/lg-air-conditioner-error-codes">LG CH codes from LG's service manual and help pages</a></li>
+<li><a href="https://www.tradesnotepad.com/blog/samsung-air-conditioner-error-codes">Samsung codes from Samsung service manuals</a></li>
+<li><a href="https://www.tradesnotepad.com/blog/midea-air-conditioner-error-codes">Midea old and new error code systems</a></li>
+<li><a href="https://tradefoxapp.com/tools/hvac-error-codes/">Tradefox HVAC error code look-up (brand tables)</a></li></ul></section>
+<p class="tags">#ACErrorCode #DaikinU4 #LGCH05 #SamsungE101 #PanasonicH11 #AirConditionerRepair #HVAC</p>
+<footer>Free tool from tool.maliksubhan.top · Meanings summarised from manufacturer manuals — your model's manual wins. Not a substitute for a qualified technician.</footer></div>
+<script>
+var DATA={
+"Daikin":{"U0":["Refrigerant shortage (insufficient gas)","A leak somewhere in the refrigerant circuit, or a closed stop valve after installation/service.","None — do not keep running it.","red","Leak-test the circuit, repair, then recharge by weight."],
+"U2":["Voltage drop or main-circuit overvoltage","Supply voltage outside the allowed range, a weak supply, or a board fault.","Switch off at the breaker once, wait a few minutes, switch on. If it returns, stop.","amber","Check supply voltage and the outdoor board."],
+"U4":["Failure of transmission between indoor and outdoor unit","Loose, damaged or mis-wired interconnecting cable, no power to the outdoor unit, or a faulty board in either unit.","Check the outdoor unit's breaker/isolator is on. One power reset at the breaker. If U4 returns, book a technician.","amber","Test interconnecting wiring and both PCBs."],
+"A1":["Indoor PCB defectiveness","Internal fault detected by the indoor unit's circuit board.","One power reset. If it returns, technician.","amber","Inspect indoor PCB, connectors, moisture damage."],
+"A5":["High-pressure control or freeze-up protection","Blocked filters/airflow, dirty coils, or refrigerant problems tripping protection.","Clean the indoor filters and clear anything blocking airflow, then restart once.","amber","Check pressures, coils, refrigerant charge."],
+"A6":["Indoor fan motor fault","Fan not turning or not reporting speed; blockage, motor or board fault.","Switch off, look for anything blocking the indoor fan outlet. Do not poke inside.","amber","Test fan motor and its drive on the PCB."],
+"C4":["Faulty heat-exchanger temperature sensor","Indoor coil thermistor reading out of range; sensor or connector fault.","One power reset only.","amber","Test/replace the thermistor."],
+"C9":["Faulty suction-air temperature sensor","Room-air thermistor fault or loose connector.","One power reset only.","amber","Test/replace the thermistor."],
+"E5":["Compressor overload protection (OL) started","Compressor overheating — low refrigerant, dirty outdoor coil, or outdoor unit unable to breathe.","Switch off and let it cool. Clear leaves/debris around the outdoor unit (outside only).","red","Check refrigerant, coil, compressor current."],
+"E6":["Faulty compressor start-up / compressor lock","Compressor failed to start or is locked; possible inverter or compressor fault.","Switch off. Do not keep restarting it.","red","Inverter checker test, compressor windings, expansion valve."],
+"E7":["DC (outdoor) fan motor fault","Outdoor fan blocked, iced, or motor/board fault.","Switch off; check nothing is visibly blocking the outdoor fan grille.","amber","Test outdoor fan motor and board output."],
+"E8":["Operation halt — input over-current detected","Electrical overload in the outdoor unit.","Switch off at the breaker and call a technician.","red","Check compressor, inverter module, supply."],
+"F3":["High discharge-pipe temperature control","Compressor running too hot — often low refrigerant or blocked airflow.","Switch off; clear the outdoor unit's surroundings.","red","Refrigerant charge and leak check."],
+"F6":["High-pressure control in cooling","Dirty outdoor coil, blocked airflow, or overcharge.","Clear debris around the outdoor unit; clean indoor filters.","amber","Pressures, coil condition, charge."]},
+"LG":{"CH01":["Indoor room temperature sensor fault","Sensor open/short circuit or loose connector.","One 5-minute power reset (breaker off, wait, on).","amber","Test/replace the sensor."],
+"CH05":["Indoor–outdoor communication error","Cable between units loose/damaged/mis-wired, outdoor unit without power, or a board fault. Also shown as E0; CH53 is the outdoor unit's report of the same fault.","LG's own step: switch off at the breaker, wait about 5 minutes, switch on. If it returns, technician.","amber","Check power + communication wiring and both boards together."],
+"CH07":["Conflicting modes (multi / 2-in-1 systems)","Indoor units set to different modes (one cooling, one heating).","Set every indoor unit to the same mode.","green","None if mode fix clears it."],
+"CH10":["Indoor BLDC fan motor locked","Indoor fan not turning or no speed signal; blockage, motor or board.","Switch off; check for visible obstruction at the outlet. Also shown as E6 on some models.","amber","Test fan motor and board."],
+"CH38":["Refrigerant leakage detection","The unit has detected refrigerant loss — usually a real leak. Also shown as F4 on some models.","Stop running it; book a technician.","red","Leak test, repair, recharge by weight."],
+"CH61":["Condenser pipe temperature too high","Outdoor coil overheating — blocked airflow, dirty coil, fan problem.","Clear the outdoor unit's surroundings; one reset.","amber","Coil, fan, refrigerant checks."],
+"CH67":["Outdoor fan motor locked","Outdoor fan not turning properly; blockage, ice, motor or board.","Switch off; check the grille for visible blockage.","amber","Test outdoor fan motor."]},
+"Samsung":{"E101":["No communication between indoor and outdoor unit for 1 minute","Interconnecting cable fault, outdoor unit without power, or a board fault. C101 on newer models is the same fault.","Check the outdoor breaker is on; one power reset. If it returns, technician.","amber","Check F1/F2 communication wiring and both boards."],
+"E102":["Indoor/outdoor communication error","As E101 — reported from the outdoor side.","One power reset, then technician if it returns.","amber","Wiring and PCB checks."],
+"E121":["Room temperature sensor fault","Indoor room sensor open/short or loose connector. C121 is the same fault.","One power reset only.","amber","Test/replace sensor."],
+"E122":["Indoor pipe (heat-exchanger) sensor fault","Coil sensor fault or connector problem.","One power reset only.","amber","Test/replace sensor."],
+"E154":["Indoor fan fault","Indoor blower speed drop or fan protection cut-out.","Restart once; if it returns within seconds, stop and book service.","amber","Fan motor and board checks."],
+"E422":["Refrigerant flow blocked (wall-split EEV / pipe blockage)","Service valve left closed, kinked pipe, expansion-valve fault, or a leak. Note: on some cassette models 422 means something else — model matters.","Do not keep restarting it. Book a technician.","red","Check valves open, pipework, EEV, leak test."],
+"E554":["Gas (refrigerant) leakage","Refrigerant loss detected.","Stop running it; technician.","red","Leak test, repair, recharge."]},
+"Panasonic":{"H11":["Indoor/outdoor abnormal communication","Wiring/terminals between units, or a control board fault.","Check outdoor power is on; one breaker reset. If it returns, technician.","amber","Wiring, terminals, both boards."],
+"H19":["Indoor fan motor mechanism lock","Fan blocked, or motor/lead/connector fault.","Switch off; look for visible blockage at the outlet.","amber","Fan motor and connector tests."],
+"H97":["Outdoor fan motor mechanism lock","Outdoor fan blocked by leaves/ice, or motor/lead fault.","Switch off; clear visible debris from the grille.","amber","Fan motor and board tests."],
+"F11":["4-way valve switching abnormality","Unit cannot switch between cooling and heating; valve, lead or connector fault.","One reset; if it returns, technician.","amber","4-way valve and coil checks."],
+"F91":["Refrigeration cycle abnormality","Insufficient refrigerant (likely leak) or a closed valve.","Stop running it; technician.","red","Leak test, valves, recharge."],
+"F97":["Compressor overheating protection","Compressor abnormally hot, often linked to low refrigerant.","Switch off and let it cool; do not keep restarting.","red","Refrigerant and compressor checks."],
+"F99":["Outdoor DC peak detection","Power module fault or locked compressor.","Switch off at the breaker; technician.","red","Inverter module and compressor tests."]},
+"Midea":{"E1":["Indoor/outdoor units communication error (new code EL 01)","Wiring mistake, faulty indoor or outdoor board, expansion valve or reactor fault. Note: on some cassette models E1 means high-pressure protection instead — model matters.","Wait 10 minutes with power off at the breaker, then one restart. If it returns, technician.","amber","Wiring and both boards."],
+"E3":["Indoor fan speed out of control (EH 03)","Fan obstruction, motor fault, or speed-feedback fault.","Switch off; check for visible obstruction.","amber","Fan motor tests."],
+"E4":["Room temperature sensor T1 open or short circuit (EH 60)","Sensor or its wiring faulty.","One reset only.","amber","Test/replace T1 sensor."],
+"E5":["Evaporator coil temperature sensor T2 open or short circuit (EH 61)","Coil sensor or wiring faulty.","One reset only.","amber","Test/replace T2 sensor."],
+"EC":["Refrigerant leakage detection (new code EL 0C)","The unit detected refrigerant leakage. Careful: in the new system EC plus two characters (EC 51–54) is an outdoor sensor error, not a leak.","Stop running it; technician.","red","Leak test, repair, recharge."],
+"P4":["Inverter compressor drive error (PC 04)","Outdoor board cannot drive the compressor correctly — communication, voltage or speed-signal problem.","Switch off; technician.","red","Inverter board and compressor tests."],
+"F1":["Outdoor ambient temperature sensor T4 fault (EC 53)","Sensor open/short circuit.","One reset only.","amber","Test/replace T4 sensor."],
+"F2":["Condenser coil temperature sensor T3 fault (EC 52)","Sensor open/short circuit.","One reset only.","amber","Test/replace T3 sensor."]},
+"Mitsubishi Electric":{"E6":["Indoor–outdoor communication error","Signal cable fault, outdoor unit without power, or a board fault.","Check outdoor power; one breaker reset. If it returns, technician.","amber","Wiring and boards."],
+"E0":["Remote controller transmission fault","Remote not communicating with the indoor unit; batteries, wiring or board.","Fresh remote batteries; check nothing blocks the receiver.","green","Remote/board checks if it persists."],
+"E3":["Remote controller transmission fault","As E0.","Fresh batteries; one reset.","green","Remote/board checks."],
+"E1":["Remote controller board / display fault","Fault in the remote controller itself.","Try fresh batteries; technician if it stays.","amber","Replace/test remote controller."],
+"E2":["Remote controller board / display fault","As E1.","Fresh batteries; technician if it stays.","amber","Replace/test remote controller."],
+"F98":["Total running current protection","Electrical overload protection tripped.","Switch off at the breaker; technician.","red","Compressor and inverter checks."]}
+};
+var ALIAS={"LG":{"5":"CH05","CH5":"CH05","10":"CH10","E0":"CH05","CH53":"CH05","38":"CH38","61":"CH61","67":"CH67","1":"CH01","7":"CH07"},
+"Samsung":{"C101":"E101","C102":"E102","C121":"E121","C122":"E122","C154":"E154","C422":"E422","C554":"E554","101":"E101"},
+"Midea":{"EL01":"E1","EL0C":"EC","PC04":"P4","EH03":"E3"}};
+var lastSummary="";
+function norm(c){return c.toUpperCase().replace(/[\s\-]/g,"");}
+function find(){
+ var brand=document.getElementById("brand").value;
+ var raw=document.getElementById("code").value.trim();
+ var code=norm(raw);
+ if(ALIAS[brand]&&ALIAS[brand][code])code=ALIAS[brand][code];
+ var model=document.getElementById("model").value.trim();
+ var sym=document.getElementById("symptom").value;
+ var d=DATA[brand][code];var out=document.getElementById("out");
+ if(!raw){out.innerHTML="<p class='warn'>Type the code exactly as the unit shows it.</p>";return;}
+ if(!d){
+  lastSummary=brand+(model?" "+model:"")+" shows code "+raw.toUpperCase()+(sym?" ("+sym+")":"")+". Code not in the verified common list — please check against the model manual.";
+  out.innerHTML="<p class='big'>"+brand+" code "+raw.toUpperCase()+"</p><p>This code is <b>not in our verified common-code list</b> for "+brand+" — that does not mean it is rare or serious, only that we will not guess. Codes vary by model and year.</p><p><b>Safe steps:</b> write down the brand, exact model from the sticker, the code, and what the unit was doing. Check the manual for that model. One breaker reset is safe; if the code returns, give a technician those four details (use the copy button).</p>";
+  return;
+ }
+ var urg=d[3]==="red"?"<span class='warn'>🔴 Stop using it — technician</span>":d[3]==="amber"?"<span class='amber'>🟡 One safe check, then technician if it returns</span>":"<span class='ok'>🟢 Usually fixable yourself</span>";
+ lastSummary=brand+(model?" "+model:"")+" error "+code+": "+d[0]+"."+(sym?" Symptom: "+sym+".":"")+" Likely causes: "+d[1]+" Technician to check: "+d[4];
+ out.innerHTML="<p class='big'>"+brand+" "+code+" — "+d[0]+"</p><p>"+urg+"</p>"+
+ "<p><b>Likely causes:</b> "+d[1]+"</p>"+
+ "<p><b>Safe check you can do:</b> "+d[2]+"</p>"+
+ "<p><b>What the technician will check:</b> "+d[4]+"</p>"+
+ (model?"<p>Model noted: <b>"+model+"</b> — confirm this code in that model's manual, as meanings can differ between wall-split, cassette and ducted versions.</p>":"<p>Tip: add the model from the sticker — meanings can differ between wall-split, cassette and ducted versions of the same brand.</p>");
+}
+function copySummary(){if(!lastSummary)find();if(navigator.clipboard)navigator.clipboard.writeText(lastSummary);document.getElementById("out").innerHTML+="<p class='ok'>Summary copied — paste it to your technician.</p>";}
+find();
+</script></body></html>
