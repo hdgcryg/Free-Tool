@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Australia Heatwave Planner — Cost & Safety Plan</title><meta name="description" content="Free Australia heatwave planner: enter your city, home, cooling and Bureau of Meteorology warning level for a personal heat plan and exact cooling cost."><meta name="keywords" content="Australia heatwave planner,heatwave warning,aircon running cost Australia,fan vs aircon,Bureau of Meteorology heatwave,heatwave checklist">
+<meta property="og:type" content="website"><meta property="og:title" content="Australia Heatwave Planner — Cost & Safety Plan"><meta property="og:description" content="Free Australia heatwave planner: enter your city, home, cooling and Bureau of Meteorology warning level for a personal heat plan and exact cooling cost."><meta property="og:url" content="https://tool.maliksubhan.top/australia-heatwave-planner/"><meta property="og:image" content="https://tool.maliksubhan.top/og-australia-heatwave.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Australia Heatwave Planner — Cost & Safety Plan"><meta name="twitter:description" content="Free Australia heatwave planner: enter your city, home, cooling and Bureau of Meteorology warning level for a personal heat plan and exact cooling cost."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-australia-heatwave.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Australia Heatwave Planner","url":"https://tool.maliksubhan.top/australia-heatwave-planner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Australia heatwave planner: enter your city, home, cooling and Bureau of Meteorology warning level for a personal heat plan and exact cooling cost."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff7ed;color:#231407;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#9a3412,#dc2626)}header.saudi{background:linear-gradient(135deg,#065f46,#0e7490)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}header p{margin:0 auto;max-width:730px}.card{background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #d6b48c;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#c2410c;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.ok{color:#047857;font-weight:bold}.warn{color:#b91c1c;font-weight:bold}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}footer,.tags{text-align:center;color:#7c5a3a;font-size:13px;margin-top:28px}a{color:#c2410c}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}.check{display:block;font-weight:normal;margin:8px 0}.check input{width:auto;margin-right:8px}</style></head><body><div class="wrap">
+<header><h1>☀️ Australia Heatwave Planner</h1><p>A heatwave in Australia is <b>3 or more days</b> of unusually hot days <i>and</i> nights for your area. Pick your city, home and cooling, enter the Bureau of Meteorology warning level you can see, and get a <b>personal heat plan</b>: what cooling will cost, what to do by day and night, and when a fan is enough — or dangerously not enough.</p></header>
+<img class="hero" src="images/hero-heatwave.png" alt="Illustration of an Australian house under a hot sun">
+<section class="card"><h2>Your cooling options</h2><div class="pics">
+<div><img src="images/split-system.png" alt="Illustration of a split-system air conditioner"><p><b>Split system</b><br>Cools one room well; size = cooling kW, not power drawn</p></div>
+<div><img src="images/fan.png" alt="Illustration of a ceiling fan"><p><b>Fan</b><br>Cents per hour; feels about 3°C cooler, does not cool the room</p></div>
+<div><img src="images/shade-water.png" alt="Illustration of shade and drinking water"><p><b>Shade + water</b><br>Stop heat getting in first — cheapest cooling there is</p></div></div></section>
+<section class="card"><h2>Make my heat plan</h2><div class="grid">
+<div><label>City</label><select id="city"><option>Sydney</option><option>Melbourne</option><option>Brisbane</option><option>Perth</option><option>Adelaide</option><option>Canberra</option><option>Hobart</option><option>Darwin</option><option>Cairns</option><option>Alice Springs</option><option>Other / regional</option></select></div>
+<div><label>Home type</label><select id="home"><option value="house">House</option><option value="unit">Unit / apartment</option><option value="townhouse">Townhouse</option><option value="caravan">Caravan / cabin</option></select></div>
+<div><label>Cooling you have</label><select id="cool" onchange="preset()"><option value="850">Small split system (about 850 W drawn)</option><option value="1320">Living-room split (about 1,320 W drawn)</option><option value="1200">Portable air conditioner (about 1,200 W)</option><option value="4200">Ducted, whole house (about 4,200 W)</option><option value="500">Evaporative cooler (about 500 W)</option><option value="60">Fan only (about 60 W)</option><option value="0">No cooling</option></select></div>
+<div><label>Power drawn (W) — from the label if you know it</label><input id="watts" type="number" value="850" min="0"></div>
+<div><label>Hours per day you will run it</label><input id="hours" type="number" value="8" min="0" max="24" step="0.5"></div>
+<div><label>Heatwave length (days)</label><input id="days" type="number" value="3" min="1" max="14"></div>
+<div><label>Electricity rate (cents per kWh, from your bill)</label><input id="rate" type="number" value="33" min="0" step="0.1"></div>
+<div><label>Bureau warning level you can see</label><select id="level"><option value="none">No warning / not sure</option><option value="low">Low intensity</option><option value="severe">Severe</option><option value="extreme">Extreme</option></select></div>
+</div>
+<label>Who is at home? (tick all that apply)</label>
+<label class="check"><input type="checkbox" id="older"> Someone older, or with a medical condition</label>
+<label class="check"><input type="checkbox" id="kids"> Babies or young children</label>
+<label class="check"><input type="checkbox" id="pets"> Pets at home</label>
+<label class="check"><input type="checkbox" id="outdoor"> Someone works or exercises outdoors</label>
+<button onclick="calc()">Make my plan</button><button class="alt" onclick="copyPlan()">Copy plan</button><button class="alt" onclick="window.print()">Print plan</button>
+<div class="result" id="out"></div>
+<p class="note"><b>This page is not a forecast.</b> It never invents temperatures or warnings. Check the live warning for your area at the <a href="https://www.bom.gov.au/resources/learn-and-explore/heatwave-knowledge-centre/what-is-a-heatwave" target="_blank" rel="noopener">Bureau of Meteorology heatwave pages</a>, then enter the level above. In an emergency call <b>000</b>.</p></section>
+<section class="card"><h2>How it works</h2>
+<p>1. <b>Cost:</b> watts ÷ 1,000 × hours × your rate. Example: an 850 W split system for 8 hours at 33c/kWh uses 6.8 kWh and costs about <b>$2.24 a day</b>. A 60 W fan for the same 8 hours costs about <b>16 cents</b>. Inverter systems ease back once the room reaches temperature, so real cost is often lower than full-load maths.</p>
+<p>2. <b>The kW on the box is cooling, not electricity.</b> A “5 kW” split system delivers 5 kW of cooling while drawing roughly 1.3 kW of power. Using the box number overstates cost three to four times — that is why this planner asks for watts drawn.</p>
+<p>3. <b>Warning levels (Bureau of Meteorology):</b> <b>Low intensity</b> — frequent in summer, most people can cope. <b>Severe</b> — less frequent, harder for older people, people with medical conditions and young children. <b>Extreme</b> — rare, a problem for anyone who does not take steps to keep cool, including healthy people and outdoor workers. The Bureau issues warnings when severe or extreme heat is expected within the next 4 days; its heatwave service generally runs October to March.</p>
+<p>4. <b>Fan + aircon together is the sweet spot.</b> A fan makes you feel about 3°C cooler, so you can set the aircon 2–3 degrees higher. Each degree cooler you set it adds roughly 5–10% to energy use (Australian Government, energy.gov.au). But a fan alone is not a substitute in extreme heat — health advice notes fans become less effective around 39°C and above.</p></section>
+<section class="card"><h2>Cooling costs at a glance (33c/kWh, full load)</h2>
+<table><tr><th>Option</th><th>Typical draw</th><th>Per hour</th><th>8 hours</th></tr>
+<tr><td>Ceiling / pedestal fan</td><td>30–70 W</td><td>1–2c</td><td>8–18c</td></tr>
+<tr><td>Evaporative cooler</td><td>300–500 W</td><td>10–17c</td><td>$0.79–$1.32</td></tr>
+<tr><td>Small split system</td><td>600–850 W</td><td>20–28c</td><td>$1.58–$2.24</td></tr>
+<tr><td>Living-room split</td><td>about 1,320 W</td><td>about 44c</td><td>about $3.49</td></tr>
+<tr><td>Ducted, whole house</td><td>3,000–4,200 W</td><td>$0.99–$1.39</td><td>$7.92–$11.09</td></tr></table>
+<p>Your own rate and label decide your real cost — enter them above. Daily supply charges are not included; you pay those either way.</p></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Is one hot day a heatwave?</b><br>No. In Australia a heatwave is unusually hot maximum <i>and</i> minimum temperatures over 3 days or more, compared with the local climate and recent weather. Hot nights matter because your body gets no recovery.</p>
+<p><b>Where do I see the official warning?</b><br>On the Bureau of Meteorology website and app. This planner links there and asks you to enter the level — it does not copy or guess live warnings.</p>
+<p><b>Can I just use a fan?</b><br>On a mild hot day, yes — for cents. In severe or extreme heat, especially above about 39°C indoors, a fan alone may not protect you. Move to the coolest room, use aircon if you have it, or go somewhere air-conditioned.</p>
+<p><b>What temperature should I set?</b><br>Every degree lower costs roughly 5–10% more energy. A fan plus a higher setting usually feels the same for much less money.</p>
+<p><b>What are the danger signs?</b><br>Feeling faint, confused, vomiting, hot dry skin, or stopping sweating can mean heatstroke — call 000, move the person somewhere cool and start cooling them while you wait.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://www.bom.gov.au/resources/learn-and-explore/heatwave-knowledge-centre/what-is-a-heatwave" target="_blank" rel="noopener">Bureau of Meteorology — What is a heatwave?</a><br>
+<a href="https://www.bom.gov.au/news-and-media/heatwaves-what-you-need-to-know" target="_blank" rel="noopener">Bureau of Meteorology — Heatwaves: what you need to know</a><br>
+<a href="https://www.econnex.com.au/energy/blogs/heatwave-aircon-cost-energy-plan-check" target="_blank" rel="noopener">Econnex — Heatwave aircon costs (BoM summer outlook, fan and per-degree figures)</a><br>
+<a href="https://paragonair.com.au/blogs/how-much-does-air-conditioning-cost-to-run/" target="_blank" rel="noopener">Paragon Air — air conditioning running costs at 33c/kWh</a><br>
+<a href="https://kratos-energy.com/calculators/running-costs" target="_blank" rel="noopener">Kratos Energy — appliance input-power figures</a></p></section>
+<script>
+function preset(){document.getElementById('watts').value=document.getElementById('cool').value;calc();}
+function money(x){return '$'+x.toFixed(2);}
+var last='';
+function calc(){
+ var city=document.getElementById('city').value,home=document.getElementById('home').value;
+ var w=+document.getElementById('watts').value||0,h=+document.getElementById('hours').value||0,d=+document.getElementById('days').value||1,r=(+document.getElementById('rate').value||0)/100;
+ var level=document.getElementById('level').value;
+ var kwhDay=w/1000*h,costDay=kwhDay*r,costAll=costDay*d,fanDay=0.06*h*r;
+ var lvl={none:'No warning entered — check the Bureau before you rely on this plan.',low:'Low intensity: frequent in summer; most people can cope, but still prepare.',severe:'Severe: harder for older people, people with medical conditions and young children. Act today.',extreme:'Extreme: rare and dangerous for everyone who does not keep cool. Treat this as the main job of the day.'}[level];
+ var steps=['Close blinds and curtains on sun-facing windows before the sun hits them; open up only when outside is cooler than inside.',
+ 'Fill water bottles and freeze one — cold water plus a frozen bottle in front of a fan helps.',
+ 'Plan the coolest room and move bedding there if nights stay hot; hot nights are the hidden danger.',
+ 'Check the Bureau warning again morning and evening — levels can rise within the 4-day warning window.'];
+ if(w===0)steps.push('You have no cooling: plan where you will go — library, shopping centre, or a friend with aircon — before the hottest afternoon, not during it.');
+ if(w>0&&w<=100)steps.push('Fan only: fine for mild heat, but if indoor temperature climbs towards 39°C, go somewhere air-conditioned instead of relying on the fan.');
+ if(w>100)steps.push('Run cooling in one closed room rather than the whole home, and add a fan so you can set the temperature 2–3 degrees higher.');
+ if(home==='unit')steps.push('Unit tip: heat rises and west-facing glass cooks in the afternoon — shade that side first and use shared cool spaces if your building has them.');
+ if(home==='caravan')steps.push('Caravan/cabin tip: thin walls heat fast — shade the roof side, never leave people or pets inside a parked van in heat, and have a cooler place to go.');
+ if(document.getElementById('older').checked)steps.push('Older / medical: check in morning and evening, keep medicines and water within reach, and agree who to call if they feel unwell.');
+ if(document.getElementById('kids').checked)steps.push('Babies and young children: never leave them in a parked car, dress them lightly, and offer fluids often.');
+ if(document.getElementById('pets').checked)steps.push('Pets: shade, fresh water in more than one bowl, no midday walks on hot pavement, never a parked car.');
+ if(document.getElementById('outdoor').checked)steps.push('Outdoor work or sport: shift heavy work to early morning, rest in shade, and stop if anyone feels faint or confused — call 000 for heatstroke signs.');
+ var html='<p class="big">'+city+' heat plan — '+money(costAll)+' for '+d+' day'+(d>1?'s':'')+' of cooling</p>'
+ +'<p><b>Warning level:</b> '+lvl+'</p>'
+ +'<table><tr><th></th><th>Electricity</th><th>Cost</th></tr>'
+ +'<tr><td>Per hour</td><td>'+(w/1000).toFixed(2)+' kWh</td><td>'+money(w/1000*r)+'</td></tr>'
+ +'<tr><td>Per day ('+h+' h)</td><td>'+kwhDay.toFixed(1)+' kWh</td><td>'+money(costDay)+'</td></tr>'
+ +'<tr><td>Whole heatwave ('+d+' days)</td><td>'+(kwhDay*d).toFixed(1)+' kWh</td><td><b>'+money(costAll)+'</b></td></tr>'
+ +'<tr><td>Fan instead, same hours</td><td>'+(0.06*h).toFixed(2)+' kWh/day</td><td>'+money(fanDay)+'/day</td></tr></table>'
+ +'<h3>Your tick-off plan</h3>'+steps.map(function(s){return '<label class="check"><input type="checkbox"> '+s+'</label>';}).join('')
+ +'<p><b>Day:</b> shade early, cool one room, drink before you are thirsty. <b>Night:</b> if the house stays hot, sleep in the coolest room — recovery at night is what makes day 2 and 3 survivable.</p>';
+ document.getElementById('out').innerHTML=html;
+ last='Australia Heatwave Planner — '+city+'\nWarning: '+lvl+'\nCooling cost: '+money(costDay)+'/day, '+money(costAll)+' for '+d+' days ('+kwhDay.toFixed(1)+' kWh/day)\nPlan:\n- '+steps.join('\n- ');
+}
+function copyPlan(){calc();if(navigator.clipboard)navigator.clipboard.writeText(last);alert('Plan copied');}
+calc();
+</script>
+
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · Estimates only — check your own bill, label and official warnings.</footer>
+<p class="tags">#HeatwaveAustralia #HeatwavePlanner #AirconCost #StayCool #FreeTools</p></div></body></html>
