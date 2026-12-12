@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>South Korea Return Deadline Calculator — 7 Days</title><meta name="description" content="Free South Korea return deadline calculator: delivery date plus the 7-day online withdrawal right, 3-month not-as-described window, refund date and reminder."><meta name="keywords" content="South Korea return deadline,7 day return Korea,online shopping return Korea,cheongyak cheolhoe,return calculator Korea,refund deadline Korea">
+<meta property="og:type" content="website"><meta property="og:title" content="South Korea Return Deadline Calculator — 7 Days"><meta property="og:description" content="Free South Korea return deadline calculator: delivery date plus the 7-day online withdrawal right, 3-month not-as-described window, refund date and reminder."><meta property="og:url" content="https://tool.maliksubhan.top/south-korea-return-deadline-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-korea-return.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="South Korea Return Deadline Calculator — 7 Days"><meta name="twitter:description" content="When is your last day to return an online order in South Korea? 7-day law, store policy, refund timing and a calendar reminder."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-korea-return.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"South Korea Return Deadline Calculator","url":"https://tool.maliksubhan.top/south-korea-return-deadline-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free South Korea return deadline calculator: delivery date plus the 7-day online withdrawal right, 3-month not-as-described window, refund date and reminder."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff6ff;color:#172554;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#1d4ed8,#dc2626)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}header p{margin:0 auto;max-width:730px}.card{background:#fff;border:1px solid #bfdbfe;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #93c5fd;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.ok{color:#047857;font-weight:bold}.warn{color:#b91c1c;font-weight:bold}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}footer,.tags{text-align:center;color:#475569;font-size:13px;margin-top:28px}a{color:#1d4ed8}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}.check{display:block;font-weight:normal;margin:8px 0}.check input{width:auto;margin-right:8px}</style></head><body><div class="wrap">
+<header><h1>📦 South Korea Return Deadline Calculator</h1><p>Bought online in South Korea? The law gives you <b>7 days to withdraw</b> (청약철회) even for a simple change of mind — and much longer if the goods are <b>not as described</b>. Enter your delivery date and get your exact last day, who pays return shipping, when the refund is due, and a calendar reminder.</p></header>
+<img class="hero" src="images/hero-korea-return.png" alt="Illustration of a delivery parcel with a return arrow and calendar">
+<section class="card"><h2>What you are sending back</h2><div class="pics">
+<div><img src="images/parcel-box.png" alt="Illustration of a sealed parcel box"><p><b>Sealed parcel</b><br>Keep tags, seals and packaging until you decide</p></div>
+<div><img src="images/courier-pickup.png" alt="Illustration of a courier collecting a return"><p><b>Courier pickup</b><br>Many platforms collect from your door</p></div>
+<div><img src="images/refund-phone.png" alt="Illustration of a phone showing a refund"><p><b>Refund</b><br>Due within 3 business days after goods return</p></div></div></section>
+<section class="card"><h2>Find my last return day</h2><div class="grid">
+<div><label>Delivery date (day goods arrived)</label><input id="delivered" type="date" value="2026-12-05"></div>
+<div><label>Why are you returning?</label><select id="reason"><option value="mind">Change of mind / wrong size or colour</option><option value="fault">Not as described, wrong item, or defective</option></select></div>
+<div><label>Store policy window (days from delivery)</label><select id="policy" onchange="preset()"><option value="7">7 days — legal minimum only</option><option value="14">14 days — store policy</option><option value="30" selected>30 days — generous store policy</option><option value="custom">Custom days below</option></select></div>
+<div><label>Custom policy days</label><input id="custom" type="number" value="30" min="1" max="365"></div>
+<div><label>If not as described: date you noticed (optional)</label><input id="noticed" type="date"></div>
+<div><label>Date seller gets goods back (for refund date, optional)</label><input id="back" type="date"></div>
+</div>
+<button onclick="calc()">Calculate deadline</button><button class="alt" onclick="copyPlan()">Copy result</button><button class="alt" onclick="downloadIcs()">Download calendar reminder (.ics)</button><button class="alt" onclick="window.print()">Print checklist</button>
+<div class="result" id="out"></div>
+<p class="note"><b>General information, not legal advice.</b> This calculator counts calendar days from the delivery date you enter. The legal 7 days normally run from receiving the contract document, or from delivery if the goods arrived later — so delivery is the usual start online. A store may count differently, and exceptions apply (below). Always confirm on the seller's page, and act a day early if you can.</p></section>
+<section class="card"><h2>How it works — the Korean rules in plain English</h2>
+<p>1. <b>Change of mind: 7 days.</b> Under Article 17 of the Act on the Consumer Protection in Electronic Commerce, you can withdraw from an online (distance-selling) purchase within <b>7 days</b>, even with no fault in the goods. Example: delivered <b>5 December 2026 + 7 days = 12 December 2026</b>. If the seller promised a longer window, that longer period applies — this tool shows both dates and uses the later one.</p>
+<p>2. <b>Not as described: much longer.</b> If the goods differ from the advertisement or contract, withdrawal is possible within <b>3 months from delivery</b>, or <b>30 days from when you knew or could have known</b>. Enter the date you noticed and the tool shows both dates — act by the earlier one to be safe.</p>
+<p>3. <b>Who pays return shipping?</b> Change of mind: <b>you pay</b> to send it back. Not as described or defective: <b>the seller pays</b>. The seller may not charge a penalty or damages just because you used the 7-day right.</p>
+<p>4. <b>Refund timing.</b> The seller must refund within <b>3 business days</b> after receiving the returned goods. Enter the date the seller gets the parcel back and the tool adds 3 business days (weekends skipped; Korean public holidays are not counted here, so allow extra around holidays).</p>
+<p>5. <b>Written withdrawal counts when sent.</b> If you withdraw in writing, it takes effect on the day you send it — screenshot the request with the date visible.</p></section>
+<section class="card"><h2>When the 7-day right may not apply</h2>
+<p>Article 17(2) exceptions can block withdrawal against the seller's will, for example: goods lost or damaged through your fault; value clearly reduced by your use or partial consumption; sealed goods opened where the seal protects value or hygiene (such as some cosmetics, underwear, software or food); perishable goods; custom-made goods; and digital content once playing or use has started. A seller who wants to exclude an item must have told you clearly before purchase. Simply opening packaging to check the contents is normally not, by itself, a reason to refuse.</p>
+<p><b>In-store purchases are different:</b> the 7-day right is a distance-selling right. Buying in a physical shop gives you whatever that shop promised, plus defect rights — not an automatic change-of-mind return.</p></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Does the delivery day count?</b><br>This tool treats delivery as day zero: delivered 5 December, a 7-day window ends 12 December. If a store counts delivery as day one, its deadline is a day earlier — check its wording and do not leave it to the last day.</p>
+<p><b>My store says 30 days. Which date wins?</b><br>The longer one. A longer agreed period applies instead of the 7-day minimum, so the tool uses the later of the legal and store dates for change-of-mind returns.</p>
+<p><b>What about an exchange instead of a refund?</b><br>Use the same deadline: ask for the exchange inside the same window, in writing, before it closes.</p>
+<p><b>The seller refuses. What next?</b><br>Keep your order page, delivery proof and dated withdrawal request. Consumer help in Korea runs through the <b>1372</b> consumer hotline and the Korea Consumer Agency portal at consumer.go.kr.</p>
+<p><b>Can this page track my parcel?</b><br>No. It is a deadline calculator only — it never sees your order, account or tracking number.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://nodinlegal.com/kr/article/kr-online-shopping-withdrawal-7-days/en" target="_blank" rel="noopener">Nodin Legal — 7-day withdrawal right and exceptions (Article 17)</a><br>
+<a href="https://recustomer.me/en/blog/south-korea-7-day-withdrawal-ecommerce" target="_blank" rel="noopener">ReCustomer — South Korea 7-day return rule, refund and shipping (checked 8 Dec 2026)</a><br>
+<a href="https://koreanomics.com/returns-refunds-secondhand-korea-karrot/" target="_blank" rel="noopener">Koreanomics — Returns and refunds in Korea, 1372 hotline</a></p></section>
+<script>
+function parseDate(id){var v=document.getElementById(id).value;if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function addMonths(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x;}
+function addBusiness(d,n){var x=new Date(d),added=0;while(added<n){x.setDate(x.getDate()+1);if(x.getDay()!==0&&x.getDay()!==6)added++;}return x;}
+function fmt(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function preset(){if(document.getElementById('policy').value!=='custom')document.getElementById('custom').value=document.getElementById('policy').value;calc();}
+var last='',lastDeadline=null;
+function calc(){
+ var delivered=parseDate('delivered');if(!delivered){document.getElementById('out').innerHTML='<p class="warn">Pick a delivery date first.</p>';return;}
+ var reason=document.getElementById('reason').value;
+ var policyDays=document.getElementById('policy').value==='custom'?(+document.getElementById('custom').value||7):+document.getElementById('policy').value;
+ var legal7=addDays(delivered,7),store=addDays(delivered,policyDays);
+ var deadline,rows='',ship,headline;
+ if(reason==='mind'){
+   deadline=legal7>store?legal7:store;ship='You pay return shipping (change of mind).';
+   headline='Last day to withdraw / request return: '+fmt(deadline);
+   rows='<tr><td>Legal 7-day deadline</td><td>'+fmt(legal7)+'</td></tr><tr><td>Store policy ('+policyDays+' days)</td><td>'+fmt(store)+'</td></tr><tr><td><b>Use this date (later one)</b></td><td><b>'+fmt(deadline)+'</b></td></tr>';
+ }else{
+   var three=addMonths(delivered,3),noticed=parseDate('noticed'),thirty=noticed?addDays(noticed,30):null;
+   deadline=thirty&&thirty<three?thirty:three;ship='Seller pays return shipping (not as described / defective).';
+   headline='Act by: '+fmt(deadline)+' (earlier of the two legal dates — safest)';
+   rows='<tr><td>3 months from delivery</td><td>'+fmt(three)+'</td></tr>'+(thirty?'<tr><td>30 days from noticing</td><td>'+fmt(thirty)+'</td></tr>':'<tr><td>30 days from noticing</td><td>Enter the date you noticed to see this date</td></tr>')+'<tr><td>Store policy ('+policyDays+' days)</td><td>'+fmt(store)+'</td></tr>';
+ }
+ lastDeadline=deadline;
+ var today=new Date();today.setHours(0,0,0,0);
+ var left=Math.round((deadline-today)/86400000);
+ var status=left>1?'<span class="ok">'+left+' days left</span>':left===1?'<span class="warn">1 day left — do it today</span>':left===0?'<span class="warn">Deadline is today</span>':'<span class="warn">That date passed '+(-left)+' day(s) ago — check the not-as-described window or ask the seller anyway</span>';
+ var back=parseDate('back'),refundHtml='';
+ if(back){var refund=addBusiness(back,3);refundHtml='<p><b>Refund due by:</b> '+fmt(refund)+' (3 business days after the seller receives the goods; public holidays not counted).</p>';}
+ var steps=['Screenshot the order page, price and return policy today.','Send the return / withdrawal request in writing inside the window — it counts from the day sent.','Keep tags, seals, accessories and packaging together; photograph the parcel before pickup.','Use the platform return button or courier pickup so there is a tracking record.','After pickup, watch for the refund: due within 3 business days of the seller receiving the goods.'];
+ document.getElementById('out').innerHTML='<p class="big">'+headline+'</p><p>'+status+' · Delivered '+fmt(delivered)+'</p><table>'+rows+'</table><p><b>Return shipping:</b> '+ship+'</p>'+refundHtml+'<h3>Tick-off checklist</h3>'+steps.map(function(s){return '<label class="check"><input type="checkbox"> '+s+'</label>';}).join('');
+ last='South Korea Return Deadline\nDelivered: '+fmt(delivered)+'\nDeadline: '+fmt(deadline)+' ('+iso(deadline)+')\n'+ship+'\nChecklist:\n- '+steps.join('\n- ');
+}
+function copyPlan(){calc();if(navigator.clipboard)navigator.clipboard.writeText(last);alert('Result copied');}
+function downloadIcs(){calc();if(!lastDeadline)return;var d=iso(lastDeadline).replace(/-/g,'');var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//tool.maliksubhan.top//return-deadline//EN\r\nBEGIN:VEVENT\r\nUID:return-'+d+'@tool.maliksubhan.top\r\nDTSTAMP:'+d+'T000000Z\r\nDTSTART;VALUE=DATE:'+d+'\r\nSUMMARY:Last day to return your online order (South Korea)\r\nDESCRIPTION:Send the written return/withdrawal request today. '+last.replace(/\n/g,'\\n')+'\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Return deadline tomorrow\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='return-deadline.ics';a.click();}
+calc();
+</script>
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · General information only — confirm the seller's policy and act early.</footer>
+<p class="tags">#SouthKorea #ReturnDeadline #OnlineShopping #ConsumerRights #FreeTools</p></div></body></html>

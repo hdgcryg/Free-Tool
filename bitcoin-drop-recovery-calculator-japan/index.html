@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin Drop & Recovery Calculator — Yen (Japan)</title><meta name="description" content="Free Bitcoin drop and recovery calculator in yen: value after a fall, exact gain needed to break even, average buy price and target price. Not investment advice."><meta name="keywords" content="Bitcoin recovery calculator,Bitcoin drop calculator,how much gain to recover loss,average buy price calculator,Bitcoin yen calculator,ETH loss calculator Japan">
+<meta property="og:type" content="website"><meta property="og:title" content="Bitcoin Drop & Recovery Calculator — Yen (Japan)"><meta property="og:description" content="Free Bitcoin drop and recovery calculator in yen: value after a fall, exact gain needed to break even, average buy price and target price. Not investment advice."><meta property="og:url" content="https://tool.maliksubhan.top/bitcoin-drop-recovery-calculator-japan/"><meta property="og:image" content="https://tool.maliksubhan.top/og-bitcoin-recovery.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bitcoin Drop & Recovery Calculator — Yen (Japan)"><meta name="twitter:description" content="Down 20%? You need +25% to get back. Work out your exact yen loss, recovery gain and break-even price."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-bitcoin-recovery.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bitcoin Drop & Recovery Calculator — Yen","url":"https://tool.maliksubhan.top/bitcoin-drop-recovery-calculator-japan/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Bitcoin drop and recovery calculator in yen: value after a fall, exact gain needed to break even, average buy price and target price. Not investment advice."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fffbeb;color:#292524;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#92400e,#f7931a)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}header p{margin:0 auto;max-width:730px}.card{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #f59e0b;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#b45309;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#fffbeb;border:1px solid #fbbf24;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.ok{color:#047857;font-weight:bold}.warn{color:#b91c1c;font-weight:bold}.note{background:#fef2f2;border:1px solid #fecaca;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}footer,.tags{text-align:center;color:#78716c;font-size:13px;margin-top:28px}a{color:#b45309}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}.check{display:block;font-weight:normal;margin:8px 0}.check input{width:auto;margin-right:8px}</style></head><body><div class="wrap">
+<header><h1>₿ Bitcoin Drop &amp; Recovery Calculator — Yen</h1><p>Bitcoin fell — how much must it rise for you to break even? A <b>20% drop needs a 25% gain</b>, because the gain is earned on the smaller amount left. Enter your yen investment and the drop, and get the exact value left, loss in yen, recovery gain, and break-even price.</p></header>
+<img class="hero" src="images/hero-bitcoin-recovery.png" alt="Illustration of a Bitcoin coin with a falling then recovering price line">
+<section class="card"><h2>The three numbers that matter</h2><div class="pics">
+<div><img src="images/bitcoin-coin.png" alt="Illustration of a Bitcoin coin"><p><b>Value left</b><br>What your holding is worth after the drop</p></div>
+<div><img src="images/yen-loss.png" alt="Illustration of yen notes going down"><p><b>Loss in yen</b><br>The real money gap, not just a percent</p></div>
+<div><img src="images/recovery-chart.png" alt="Illustration of a recovery chart going back up"><p><b>Gain to recover</b><br>Always bigger than the drop that caused it</p></div></div></section>
+<section class="card"><h2>Calculate my recovery</h2><div class="grid">
+<div><label>Coin</label><select id="coin"><option>Bitcoin (BTC)</option><option>Ethereum (ETH)</option><option>Other crypto</option></select></div>
+<div><label>Amount invested (¥)</label><input id="invested" type="number" value="500000" min="0" step="1000"></div>
+<div><label>Drop so far (%)</label><input id="drop" type="number" value="20" min="0" max="99.9" step="0.1"></div>
+<div><label>Recovery target gain from here (%) — optional test</label><input id="target" type="number" value="25" min="0" step="0.1"></div>
+<div><label>Your average buy price (¥ per coin, optional)</label><input id="avg" type="number" value="0" min="0" step="1000"></div>
+<div><label>Current price (¥ per coin, optional)</label><input id="current" type="number" value="0" min="0" step="1000"></div>
+<div><label>Fees / spread to get out (%)</label><input id="fees" type="number" value="0" min="0" max="20" step="0.1"></div>
+</div>
+<h3>Average buy price from separate buys (optional)</h3>
+<p>Bought in parts? Enter up to three buys. Amount in yen and price per coin — the tool works out your true average (total yen ÷ total coins), which is not a simple average of prices.</p>
+<div class="grid">
+<div><label>Buy 1 amount (¥)</label><input id="a1" type="number" value="0" min="0"></div><div><label>Buy 1 price (¥)</label><input id="p1" type="number" value="0" min="0"></div>
+<div><label>Buy 2 amount (¥)</label><input id="a2" type="number" value="0" min="0"></div><div><label>Buy 2 price (¥)</label><input id="p2" type="number" value="0" min="0"></div>
+<div><label>Buy 3 amount (¥)</label><input id="a3" type="number" value="0" min="0"></div><div><label>Buy 3 price (¥)</label><input id="p3" type="number" value="0" min="0"></div>
+</div>
+<button onclick="calc()">Calculate recovery</button><button class="alt" onclick="copyPlan()">Copy result</button><button class="alt" onclick="window.print()">Print result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Maths only — not investment advice.</b> This page never predicts prices and never tells you to buy, hold or sell. It only shows what gain would be needed to return to your starting amount. Crypto can fall further, including to zero.</p></section>
+<section class="card"><h2>How it works</h2>
+<p>1. <b>Value after drop</b> = invested × (1 − drop). Example: ¥500,000 with a 20% drop → ¥500,000 × 0.80 = <b>¥400,000</b>, a loss of ¥100,000.</p>
+<p>2. <b>Gain needed to recover</b> = drop ÷ (1 − drop). Example: 20 ÷ 80 = <b>25%</b>. Check: ¥400,000 × 1.25 = ¥500,000. The required gain is always larger than the drop, and it grows fast: down 30% needs +42.9%, down 50% needs +100%, down 75% needs +300%.</p>
+<p>3. <b>Break-even price.</b> If you enter average buy price and current price, the gain needed is average ÷ current − 1, and the price must return to your average buy price (plus fees) to break even. Fees raise the hurdle: this tool shows the extra gain needed after your fee percent.</p>
+<p>4. <b>Average buy price.</b> Total yen spent ÷ total coins bought. Buying ¥300,000 at ¥10,000,000 and ¥200,000 at ¥8,000,000 gives 0.03 + 0.025 = 0.055 coins for ¥500,000, so the average is about ¥9,090,909 — lower than the first price, which is the whole point of buying in parts.</p></section>
+<section class="card"><h2>Drop vs gain needed — at a glance</h2>
+<table><tr><th>Drop</th><th>Left of ¥500,000</th><th>Gain needed to recover</th></tr>
+<tr><td>10%</td><td>¥450,000</td><td>+11.1%</td></tr>
+<tr><td>20%</td><td>¥400,000</td><td>+25.0%</td></tr>
+<tr><td>30%</td><td>¥350,000</td><td>+42.9%</td></tr>
+<tr><td>40%</td><td>¥300,000</td><td>+66.7%</td></tr>
+<tr><td>50%</td><td>¥250,000</td><td>+100%</td></tr>
+<tr><td>70%</td><td>¥150,000</td><td>+233.3%</td></tr>
+<tr><td>90%</td><td>¥50,000</td><td>+900%</td></tr></table></section>
+<section class="card"><h2>Japan tax note — read before you sell</h2>
+<p>In Japan, individual crypto gains are generally treated by the National Tax Agency (NTA) as <b>miscellaneous income</b>, added to your other income and taxed at progressive rates — with resident tax, the combined rate can reach about <b>55%</b> at the top. Selling for yen, swapping one crypto for another, and spending crypto can each be taxable events; simply holding is not. A flat <b>20.315%</b> separate-tax regime for specified crypto assets has been enacted in reform, but sources checked in December 2026 say it is <b>not yet in force</b> and is expected to start later (possibly 1 January 2028) — do not assume the 20% rate applies to a sale today. Rules change: check the NTA or a tax professional for your situation. This calculator does not work out your tax.</p></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Why does a 20% loss need a 25% gain?</b><br>Because percentages change base. You lost 20% of ¥500,000 (¥100,000), but the gain is earned on ¥400,000, so ¥100,000 ÷ ¥400,000 = 25%.</p>
+<p><b>Does this work for Ethereum?</b><br>Yes — the maths is identical for any coin. Pick ETH above and enter yen amounts the same way.</p>
+<p><b>I bought several times. Which price do I use?</b><br>Your average buy price: total yen ÷ total coins. Use the three-buy section, or enter the average directly if your exchange shows it.</p>
+<p><b>Will Bitcoin recover to my price?</b><br>Nobody knows, and this page will not guess. It only tells you how large a rise break-even requires, so you can judge the size of the hole honestly.</p>
+<p><b>Are fees included?</b><br>Only if you enter them. Exchange fees and the buy/sell spread mean the price must rise a little beyond your average before you truly break even.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://gainium.io/tools/drawdown-recovery-calculator" target="_blank" rel="noopener">Gainium — drawdown recovery formula and table</a><br>
+<a href="https://theprintroom.io/learn/drawdown-recovery/" target="_blank" rel="noopener">The Print Room — loss vs gain-to-recover table and formula</a><br>
+<a href="https://tokentax.co/blog/crypto-taxes-in-japan" target="_blank" rel="noopener">TokenTax — Guide to Crypto Taxes in Japan 2026 (NTA miscellaneous income, 20% reform timing)</a><br>
+<a href="https://legalcryptotax.com/japan-crypto-tax-guide/" target="_blank" rel="noopener">LegalCryptoTax — Japan crypto tax guide 2026</a></p></section>
+<script>
+function yen(x){return '¥'+Math.round(x).toLocaleString('en-US');}
+function pct(x){return (x>=0?'+':'')+x.toFixed(2).replace(/\.?0+$/,'')+'%';}
+var last='';
+function calc(){
+ var coin=document.getElementById('coin').value;
+ var invested=+document.getElementById('invested').value||0;
+ var drop=Math.min(99.9,Math.max(0,+document.getElementById('drop').value||0))/100;
+ var target=(+document.getElementById('target').value||0)/100;
+ var fees=(+document.getElementById('fees').value||0)/100;
+ var avg=+document.getElementById('avg').value||0,current=+document.getElementById('current').value||0;
+ var lots=[[+document.getElementById('a1').value||0,+document.getElementById('p1').value||0],[+document.getElementById('a2').value||0,+document.getElementById('p2').value||0],[+document.getElementById('a3').value||0,+document.getElementById('p3').value||0]];
+ var lotYen=0,lotCoins=0;lots.forEach(function(l){if(l[0]>0&&l[1]>0){lotYen+=l[0];lotCoins+=l[0]/l[1];}});
+ var lotHtml='';
+ if(lotCoins>0){avg=lotYen/lotCoins;lotHtml='<tr><td>Average buy price (from your buys)</td><td><b>'+yen(avg)+'</b> per coin ('+lotCoins.toFixed(6)+' coins for '+yen(lotYen)+')</td></tr>';}
+ var left=invested*(1-drop),loss=invested-left;
+ var gainNeeded=drop>=1?Infinity:drop/(1-drop)*100;
+ var afterTarget=left*(1+target);
+ var feeGain=drop<1?((1/(1-drop))/(1-fees)-1)*100:Infinity;
+ var priceHtml='';
+ if(avg>0&&current>0){var pg=(avg/current-1)*100;priceHtml='<tr><td>Break-even price</td><td><b>'+yen(avg)+'</b> per coin (now '+yen(current)+', needs '+pct(pg)+' from here)</td></tr>';}
+ else if(avg>0){priceHtml='<tr><td>Break-even price</td><td><b>'+yen(avg)+'</b> per coin (enter current price to see the gain needed)</td></tr>';}
+ var verdict=drop===0?'No drop entered — you are at break-even before fees.':afterTarget>=invested?'Your test gain of '+pct(target*100)+' would take you to '+yen(afterTarget)+' — back above your starting '+yen(invested)+'.':'Your test gain of '+pct(target*100)+' would take you to '+yen(afterTarget)+' — still '+yen(invested-afterTarget)+' below your starting '+yen(invested)+'.';
+ document.getElementById('out').innerHTML='<p class="big">'+coin+': '+yen(left)+' left — needs '+pct(gainNeeded)+' to recover</p>'
+ +'<table><tr><td>Invested</td><td>'+yen(invested)+'</td></tr>'
+ +'<tr><td>After a '+(drop*100)+'% drop</td><td><b>'+yen(left)+'</b></td></tr>'
+ +'<tr><td>Loss so far</td><td class="warn">'+yen(loss)+'</td></tr>'
+ +'<tr><td>Gain needed to break even</td><td><b>'+pct(gainNeeded)+'</b> (multiply by '+(1/(1-drop)).toFixed(3)+'x)</td></tr>'
+ +(fees>0?'<tr><td>Including '+(fees*100)+'% exit fees</td><td><b>'+pct(feeGain)+'</b></td></tr>':'')
+ +lotHtml+priceHtml+'</table><p>'+verdict+'</p><p>Maths only, not investment advice. A recovery is never guaranteed.</p>';
+ last=coin+' recovery: invested '+yen(invested)+', after '+(drop*100)+'% drop = '+yen(left)+', loss '+yen(loss)+', gain needed '+pct(gainNeeded)+' to break even.';
+}
+function copyPlan(){calc();if(navigator.clipboard)navigator.clipboard.writeText(last);alert('Result copied');}
+calc();
+</script>
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · Maths only, not investment or tax advice.</footer>
+<p class="tags">#Bitcoin #BTC #RecoveryCalculator #Japan #Yen #FreeTools</p></div></body></html>
