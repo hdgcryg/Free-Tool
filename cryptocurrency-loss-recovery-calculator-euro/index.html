@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto Loss & Recovery Calculator — Euro (€)</title><meta name="description" content="Free cryptocurrency loss and recovery calculator in euros: value left after a drop, exact gain needed to break even, average buy price, fees and France tax note."><meta name="keywords" content="crypto loss calculator,cryptocurrency recovery calculator,euro Bitcoin loss,how much gain to recover crypto,average buy price calculator,France crypto tax">
+<meta property="og:type" content="website"><meta property="og:title" content="Crypto Loss & Recovery Calculator — Euro (€)"><meta property="og:description" content="Down 30%? You need +42.9% to get back. Work out your exact euro loss, recovery gain and break-even price."><meta property="og:url" content="https://tool.maliksubhan.top/cryptocurrency-loss-recovery-calculator-euro/"><meta property="og:image" content="https://tool.maliksubhan.top/og-crypto-euro-recovery.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Crypto Loss & Recovery Calculator — Euro (€)"><meta name="twitter:description" content="Down 30%? You need +42.9% to get back. Exact euro maths, average price and France tax note."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-crypto-euro-recovery.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Crypto Loss & Recovery Calculator — Euro","url":"https://tool.maliksubhan.top/cryptocurrency-loss-recovery-calculator-euro/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Free cryptocurrency loss and recovery calculator in euros with average buy price and France tax note."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f3ff;color:#292524;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#312e81,#7c3aed)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}.card{background:#fff;border:1px solid #ddd6fe;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #a78bfa;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#6d28d9;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#f5f3ff;border:1px solid #c4b5fd;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.warn{color:#b91c1c;font-weight:bold}.ok{color:#047857;font-weight:bold}.note{background:#fef2f2;border:1px solid #fecaca;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#78716c;font-size:13px;margin-top:28px}a{color:#6d28d9}</style></head><body><div class="wrap">
+<header><h1>₿ Crypto Loss &amp; Recovery Calculator — Euro</h1><p>Your crypto fell — how much must it rise for you to break even? A <b>30% loss needs a 42.9% gain</b>, because the gain is earned on the smaller amount left. Enter your euros and the drop for the exact value left, loss, recovery gain and break-even price.</p></header>
+<img class="hero" src="images/hero-crypto-euro.png" alt="Illustration of a euro crypto coin with a falling then recovering line">
+<section class="card"><h2>The three numbers that matter</h2><div class="pics">
+<div><img src="images/coin-euro.png" alt="Illustration of a crypto coin"><p><b>Value left</b><br>What your holding is worth now</p></div>
+<div><img src="images/euro-loss.png" alt="Illustration of euro loss"><p><b>Loss in euros</b><br>The real money gap, not just a percent</p></div>
+<div><img src="images/recovery-up.png" alt="Illustration of recovery percent"><p><b>Gain to recover</b><br>Always bigger than the drop</p></div></div></section>
+<section class="card"><h2>Calculate my recovery</h2><div class="grid">
+<div><label>Coin</label><select id="coin"><option>Bitcoin (BTC)</option><option>Ethereum (ETH)</option><option>Other crypto</option></select></div>
+<div><label>Amount invested (€)</label><input id="invested" type="number" value="1000" min="0" step="10"></div>
+<div><label>Loss so far (%)</label><input id="drop" type="number" value="30" min="0" max="99.9" step="0.1"></div>
+<div><label>Test a gain from here (%)</label><input id="target" type="number" value="42.86" min="0" step="0.01"></div>
+<div><label>Average buy price (€ per coin, optional)</label><input id="avg" type="number" value="0" min="0"></div>
+<div><label>Current price (€ per coin, optional)</label><input id="current" type="number" value="0" min="0"></div>
+<div><label>Fees / spread to sell (%)</label><input id="fees" type="number" value="0" min="0" max="20" step="0.1"></div>
+<div><label>Second coin invested (€, optional compare)</label><input id="inv2" type="number" value="0" min="0"></div>
+<div><label>Second coin loss (%)</label><input id="drop2" type="number" value="0" min="0" max="99.9" step="0.1"></div>
+</div>
+<h3>Average buy price from separate buys (optional)</h3><p>Bought in parts? Enter up to three buys in euros. Your true average is total euros ÷ total coins — not a simple average of prices.</p>
+<div class="grid">
+<div><label>Buy 1 amount (€)</label><input id="a1" type="number" value="0" min="0"></div><div><label>Buy 1 price (€)</label><input id="p1" type="number" value="0" min="0"></div>
+<div><label>Buy 2 amount (€)</label><input id="a2" type="number" value="0" min="0"></div><div><label>Buy 2 price (€)</label><input id="p2" type="number" value="0" min="0"></div>
+<div><label>Buy 3 amount (€)</label><input id="a3" type="number" value="0" min="0"></div><div><label>Buy 3 price (€)</label><input id="p3" type="number" value="0" min="0"></div></div>
+<button onclick="calc()">Calculate recovery</button><button class="alt" onclick="copyPlan()">Copy result</button><button class="alt" onclick="window.print()">Print result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Maths only — not investment advice.</b> This page never predicts prices and never tells you to buy, hold or sell. Crypto can fall further, including to zero.</p></section>
+<section class="card"><h2>How it works</h2>
+<p>1. <b>Value after loss</b> = invested × (1 − loss). Example: €1,000 with a 30% loss → €1,000 × 0.70 = <b>€700</b>, a loss of €300.</p>
+<p>2. <b>Gain needed</b> = loss ÷ (1 − loss). Example: 30 ÷ 70 = <b>42.86%</b>. Check: €700 × 1.4286 ≈ €1,000. Down 50% needs +100%; down 80% needs +400%.</p>
+<p>3. <b>Break-even price.</b> With average buy price and current price, the gain needed is average ÷ current − 1. Fees raise the hurdle a little beyond your average.</p>
+<p>4. <b>Average price.</b> €600 at €60,000 and €400 at €40,000 buys 0.01 + 0.01 = 0.02 coins for €1,000, so the average is €50,000.</p></section>
+<section class="card"><h2>Loss vs gain needed</h2><table><tr><th>Loss</th><th>Left of €1,000</th><th>Gain to recover</th></tr>
+<tr><td>10%</td><td>€900</td><td>+11.1%</td></tr><tr><td>20%</td><td>€800</td><td>+25.0%</td></tr><tr><td>30%</td><td>€700</td><td>+42.9%</td></tr><tr><td>50%</td><td>€500</td><td>+100%</td></tr><tr><td>70%</td><td>€300</td><td>+233.3%</td></tr><tr><td>90%</td><td>€100</td><td>+900%</td></tr></table></section>
+<section class="card"><h2>France tax note — read before you sell</h2>
+<p>For an occasional private investor in France, crypto capital gains are generally taxed under Article 150 VH bis at the flat tax (PFU) of <b>31.4% in 2026</b> — 12.8% income tax + 18.6% social contributions — with an option for the progressive scale (box 3CN). If your household's total sale proceeds for the year are <b>€305 or less</b>, gains are exempt; above that, tax applies from the first euro. France does not calculate gain coin by coin: the official formula uses your whole portfolio value at each sale. Swapping crypto for euros or goods can be a taxable disposal; simply holding is not. This calculator does not work out your tax — check impots.gouv.fr or a tax professional.</p></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Why does a 30% loss need 42.9%?</b><br>You lost €300 from €1,000, but the gain is earned on €700, so €300 ÷ €700 = 42.86%.</p>
+<p><b>Does it work for Ethereum?</b><br>Yes, the maths is identical for any coin.</p>
+<p><b>I bought several times — which price?</b><br>Your average buy price: total euros ÷ total coins. Use the three-buy section above.</p>
+<p><b>Will it recover?</b><br>Nobody knows. This page only measures the size of the hole honestly.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://ahcrypto.com/tools/drawdown-calculator/" target="_blank" rel="noopener">AHCrypto — drawdown and recovery formula</a><br>
+<a href="https://cryptocalk.com/break-even-calculator/" target="_blank" rel="noopener">CryptoCalk — break-even and loss vs recovery table</a><br>
+<a href="https://www.blockpit.io/tax-guides/crypto-tax-france" target="_blank" rel="noopener">Blockpit — France crypto tax 2026, 31.4% PFU and €305 rule</a><br>
+<a href="https://hashtagavocats.com/en/crypto-tax-france/" target="_blank" rel="noopener">Hashtag Avocats — France crypto tax, portfolio formula</a></p></section>
+<script>
+function eur(x){return '€'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(x){return (x>=0?'+':'')+x.toFixed(2)+'%';}
+var last='';
+function calc(){
+ var coin=document.getElementById('coin').value, invested=+document.getElementById('invested').value||0;
+ var drop=Math.min(99.9,Math.max(0,+document.getElementById('drop').value||0))/100;
+ var target=(+document.getElementById('target').value||0)/100, fees=(+document.getElementById('fees').value||0)/100;
+ var avg=+document.getElementById('avg').value||0, current=+document.getElementById('current').value||0;
+ var lots=[[+a1.value||0,+p1.value||0],[+a2.value||0,+p2.value||0],[+a3.value||0,+p3.value||0]], lotE=0,lotC=0;
+ lots.forEach(function(l){if(l[0]>0&&l[1]>0){lotE+=l[0];lotC+=l[0]/l[1];}});
+ var lotHtml=''; if(lotC>0){avg=lotE/lotC;lotHtml='<tr><td>Average buy price</td><td><b>'+eur(avg)+'</b> per coin ('+lotC.toFixed(6)+' coins for '+eur(lotE)+')</td></tr>';}
+ var left=invested*(1-drop), loss=invested-left, gain=drop/(1-drop)*100, after=left*(1+target);
+ var feeGain=((1/(1-drop))/(1-fees)-1)*100;
+ var priceHtml=''; if(avg>0&&current>0)priceHtml='<tr><td>Break-even price</td><td><b>'+eur(avg)+'</b> (now '+eur(current)+', needs '+pct((avg/current-1)*100)+')</td></tr>';
+ var inv2=+document.getElementById('inv2').value||0, drop2=Math.min(99.9,Math.max(0,+document.getElementById('drop2').value||0))/100, comp='';
+ if(inv2>0){var left2=inv2*(1-drop2);comp='<tr><td>Second coin</td><td>'+eur(inv2)+' → <b>'+eur(left2)+'</b>, needs '+pct(drop2/(1-drop2)*100)+' to recover</td></tr><tr><td>Both together</td><td>'+eur(invested+inv2)+' → <b>'+eur(left+left2)+'</b></td></tr>';}
+ document.getElementById('out').innerHTML='<p class="big">'+coin+': '+eur(left)+' left — needs '+pct(gain)+' to recover</p><table>'
+ +'<tr><td>Invested</td><td>'+eur(invested)+'</td></tr><tr><td>After '+(drop*100)+'% loss</td><td><b>'+eur(left)+'</b></td></tr>'
+ +'<tr><td>Loss so far</td><td class="warn">'+eur(loss)+'</td></tr><tr><td>Gain to break even</td><td><b>'+pct(gain)+'</b> (×'+(1/(1-drop)).toFixed(3)+')</td></tr>'
+ +(fees>0?'<tr><td>Including fees</td><td><b>'+pct(feeGain)+'</b></td></tr>':'')+lotHtml+priceHtml+comp+'</table>'
+ +'<p>Your test gain takes you to <b>'+eur(after)+'</b> — '+(after>=invested?'<span class="ok">back above your starting amount.</span>':'still '+eur(invested-after)+' below it.')+'</p><p>Maths only, not investment advice.</p>';
+ last=coin+' recovery: '+eur(invested)+' after '+(drop*100)+'% loss = '+eur(left)+', needs '+pct(gain)+' to break even.';
+}
+function copyPlan(){calc();if(navigator.clipboard)navigator.clipboard.writeText(last);alert('Result copied');}
+calc();
+</script>
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · Maths only, not investment or tax advice.</footer>
+<p class="tags">#Crypto #Bitcoin #RecoveryCalculator #Euro #France #FreeTools</p></div></body></html>

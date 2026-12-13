@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>South Korea Electricity Cost Calculator — Won</title><meta name="description" content="Free South Korea electricity cost calculator in won: appliance kWh and cost at real KEPCO residential tiers, bill impact, AC cost and solar offset."><meta name="keywords" content="Korea electricity calculator,KEPCO bill calculator,appliance cost Korea,won per kWh,AC running cost Korea,south korea electricity tiers">
+<meta property="og:type" content="website"><meta property="og:title" content="South Korea Electricity Cost Calculator — Won"><meta property="og:description" content="What does your AC really add to a Korean bill? Real KEPCO tiers ₩120 / ₩214.6 / ₩307.3, not a flat rate."><meta property="og:url" content="https://tool.maliksubhan.top/south-korea-electricity-cost-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-korea-electricity.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="South Korea Electricity Cost Calculator — Won"><meta name="twitter:description" content="Appliance cost at your real KEPCO tier, plus the full monthly bill in won."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-korea-electricity.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"South Korea Electricity Cost Calculator","url":"https://tool.maliksubhan.top/south-korea-electricity-cost-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"Free South Korea electricity cost calculator using KEPCO residential tiers in won."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f0f9ff;color:#1c1917;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#0c4a6e,#0284c7)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}.card{background:#fff;border:1px solid #bae6fd;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #38bdf8;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#0369a1;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#f0f9ff;border:1px solid #7dd3fc;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.warn{color:#b91c1c;font-weight:bold}.ok{color:#047857;font-weight:bold}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#78716c;font-size:13px;margin-top:28px}a{color:#0369a1}</style></head><body><div class="wrap">
+<header><h1>⚡ South Korea Electricity Cost Calculator</h1><p>Korean home electricity is <b>not a flat rate</b>. KEPCO charges ₩120.0, then ₩214.6, then ₩307.3 per kWh as your month grows — so the same air conditioner costs far more in a busy home. Enter an appliance and the rest of your home's use to see its real added cost in won.</p></header>
+<img class="hero" src="images/hero-korea-power.png" alt="Illustration of a Korean electricity meter and tiers">
+<section class="card"><h2>What decides your price</h2><div class="pics">
+<div><img src="images/air-conditioner.png" alt="Illustration of an air conditioner"><p><b>Appliance watts</b><br>AC, heater, PC, dryer…</p></div>
+<div><img src="images/meter.png" alt="Illustration of a won meter"><p><b>Your tier</b><br>200 / 400 kWh steps decide the rate</p></div>
+<div><img src="images/solar-korea.png" alt="Illustration of solar offset"><p><b>Solar offset</b><br>kWh you do not buy from KEPCO</p></div></div></section>
+<section class="card"><h2>Calculate my cost</h2><div class="grid">
+<div><label>Appliance</label><select id="app" onchange="preset()"><option value="1200">Air conditioner — 1,200W</option><option value="1800">Air conditioner large — 1,800W</option><option value="2000">Electric heater — 2,000W</option><option value="150">Fridge average — 150W</option><option value="300">Gaming PC — 300W</option><option value="2500">Clothes dryer — 2,500W</option><option value="0">Custom watts below</option></select></div>
+<div><label>Watts (W)</label><input id="watts" type="number" value="1200" min="0"></div>
+<div><label>Hours per day</label><input id="hours" type="number" value="6" min="0" max="24" step="0.5"></div>
+<div><label>Days per month</label><input id="days" type="number" value="30" min="1" max="31"></div>
+<div><label>Rest of home use (kWh/month, without this appliance)</label><input id="rest" type="number" value="200" min="0"></div>
+<div><label>Season</label><select id="season"><option value="normal">Normal months (tiers 200 / 400)</option><option value="summer">July–August (tiers 300 / 450)</option><option value="winter">December–February (200 / 400 + super-user)</option></select></div>
+<div><label>Home type</label><select id="volt"><option value="low">Low voltage — house / officetel</option><option value="high">High voltage — most apartment blocks</option></select></div>
+<div><label>Flat rate to compare (₩/kWh, optional)</label><input id="flat" type="number" value="150" min="0"></div>
+<div><label>Second appliance watts (optional compare)</label><input id="watts2" type="number" value="0" min="0"></div>
+<div><label>Solar offset (kWh/month)</label><input id="solar" type="number" value="0" min="0"></div>
+</div>
+<button onclick="calc()">Calculate cost</button><button class="alt" onclick="copyPlan()">Copy result</button><button class="alt" onclick="window.print()">Print result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Estimate only.</b> Uses KEPCO residential rates in force since 16 May 2023, climate charge ₩9/kWh and fuel adjustment +₩5/kWh (Oct–Dec 2026; reset quarterly). Your real bill can differ with discounts, TV licence fee, meter-reading dates and apartment management-fee billing.</p></section>
+<section class="card"><h2>How it works</h2>
+<p>1. <b>Appliance energy</b> = watts ÷ 1,000 × hours × days. Example: 1,200W × 6 hours × 30 days = <b>216 kWh</b>. At a flat ₩150/kWh that would be ₩32,400 — but Korea does not bill flat.</p>
+<p>2. <b>Tiered bill.</b> Low-voltage homes: first 200 kWh at ₩120.0, next 200 at ₩214.6, above 400 at ₩307.3 (July–August: 300 / 450). Basic charge ₩910 / ₩1,600 / ₩7,300 by tier. High-voltage apartment blocks: ₩105.0 / ₩174.0 / ₩242.3, basic ₩730 / ₩1,260 / ₩6,060. Above 1,000 kWh in summer or Dec–Feb, excess is ₩736.2 (low) / ₩593.3 (high).</p>
+<p>3. <b>Extras.</b> Climate charge ₩9/kWh + fuel adjustment +₩5/kWh, then 10% VAT and 2.7% power-industry fund, rounded as on Korean bills.</p>
+<p>4. <b>Real appliance cost</b> = bill with the appliance − bill without it. That is the honest number, because an appliance can push you into the next tier and raise the basic charge too.</p></section>
+<section class="card"><h2>KEPCO residential tiers at a glance</h2>
+<table><tr><th>Monthly use</th><th>Low voltage</th><th>High voltage</th></tr>
+<tr><td>Up to 200 kWh (300 in Jul–Aug)</td><td>₩910 basic + ₩120.0/kWh</td><td>₩730 + ₩105.0/kWh</td></tr>
+<tr><td>201–400 kWh (301–450 summer)</td><td>₩1,600 + ₩214.6/kWh</td><td>₩1,260 + ₩174.0/kWh</td></tr>
+<tr><td>Over 400 kWh (450 summer)</td><td>₩7,300 + ₩307.3/kWh</td><td>₩6,060 + ₩242.3/kWh</td></tr>
+<tr><td>Over 1,000 kWh (summer &amp; Dec–Feb)</td><td>₩736.2/kWh excess</td><td>₩593.3/kWh excess</td></tr></table>
+<p>Check: a 350 kWh low-voltage month in a normal season works out at about <b>₩70,640</b> all-in with the charges above.</p></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Why is my AC cost higher than watts × a rate?</b><br>Because its kWh sit on top of your other use. If the rest of your home already uses 200 kWh, every AC kWh is billed in tier 2 or 3.</p>
+<p><b>Low or high voltage?</b><br>Detached houses and officetels are usually low voltage; large apartment blocks are usually high voltage. Your bill or management office says which.</p>
+<p><b>Does solar save the top rate first?</b><br>Effectively yes — offset kWh come off your total, so they remove your most expensive tier kWh first. Enter solar kWh above to see it.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://www.dayonekorea.com/electricity-bill-calculator/" target="_blank" rel="noopener">DayOneKorea — KEPCO home rates, tiers and fuel adjustment</a><br>
+<a href="https://solarroi.opyeb.com/guides/electricity-tariff-2026/" target="_blank" rel="noopener">SolarROI — Korean residential tariff 2026, low and high voltage</a><br>
+<a href="https://calcmemo.com/en/electricity/" target="_blank" rel="noopener">CalcMemo — Korea bill line items, VAT and fund</a><br>
+<a href="https://info-life.net/en/electricity-calculator" target="_blank" rel="noopener">Info-Life — tier jump example and super-user rate</a></p></section>
+<script>
+function won(x){return '₩'+Math.round(x).toLocaleString('en-US');}
+function bill(kwh,season,volt){
+ if(kwh<=0)return{total:0,basic:0,energy:0};
+ var summer=season==='summer', t1=summer?300:200, t2=summer?450:400;
+ var rates=volt==='low'?[120,214.6,307.3]:[105,174,242.3];
+ var basics=volt==='low'?[910,1600,7300]:[730,1260,6060];
+ var superRate=volt==='low'?736.2:593.3, superSeason=summer||season==='winter';
+ var basic=kwh<=t1?basics[0]:(kwh<=t2?basics[1]:basics[2]);
+ var a=Math.min(kwh,t1), b=Math.max(0,Math.min(kwh,t2)-t1), c=Math.max(0,Math.min(kwh,superSeason?1000:Infinity)-t2);
+ var s=superSeason?Math.max(0,kwh-1000):0;
+ var energy=a*rates[0]+b*rates[1]+c*rates[2]+s*superRate;
+ var sub=basic+energy+kwh*9+kwh*5;
+ var vat=Math.round(sub*0.10), fund=Math.floor(sub*0.027/10)*10;
+ var total=Math.floor((sub+vat+fund)/10)*10;
+ return{total:total,basic:basic,energy:energy,sub:sub,vat:vat,fund:fund};
+}
+function preset(){var v=+document.getElementById('app').value;if(v>0)document.getElementById('watts').value=v;}
+var last='';
+function calc(){
+ var watts=+document.getElementById('watts').value||0,hours=+document.getElementById('hours').value||0,days=+document.getElementById('days').value||30;
+ var rest=+document.getElementById('rest').value||0,season=document.getElementById('season').value,volt=document.getElementById('volt').value;
+ var flat=+document.getElementById('flat').value||0,w2=+document.getElementById('watts2').value||0,solar=+document.getElementById('solar').value||0;
+ var kwh=watts/1000*hours*days, totalKwh=Math.max(0,rest+kwh-solar), restNet=Math.max(0,rest-solar);
+ var withB=bill(totalKwh,season,volt), withoutB=bill(restNet,season,volt), added=withB.total-withoutB.total;
+ var comp=''; if(w2>0){var k2=w2/1000*hours*days;var b2=bill(Math.max(0,rest+k2-solar),season,volt);comp='<tr><td>Second appliance ('+w2+'W, '+k2.toFixed(1)+' kWh)</td><td>adds <b>'+won(b2.total-withoutB.total)+'</b>/month</td></tr>';}
+ document.getElementById('out').innerHTML='<p class="big">This appliance adds '+won(added)+' a month</p><table>'
+ +'<tr><td>Appliance energy</td><td><b>'+kwh.toFixed(1)+' kWh/month</b> ('+(kwh/Math.max(days,1)).toFixed(2)+' kWh/day, '+won(added/Math.max(days,1))+'/day)</td></tr>'
+ +(flat>0?'<tr><td>Flat-rate guess at '+won(flat)+'/kWh</td><td>'+won(kwh*flat)+' — for comparison only, Korea is tiered</td></tr>':'')
+ +'<tr><td>Home total</td><td>'+rest+' + '+kwh.toFixed(1)+(solar>0?' − '+solar+' solar':'')+' = <b>'+totalKwh.toFixed(1)+' kWh</b></td></tr>'
+ +'<tr><td>Bill without appliance</td><td>'+won(withoutB.total)+'</td></tr><tr><td>Bill with appliance</td><td><b>'+won(withB.total)+'</b> (basic '+won(withB.basic)+', energy '+won(withB.energy)+', climate+fuel '+won(totalKwh*14)+', VAT '+won(withB.vat)+', fund '+won(withB.fund)+')</td></tr>'
+ +'<tr><td>Effective cost per appliance kWh</td><td><b>'+(kwh>0?won(added/kwh):'—')+'</b></td></tr>'+comp+'</table>'
+ +'<p>Estimate with KEPCO tiers, ₩9 climate + ₩5 fuel adjustment, 10% VAT, 2.7% fund. Check your own bill for discounts and voltage type.</p>';
+ last='Korea electricity: '+watts+'W x '+hours+'h x '+days+'d = '+kwh.toFixed(1)+' kWh, adds '+won(added)+'/month; bill '+won(withoutB.total)+' -> '+won(withB.total)+' at '+totalKwh.toFixed(1)+' kWh.';
+}
+function copyPlan(){calc();if(navigator.clipboard)navigator.clipboard.writeText(last);alert('Result copied');}
+calc();
+</script>
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · Estimate only, not a KEPCO bill.</footer>
+<p class="tags">#SouthKorea #KEPCO #ElectricityCalculator #Won #FreeTools</p></div></body></html>
