@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mexico Salary &amp; Overtime Calculator — Pesos</title><meta name="description" content="Free Mexico salary and overtime calculator in pesos: daily and hourly pay, double and triple overtime by year, rest-day pay and 2026 minimum-wage comparison."><meta name="keywords" content="Mexico salary calculator,overtime calculator Mexico,horas extras dobles triples,minimum wage Mexico 2026,salario diario calculator">
+<meta property="og:type" content="website"><meta property="og:title" content="Mexico Salary &amp; Overtime Calculator — Pesos"><meta property="og:description" content="MX$15,000 a month = MX$500 a day, MX$62.50 an hour. Five overtime hours a week at double pay add MX$2,708 a month. Work out yours."><meta property="og:url" content="https://tool.maliksubhan.top/mexico-salary-overtime-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-mexico-salary.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mexico Salary &amp; Overtime Calculator"><meta name="twitter:description" content="Daily, weekly and hourly pay in pesos, double and triple overtime, and the 2026 minimum wage for your zone."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-mexico-salary.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mexico Salary and Overtime Calculator","url":"https://tool.maliksubhan.top/mexico-salary-overtime-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"MXN"},"description":"Free Mexico salary and overtime calculator in pesos with double and triple overtime rules and 2026 minimum-wage comparison."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f0fdf4;color:#1c1917;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#14532d,#16a34a)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}.card{background:#fff;border:1px solid #bbf7d0;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #4ade80;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#15803d;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.warn{color:#b91c1c;font-weight:bold}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#78716c;font-size:13px;margin-top:28px}a{color:#15803d}</style></head><body><div class="wrap">
+<header><h1>🇲🇽 Mexico Salary &amp; Overtime Calculator</h1><p>What is your salary really worth per day and per hour in pesos — and what should your overtime pay? In Mexico the first overtime hours each week pay <b>double</b> and the hours beyond the weekly cap pay <b>triple</b>. Enter your monthly salary and overtime to see the full breakdown, plus how you compare with the 2026 minimum wage.</p></header>
+<img class="hero" src="images/hero-salary-mx.png" alt="Illustration for the Mexico salary and overtime calculator">
+<section class="card"><h2>What decides your pay</h2><div class="pics">
+<div><img src="images/payslip.png" alt="Illustration of a monthly payslip"><p><b>Monthly salary</b><br>Split into daily and hourly pay</p></div>
+<div><img src="images/overtime-clock.png" alt="Illustration of overtime hours"><p><b>Overtime</b><br>Double first, then triple</p></div>
+<div><img src="images/minimum-wage.png" alt="Illustration of the 2026 minimum wage"><p><b>Minimum wage</b><br>General zone vs northern border</p></div></div></section>
+<section class="card"><h2>Calculate my pay</h2><div class="grid">
+<div><label>Monthly salary before deductions (MX$)</label><input id="salary" type="number" value="15000" min="0"></div>
+<div><label>Ordinary hours per week</label><input id="hoursWeek" type="number" value="48" min="1" max="60"></div>
+<div><label>Work days per week</label><input id="daysWeek" type="number" value="6" min="1" max="7"></div>
+<div><label>Overtime hours per week</label><input id="ot" type="number" value="5" min="0" step="0.5"></div>
+<div><label>Year (overtime cap changes)</label><select id="year"><option value="9">2026 — first 9 h/week double</option><option value="9">2027 — first 9 h/week double</option><option value="10">2028 — first 10 h/week double</option><option value="11">2029 — first 11 h/week double</option><option value="12">2030 — first 12 h/week double</option></select></div>
+<div><label>Minimum-wage zone</label><select id="zone"><option value="315.04">General zone — MX$315.04/day (2026)</option><option value="440.87">Northern border zone — MX$440.87/day (2026)</option></select></div>
+<div><label>Rest days worked per month (optional)</label><input id="restDays" type="number" value="0" min="0" max="31" step="0.5"></div>
+<div><label>Deductions from your payslip (%, optional)</label><input id="deduct" type="number" value="0" min="0" max="90" step="0.1"></div>
+</div>
+<button onclick="calc()">Calculate my pay</button><button class="alt" onclick="copyPlan()">Copy result</button><button class="alt" onclick="window.print()">Print result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Gross pay, before tax.</b> This calculator does not work out ISR income tax or IMSS contributions — those depend on your full payslip. If you know your usual deduction percentage, type it in above to estimate take-home pay. Overtime tax treatment also has its own exemption rules. This page is an estimate, not payroll or legal advice.</p></section>
+<section class="card"><h2>How it works</h2>
+<p>1. <b>Daily salary</b> = monthly salary ÷ 30. Example: MX$15,000 ÷ 30 = <b>MX$500 a day</b>. <b>Hourly pay</b> = daily salary ÷ hours per day (48 hours over 6 days = 8 a day), so MX$500 ÷ 8 = <b>MX$62.50 an hour</b>.</p>
+<p>2. <b>Overtime:</b> under the Federal Labour Law (Ley Federal del Trabajo), overtime inside the weekly cap pays 100% more — <b>double</b> (article 66) — and hours beyond the cap pay 200% more — <b>triple</b> (article 68), up to 4 further hours a week. The cap phases in: 9 hours in 2026 and 2027, 10 in 2028, 11 in 2029, 12 in 2030. Ordinary plus overtime work may never exceed 12 hours a day, and under-18s may not work overtime.</p>
+<p>3. Example: 5 overtime hours a week at double pay = 5 × MX$125 = MX$625 a week, about <b>MX$2,708.33 a month</b> (weekly × 52 ÷ 12). At 11 hours a week in 2026 it is 9 × MX$125 + 2 × MX$187.50 = <b>MX$1,500 a week</b> — the last 2 hours are triple, not double.</p>
+<p>4. <b>Rest day worked:</b> working your weekly rest day pays triple for that day (article 73) — your normal salary already covers one day's pay, so this calculator adds the extra double (2 × daily salary) per rest day worked.</p>
+<p>5. <b>Minimum wage 2026:</b> MX$315.04 a day in the general zone (MX$9,582.47 a month) and MX$440.87 a day in the northern border free zone (MX$13,409.80 a month), set by CONASAMI from 1 January 2026. The 2027 rates were not yet set when this page was made — check CONASAMI in December.</p></section>
+<section class="card"><h2>Mexico pay rules at a glance</h2>
+<table><tr><th>Item</th><th>Rule</th></tr>
+<tr><td>Minimum wage 2026, general zone</td><td>MX$315.04/day · MX$9,582.47/month</td></tr>
+<tr><td>Minimum wage 2026, northern border</td><td>MX$440.87/day · MX$13,409.80/month</td></tr>
+<tr><td>Overtime inside weekly cap</td><td>Double pay (100% more)</td></tr>
+<tr><td>Overtime beyond the cap</td><td>Triple pay (200% more), max 4 h/week</td></tr>
+<tr><td>Double-time cap</td><td>9 h/week in 2026–2027, rising to 12 in 2030</td></tr>
+<tr><td>Ordinary week</td><td>48 h in 2026, falling to 40 h in 2030</td></tr>
+<tr><td>Rest day worked</td><td>Triple pay for the day</td></tr></table></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Is the overtime cap per week or per pay period?</b><br>Per week. A two-week pay period has two separate caps; unused double hours do not carry over.</p>
+<p><b>Which zone am I in?</b><br>The northern border zone is only the listed municipalities along the US border (Tijuana, Mexicali, Ciudad Juárez, Reynosa and similar). Everywhere else, including Mexico City, Guadalajara and Monterrey, is the general zone.</p>
+<p><b>Why is my take-home pay lower?</b><br>ISR tax and IMSS contributions come off gross pay, and overtime has its own partial tax exemption. Enter your usual deduction percentage from a recent payslip for a closer estimate.</p>
+<p><b>What if I work more overtime than the cap plus 4?</b><br>The law does not allow it: beyond the cap, at most 4 further hours a week, and never more than 12 hours in a day in total. This calculator flags anything above that.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://employee-benefits.com.mx/minimum-wage-and-uma/" target="_blank" rel="noopener">Employee Benefits MX — 2026 minimum wage and UMA (CONASAMI)</a><br>
+<a href="https://employee-benefits.com.mx/overtime/" target="_blank" rel="noopener">Employee Benefits MX — overtime pay and weekly limits after 2026</a><br>
+<a href="https://sicheca.com/en/blog/horas-extra-en-la-nomina-dobles-y-triples" target="_blank" rel="noopener">Sicheca — double and triple overtime in payroll, by year</a><br>
+<a href="https://www.garrigues.com/en_GB/new/mexico-minimum-wage-increase-agreed-2026" target="_blank" rel="noopener">Garrigues — Mexico minimum wage increase agreed for 2026</a></p></section>
+<script>
+function mxn(x){return 'MX$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+var last='';
+function calc(){
+ var salary=+document.getElementById('salary').value||0,hw=+document.getElementById('hoursWeek').value||48,dw=+document.getElementById('daysWeek').value||6;
+ var ot=+document.getElementById('ot').value||0,cap=+document.getElementById('year').value,zone=+document.getElementById('zone').value;
+ var rest=+document.getElementById('restDays').value||0,ded=+document.getElementById('deduct').value||0;
+ var daily=salary/30,hoursDay=dw>0?hw/dw:8,hourly=hoursDay>0?daily/hoursDay:0;
+ var doubleH=Math.min(ot,cap),tripleH=Math.min(Math.max(ot-cap,0),4),over=Math.max(ot-cap-4,0);
+ var otWeek=doubleH*hourly*2+tripleH*hourly*3,otMonth=otWeek*52/12;
+ var restExtra=rest*daily*2;
+ var gross=salary+otMonth+restExtra,net=gross*(1-ded/100);
+ var weekly=salary*12/52,annual=gross*12;
+ var minMonthly=zone*365/12,mult=zone>0?daily/zone:0;
+ var warn=over>0?'<p class="warn">Warning: '+over+' overtime hour(s) a week are above the legal maximum (cap + 4). They are not included above — ordinary plus overtime may never exceed 12 hours a day.</p>':'';
+ document.getElementById('out').innerHTML='<p class="big">Gross pay: '+mxn(gross)+' a month</p><table>'
+ +'<tr><td>Daily salary</td><td><b>'+mxn(daily)+'/day</b> ('+mxn(salary)+' ÷ 30)</td></tr>'
+ +'<tr><td>Hourly pay</td><td><b>'+mxn(hourly)+'/hour</b> ('+hoursDay.toFixed(1)+' hours/day)</td></tr>'
+ +'<tr><td>Ordinary weekly pay</td><td>'+mxn(weekly)+'/week</td></tr>'
+ +(ot>0?'<tr><td>Overtime: '+doubleH+' h double'+(tripleH>0?' + '+tripleH+' h triple':'')+' per week</td><td>'+mxn(otWeek)+'/week = <b>'+mxn(otMonth)+'/month</b></td></tr>':'')
+ +(rest>0?'<tr><td>Rest days worked ('+rest+'/month, extra double)</td><td><b>'+mxn(restExtra)+'/month</b></td></tr>':'')
+ +'<tr><td>Gross monthly / yearly</td><td><b>'+mxn(gross)+'</b> / '+mxn(annual)+'</td></tr>'
+ +(ded>0?'<tr><td>After '+ded+'% deductions (your figure)</td><td><b>'+mxn(net)+'/month</b> estimated take-home</td></tr>':'')
+ +'<tr><td>2026 minimum wage, your zone</td><td>'+mxn(zone)+'/day ('+mxn(minMonthly)+'/month) — you earn <b>'+mult.toFixed(2)+'×</b> the minimum'+(daily<zone?' <span class="warn">— below the minimum, check your contract</span>':'')+'</td></tr>'
+ +'</table>'+warn+'<p>Gross estimate before ISR and IMSS. Overtime cap and minimum wage as shown above; check CONASAMI for the 2027 rates.</p>';
+ last='Mexico pay: '+mxn(salary)+'/month = '+mxn(daily)+'/day, '+mxn(hourly)+'/hour; overtime '+ot+' h/week adds '+mxn(otMonth)+'/month; gross '+mxn(gross)+'/month.';
+}
+function copyPlan(){calc();if(navigator.clipboard)navigator.clipboard.writeText(last);alert('Result copied');}
+calc();
+</script>
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · Gross estimate only, not payroll advice.</footer>
+<p class="tags">#Mexico #SalaryCalculator #Overtime #MinimumWage #FreeTools</p></div></body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>South Africa Petrol Cost &amp; Fuel Budget Calculator</title><meta name="description" content="Free South Africa petrol cost calculator: monthly litres, rand per month and year, cost per km, road-trip budget, petrol vs diesel and price-increase impact."><meta name="keywords" content="petrol cost calculator South Africa,fuel budget calculator,petrol price per km,litres per 100km calculator,diesel vs petrol cost South Africa">
+<meta property="og:type" content="website"><meta property="og:title" content="South Africa Petrol Cost &amp; Fuel Budget Calculator"><meta property="og:description" content="1,500 km at 8 L/100 km = 120 litres. At December 2026 inland 95 (R26.72/l) that is R3,206.40 a month. Work out yours."><meta property="og:url" content="https://tool.maliksubhan.top/south-africa-petrol-cost-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-south-africa-petrol.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="South Africa Petrol Cost Calculator"><meta name="twitter:description" content="Monthly litres, rand budget, cost per km, road trip and petrol vs diesel — in one free page."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-south-africa-petrol.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"South Africa Petrol Cost and Fuel Budget Calculator","url":"https://tool.maliksubhan.top/south-africa-petrol-cost-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"ZAR"},"description":"Free South Africa fuel budget calculator in rand: litres, monthly and yearly cost, cost per km, road trip, petrol vs diesel and price-change impact."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fffbeb;color:#1c1917;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#92400e,#d97706)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}.card{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #f59e0b;border-radius:9px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#b45309;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#78716c;font-size:13px;margin-top:28px}a{color:#b45309}</style></head><body><div class="wrap">
+<header><h1>⛽ South Africa Petrol Cost &amp; Fuel Budget Calculator</h1><p>How much petrol do you really burn each month — and what does the next price change do to your budget? Enter your kilometres, your car's litres per 100 km and the pump price to get litres, rand per month and year, cost per km, a road-trip budget and a petrol-vs-diesel comparison.</p></header>
+<img class="hero" src="images/hero-petrol-sa.png" alt="Illustration for the South Africa petrol cost calculator">
+<section class="card"><h2>What decides your fuel bill</h2><div class="pics">
+<div><img src="images/petrol-pump.png" alt="Illustration of a petrol pump price"><p><b>Pump price</b><br>Rand per litre, inland or coast</p></div>
+<div><img src="images/car-km.png" alt="Illustration of kilometres driven"><p><b>Kilometres</b><br>Monthly driving and road trips</p></div>
+<div><img src="images/diesel-compare.png" alt="Illustration comparing petrol and diesel"><p><b>Petrol vs diesel</b><br>Compare two vehicles side by side</p></div></div></section>
+<section class="card"><h2>Calculate my fuel budget</h2><div class="grid">
+<div><label>Fuel and zone (December 2026 prices)</label><select id="preset" onchange="preset()"><option value="26.72">Petrol 95 inland — R26.72/l</option><option value="25.85">Petrol 95 coast — R25.85/l</option><option value="26.35">Petrol 93 inland — R26.35/l</option><option value="30.66">Diesel 50ppm inland wholesale — R30.66/l</option><option value="29.79">Diesel 50ppm coast wholesale — R29.79/l</option><option value="0">My own price below</option></select></div>
+<div><label>Price per litre (R)</label><input id="price" type="number" value="26.72" min="0" step="0.01"></div>
+<div><label>Distance per month (km)</label><input id="km" type="number" value="1500" min="0"></div>
+<div><label>Consumption (L/100 km)</label><input id="cons" type="number" value="8" min="0" step="0.1"></div>
+<div><label>Road trip distance (km, optional)</label><input id="trip" type="number" value="600" min="0"></div>
+<div><label>Price change to test (cents/litre, + or −)</label><input id="change" type="number" value="80" step="1"></div>
+<div><label>Fuel budget to reverse-check (R, optional)</label><input id="budget" type="number" value="1000" min="0"></div>
+<div><label>Tank size (litres, optional)</label><input id="tank" type="number" value="50" min="0"></div>
+<div><label>Second vehicle consumption (L/100 km, optional)</label><input id="cons2" type="number" value="6.5" min="0" step="0.1"></div>
+<div><label>Second vehicle price (R/litre)</label><input id="price2" type="number" value="30.66" min="0" step="0.01"></div>
+</div>
+<button onclick="calc()">Calculate fuel cost</button><button class="alt" onclick="copyPlan()">Copy result</button><button class="alt" onclick="window.print()">Print result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>December 2026 prices.</b> Petrol fell R3.52/litre on Wednesday 2 December 2026: 95 is R26.72/litre inland and R25.85 at the coast, 93 inland is R26.35. South African fuel prices are regulated and change on the first Wednesday of each month — the next change is 6 January 2027, and temporary fuel-levy relief (R1.00/litre on petrol) runs only until 5 January 2027. Diesel prices above are wholesale benchmarks; diesel retail prices vary by station, so type in the price you actually pay. Fuel only — tyres, insurance, licence and servicing come on top.</p></section>
+<section class="card"><h2>How it works</h2>
+<p>1. <b>Litres</b> = km ÷ 100 × consumption. Example: 1,500 km at 8 L/100 km = <b>120 litres</b> a month.</p>
+<p>2. <b>Cost</b> = litres × price per litre. At December 2026 inland 95 (R26.72), 120 litres = <b>R3,206.40 a month</b>, R38,476.80 a year. At the older R22/litre example price it would be R2,640 — that is how much the pump price moves your budget.</p>
+<p>3. <b>Cost per km</b> = consumption × price ÷ 100. At 8 L/100 km and R26.72 that is <b>R2.14 per km</b> (R214 per 100 km).</p>
+<p>4. <b>Price change:</b> an 80c/litre increase on 120 litres adds <b>R96.00 a month</b>. <b>Reverse check:</b> R1,000 at R26.72 buys about 37.4 litres, roughly 468 km at 8 L/100 km.</p>
+<p>5. <b>Petrol vs diesel:</b> compare the same monthly kilometres at each vehicle's own consumption and price. A diesel using 6.5 L/100 km at R30.66 uses 97.5 litres for 1,500 km and costs R2,989.35 — cheaper than the petrol car above despite the higher litre price, because it burns fewer litres. Your numbers will differ; that is the point of the comparison.</p></section>
+<section class="card"><h2>December 2026 prices at a glance</h2>
+<table><tr><th>Fuel</th><th>Inland</th><th>Coast</th></tr>
+<tr><td>Petrol 95 unleaded</td><td>R26.72/litre</td><td>R25.85/litre</td></tr>
+<tr><td>Petrol 93 unleaded</td><td>R26.35/litre</td><td>—</td></tr>
+<tr><td>Diesel 50ppm (wholesale)</td><td>R30.66/litre</td><td>R29.79/litre</td></tr>
+<tr><td>50-litre tank of 95</td><td>R1,336.00</td><td>R1,292.50</td></tr></table>
+<p>Prices effective 2 December 2026, announced by the Department of Mineral and Petroleum Resources. Inland prices apply to Gauteng and other inland zones; coastal prices to the coast. Other zones can differ slightly with transport costs.</p></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Where do I find my L/100 km?</b><br>Most cars show it on the trip computer. Or fill the tank, drive, refill and divide: litres used ÷ km driven × 100.</p>
+<p><b>Why is diesel shown as wholesale?</b><br>Petrol pump prices are regulated; diesel retail prices are not fixed the same way and vary by station. Use the wholesale figure as a starting point and replace it with your station's price.</p>
+<p><b>Does a cheaper litre always mean a cheaper month?</b><br>No — litres burned matter more. A thirsty car on cheap fuel can cost more than an economical car on expensive fuel, which the two-vehicle comparison shows.</p>
+<p><b>When do prices change?</b><br>On the first Wednesday of each month. Check the new price, type it in above, and your budget updates instantly.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://petrolprice.co.za/petrol-price-december-2026/" target="_blank" rel="noopener">PetrolPrice.co.za — official December 2026 prices (DMPR)</a><br>
+<a href="https://moneytoday.co.za/guides/fuel-price-south-africa" target="_blank" rel="noopener">MoneyToday — South Africa fuel prices from 2 December 2026</a><br>
+<a href="https://fuelcostsa.co.za/" target="_blank" rel="noopener">FuelCostSA — reference prices and calculator method</a><br>
+<a href="https://sapetrolprice.com/en/fuel-cost-per-km/" target="_blank" rel="noopener">SAPetrolPrice — fuel cost per km at December 2026 prices</a></p></section>
+<script>
+function rand(x){return 'R'+x.toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function preset(){var v=+document.getElementById('preset').value;if(v>0)document.getElementById('price').value=v;}
+var last='';
+function calc(){
+ var price=+document.getElementById('price').value||0,km=+document.getElementById('km').value||0,cons=+document.getElementById('cons').value||0;
+ var trip=+document.getElementById('trip').value||0,change=+document.getElementById('change').value||0,budget=+document.getElementById('budget').value||0;
+ var tank=+document.getElementById('tank').value||0,cons2=+document.getElementById('cons2').value||0,price2=+document.getElementById('price2').value||0;
+ var litres=km/100*cons,cost=litres*price,perKm=cons*price/100;
+ var tripLitres=trip/100*cons,tripCost=tripLitres*price;
+ var changeCost=litres*(price+change/100),changeDiff=changeCost-cost;
+ var budgetLitres=price>0?budget/price:0,budgetKm=cons>0?budgetLitres/cons*100:0;
+ var litres2=km/100*cons2,cost2=litres2*price2;
+ var comp='';
+ if(cons2>0&&price2>0){var cheaper=cost2<cost?'Second vehicle is cheaper by '+rand(cost-cost2)+' a month.':(cost<cost2?'Your car is cheaper by '+rand(cost2-cost)+' a month.':'Both cost the same a month.');
+  comp='<tr><td>Second vehicle ('+cons2+' L/100 km at '+rand(price2)+'/l)</td><td>'+litres2.toFixed(1)+' litres, <b>'+rand(cost2)+'/month</b> ('+rand(cons2*price2/100)+'/km)</td></tr><tr><td>Verdict</td><td><b>'+cheaper+'</b></td></tr>';}
+ document.getElementById('out').innerHTML='<p class="big">Your fuel budget: '+rand(cost)+' a month</p><table>'
+ +'<tr><td>Fuel used</td><td><b>'+litres.toFixed(1)+' litres/month</b> ('+km.toLocaleString('en-ZA')+' km at '+cons+' L/100 km)</td></tr>'
+ +'<tr><td>Monthly / yearly cost</td><td><b>'+rand(cost)+'</b> / '+rand(cost*12)+' at '+rand(price)+'/litre</td></tr>'
+ +'<tr><td>Cost per km</td><td><b>'+rand(perKm)+' per km</b> ('+rand(perKm*100)+' per 100 km)</td></tr>'
+ +(tank>0?'<tr><td>Full tank ('+tank+' litres)</td><td>'+rand(tank*price)+' — about '+(cons>0?Math.round(tank/cons*100).toLocaleString('en-ZA'):'—')+' km per tank</td></tr>':'')
+ +(trip>0?'<tr><td>Road trip ('+trip.toLocaleString('en-ZA')+' km)</td><td>'+tripLitres.toFixed(1)+' litres, <b>'+rand(tripCost)+'</b></td></tr>':'')
+ +(change!==0?'<tr><td>If price moves '+(change>0?'+':'')+change+'c/litre</td><td>'+rand(changeCost)+'/month ('+(changeDiff>=0?'+':'−')+rand(Math.abs(changeDiff))+' a month, '+(changeDiff>=0?'+':'−')+rand(Math.abs(changeDiff*12))+' a year)</td></tr>':'')
+ +(budget>0?'<tr><td>'+rand(budget)+' of fuel buys</td><td>'+budgetLitres.toFixed(1)+' litres, about <b>'+Math.round(budgetKm).toLocaleString('en-ZA')+' km</b></td></tr>':'')
+ +comp+'</table><p>Fuel only. Prices change on the first Wednesday of each month — update the price per litre when they do.</p>';
+ last='South Africa fuel: '+km+' km/month at '+cons+' L/100km = '+litres.toFixed(1)+' litres, '+rand(cost)+'/month ('+rand(perKm)+'/km) at '+rand(price)+'/litre.';
+}
+function copyPlan(){calc();if(navigator.clipboard)navigator.clipboard.writeText(last);alert('Result copied');}
+calc();
+</script>
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · Estimate only, check the pump price in your zone.</footer>
+<p class="tags">#SouthAfrica #PetrolPrice #FuelBudget #Rand #FreeTools</p></div></body></html>
