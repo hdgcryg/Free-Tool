@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private PDF Fixer: Merge, Split, Shrink — No Upload</title><meta name="description" content="Free private PDF toolkit that runs in your browser: merge, extract or remove pages, rotate, add page numbers, images to PDF, strip metadata and split a PDF under an email size limit. Files are never uploaded."><meta name="keywords" content="merge PDF no upload,split PDF private,shrink PDF for email,PDF too large Gmail 25MB,images to PDF,add page numbers PDF,rotate PDF">
+<meta property="og:type" content="website"><meta property="og:title" content="Private PDF Fixer: Merge, Split, Shrink — No Upload"><meta property="og:description" content="PDF too big for email? Merge, extract, rotate, number and split it under the limit — entirely on your device."><meta property="og:url" content="https://tool.maliksubhan.top/private-pdf-fixer/"><meta property="og:image" content="https://tool.maliksubhan.top/og-private-pdf.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Private PDF Fixer — No Upload"><meta name="twitter:description" content="Merge, split, rotate, page numbers and size-limit splitting, all in your browser. Your files never leave your device."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-private-pdf.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Private PDF Fixer","url":"https://tool.maliksubhan.top/private-pdf-fixer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Browser-based PDF toolkit: merge, extract and remove pages, rotate, add page numbers, convert images to PDF, strip metadata and split under an email size limit without uploading files."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fdf2f8;color:#500724;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#831843,#be185d)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}.card{background:#fff;border:1px solid #fbcfe8;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #f472b6;border-radius:9px;font-size:16px;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#be185d;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;font-size:15px;cursor:pointer;margin:14px 8px 0 0}button.alt{background:#334155}button:disabled{opacity:.5}.result{background:#fdf2f8;border:1px solid #f9a8d4;border-radius:12px;padding:18px;margin-top:18px;word-break:break-word}.big{font-size:23px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left;vertical-align:top}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#9d174d;font-size:13px;margin-top:28px}a{color:#be185d}.dl{display:inline-block;background:#15803d;color:#fff!important;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:8px;margin:8px 8px 0 0}</style></head><body><div class="wrap">
+<header><h1>📄 Private PDF Fixer — No Upload</h1><p>PDF too big to email, pages in the wrong order, scans upside down? Merge, extract, remove, rotate, add page numbers, turn photos into a PDF, or split a big file under a size limit — <b>entirely in your browser</b>. Your files are never uploaded anywhere.</p></header>
+<img class="hero" src="images/hero-private-pdf.png" alt="Illustration of PDF pages being fixed privately on a device">
+<section class="card"><h2>What it fixes</h2><div class="pics">
+<div><img src="images/merge-pages.png" alt="Illustration of merging PDF pages"><p><b>Merge &amp; extract</b><br>Combine files, keep only needed pages</p></div>
+<div><img src="images/shrink-email.png" alt="Illustration of a PDF fitting an email size limit"><p><b>Fit the limit</b><br>Split under 25 MB, 10 MB, 5 MB…</p></div>
+<div><img src="images/lock-device.png" alt="Illustration of a locked document on a device"><p><b>Private by design</b><br>No upload, no account, no watermark</p></div></div></section>
+<section class="card"><h2>1. Choose your PDF file(s)</h2>
+<label>PDF files (one for split/rotate/numbers, several for merge)</label>
+<input id="pdfs" type="file" accept="application/pdf,.pdf" multiple>
+<div class="grid">
+<div><label>Size limit to fit (MB)</label><select id="limit"><option value="25" selected>25 MB — personal Gmail attachments</option><option value="10">10 MB — many portals / forms</option><option value="5">5 MB — strict upload forms</option><option value="2">2 MB — very strict forms</option><option value="0">My own limit below</option></select></div>
+<div><label>My own limit (MB)</label><input id="limitCustom" type="number" value="25" min="0.1" step="0.1"></div>
+<div><label>Pages to extract / remove (e.g. 1-3,5,8-10)</label><input id="range" type="text" value="1-3" placeholder="1-3,5"></div>
+<div><label>Rotate every page by</label><select id="rot"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise (90° anti-clockwise)</option></select></div>
+</div>
+<button onclick="inspect()">Inspect size &amp; pages</button>
+<button onclick="merge()">Merge PDFs</button>
+<button onclick="extractPages(false)">Extract pages</button>
+<button onclick="extractPages(true)">Remove pages</button>
+<button onclick="rotate()">Rotate</button>
+<button onclick="pageNumbers()">Add page numbers</button>
+<button onclick="shrink()">Shrink (rewrite + strip metadata)</button>
+<button onclick="splitUnder()">Split under limit</button>
+<div class="result" id="out"><p class="big">Pick a PDF to start.</p><p>Personal Gmail allows 25 MB of attachments in total per email; over that, Gmail swaps the file for a Drive link. Many job, university and government portals allow far less — pick your limit above and this page tells you honestly whether your file fits, and splits it if it does not.</p></div>
+<p class="note"><b>Honest limits.</b> “Shrink” here rewrites the PDF cleanly and removes metadata, bookmarks and attachments — it helps some files a lot and scanned-image PDFs hardly at all, because the page images themselves are the size. This page will always show the real before/after size and never claim a saving it did not achieve. For a scanned file that must get much smaller, splitting under the limit or extracting only the needed pages is the reliable route. Password-protected PDFs must be unlocked first. Very large files are limited by your device memory.</p></section>
+<section class="card"><h2>2. Photos / images to PDF</h2>
+<label>Images (JPG, PNG, WebP — converted on your device)</label>
+<input id="imgs" type="file" accept="image/*" multiple>
+<div class="grid">
+<div><label>Page size</label><select id="pageSize"><option value="a4" selected>A4</option><option value="letter">US Letter</option><option value="fit">Fit each image exactly</option></select></div>
+<div><label>Image quality (smaller file ↔ sharper)</label><select id="quality"><option value="0.65">Small file (65%)</option><option value="0.82" selected>Balanced (82%)</option><option value="0.95">Sharp (95%)</option></select></div>
+</div>
+<button onclick="imagesToPdf()">Make PDF from images</button>
+<p>Handy for assignment pages, receipts and ID scans: each photo becomes one page, shrunk to at most 1600 pixels on its long side so the PDF stays emailable.</p></section>
+<section class="card"><h2>How it works</h2>
+<p>1. <b>Nothing is uploaded.</b> The page loads an open-source PDF library (pdf-lib) into your browser, reads the files you pick into memory, does the work locally and hands you a download. Close the tab and everything is gone. You can even load the page, disconnect, and keep working.</p>
+<p>2. <b>Size-limit maths.</b> Example: a 60 MB, 120-page scan against a 25 MB limit averages 0.5 MB per page, so about 47 pages fit per part — the splitter aims slightly under the limit and then reports each part's real size, because pages are never perfectly equal.</p>
+<p>3. <b>Page ranges</b> use normal counting from 1: <b>1-3,5,8-10</b> means pages 1, 2, 3, 5, 8, 9 and 10. Extract keeps those pages; remove deletes those pages and keeps the rest.</p>
+<p>4. <b>Merge order</b> is the order your file picker lists the PDFs. If the order matters, rename files 01, 02, 03 first so they sort correctly.</p></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Is it really private?</b><br>Yes — there is no server to upload to; this is a static page. The only downloads are the page itself, its images and the pdf-lib library. Your documents never leave the tab.</p>
+<p><b>Why did shrink barely change my file?</b><br>Your PDF is probably scanned page images that are already compressed. Rewriting cannot invent savings there. Extract the pages you need, split under the limit, or re-scan at a lower DPI.</p>
+<p><b>Will merging keep links, forms and bookmarks?</b><br>Page content, text and images are copied faithfully. Bookmarks, attachments and form fields may not survive a merge/extract/shrink — keep your originals.</p>
+<p><b>My PDF has a password. Can you open it?</b><br>No. Unlock it in your normal PDF reader first, then bring the unlocked copy here.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://support.google.com/mail/answer/6584?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener">Google Gmail Help — 25 MB personal attachment limit</a><br>
+<a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib — the open-source library doing the work in your browser</a></p></section>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
+<script>
+function fmt(bytes){if(bytes<1024)return bytes+' B';if(bytes<1024*1024)return (bytes/1024).toFixed(1)+' KB';return (bytes/1024/1024).toFixed(2)+' MB';}
+function limitMB(){var v=+document.getElementById('limit').value;return v>0?v:(+document.getElementById('limitCustom').value||25);}
+function out(html){document.getElementById('out').innerHTML=html;}
+function busy(msg){out('<p class="big">'+msg+'</p><p>Working on your device — large files can take a few seconds.</p>');}
+function fail(e){out('<p class="big">That did not work.</p><p>'+String(e&&e.message?e.message:e)+'</p><p>Common causes: the PDF is password-protected, damaged, or too large for this device memory. Your original file is untouched.</p>');}
+function files(){var f=document.getElementById('pdfs').files;if(!f||!f.length)throw new Error('Choose at least one PDF file first.');if(typeof PDFLib==='undefined')throw new Error('The PDF library did not load — check your connection and reload the page.');return Array.prototype.slice.call(f);}
+async function loadPdf(file){var buf=await file.arrayBuffer();return PDFLib.PDFDocument.load(buf,{ignoreEncryption:false});}
+function download(bytes,name,label){
+ var blob=new Blob([bytes],{type:'application/pdf'});var url=URL.createObjectURL(blob);
+ return '<a class="dl" href="'+url+'" download="'+name+'">'+label+' ('+fmt(bytes.length)+')</a>';
+}
+function baseName(name){return name.replace(/\.pdf$/i,'').replace(/[^\w\- ]+/g,'').trim()||'document';}
+function parseRange(text,total){
+ var keep={};String(text).split(',').forEach(function(part){
+  part=part.trim();if(!part)return;var m=part.match(/^(\d+)\s*-\s*(\d+)$/);
+  if(m){var a=+m[1],b=+m[2];if(a>b){var t=a;a=b;b=t;}for(var i=a;i<=b;i++)if(i>=1&&i<=total)keep[i-1]=true;}
+  else if(/^\d+$/.test(part)){var p=+part;if(p>=1&&p<=total)keep[p-1]=true;}
+  else throw new Error('Page range "'+part+'" is not understood. Use forms like 1-3,5,8-10.');
+ });
+ return Object.keys(keep).map(Number).sort(function(a,b){return a-b;});
+}
+async function inspect(){
+ try{busy('Inspecting…');var fs=files(),rows='',totalSize=0,totalPages=0;
+  for(var i=0;i<fs.length;i++){var doc=await loadPdf(fs[i]);var pages=doc.getPageCount();totalSize+=fs[i].size;totalPages+=pages;
+   rows+='<tr><td>'+fs[i].name+'</td><td>'+pages+' pages</td><td>'+fmt(fs[i].size)+'</td><td>'+(fs[i].size<=limitMB()*1024*1024?'Fits '+limitMB()+' MB':'Over '+limitMB()+' MB')+'</td></tr>';}
+  out('<p class="big">'+fs.length+' file(s), '+totalPages+' pages, '+fmt(totalSize)+' total</p><table>'+rows+'</table><p>'+(totalSize<=limitMB()*1024*1024?'Together they fit your '+limitMB()+' MB limit.':'Together they are over your '+limitMB()+' MB limit — extract pages or split under the limit below.')+'</p>');
+ }catch(e){fail(e);}
+}
+async function merge(){
+ try{busy('Merging…');var fs=files();if(fs.length<2)throw new Error('Choose at least two PDFs to merge.');
+  var merged=await PDFLib.PDFDocument.create();var pages=0;
+  for(var i=0;i<fs.length;i++){var doc=await loadPdf(fs[i]);var copied=await merged.copyPages(doc,doc.getPageIndices());copied.forEach(function(p){merged.addPage(p);});pages+=doc.getPageCount();}
+  var bytes=await merged.save({useObjectStreams:true});
+  out('<p class="big">Merged '+fs.length+' PDFs into '+pages+' pages.</p>'+download(bytes,'merged.pdf','Download merged PDF')+'<p>Bookmarks, attachments and form fields may not carry over — keep your originals.</p>');
+ }catch(e){fail(e);}
+}
+async function extractPages(remove){
+ try{busy(remove?'Removing pages…':'Extracting pages…');var fs=files();var doc=await loadPdf(fs[0]);var total=doc.getPageCount();
+  var picked=parseRange(document.getElementById('range').value,total);
+  if(!picked.length)throw new Error('That range matches no pages in this '+total+'-page PDF.');
+  var indices=remove?doc.getPageIndices().filter(function(i){return picked.indexOf(i)===-1;}):picked;
+  if(!indices.length)throw new Error('That would leave zero pages. Keep at least one page.');
+  var outDoc=await PDFLib.PDFDocument.create();var copied=await outDoc.copyPages(doc,indices);copied.forEach(function(p){outDoc.addPage(p);});
+  var bytes=await outDoc.save({useObjectStreams:true});
+  out('<p class="big">'+(remove?'Removed '+picked.length+' page(s); ':'Extracted ')+indices.length+' page(s) kept from '+total+'.</p>'+download(bytes,baseName(fs[0].name)+(remove?'-trimmed.pdf':'-extract.pdf'),'Download PDF'));
+ }catch(e){fail(e);}
+}
+async function rotate(){
+ try{busy('Rotating…');var fs=files();var doc=await loadPdf(fs[0]);var deg=+document.getElementById('rot').value;
+  doc.getPages().forEach(function(p){p.setRotation(PDFLib.degrees(((p.getRotation().angle+deg)%360+360)%360));});
+  var bytes=await doc.save({useObjectStreams:true});
+  out('<p class="big">Rotated all '+doc.getPageCount()+' pages by '+deg+'°.</p>'+download(bytes,baseName(fs[0].name)+'-rotated.pdf','Download PDF'));
+ }catch(e){fail(e);}
+}
+async function pageNumbers(){
+ try{busy('Adding page numbers…');var fs=files();var doc=await loadPdf(fs[0]);
+  var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);var pages=doc.getPages();
+  pages.forEach(function(p,i){var s=p.getSize();var text=(i+1)+' / '+pages.length;var w=font.widthOfTextAtSize(text,11);
+   p.drawText(text,{x:(s.width-w)/2,y:24,size:11,font:font,color:PDFLib.rgb(0.25,0.25,0.25)});});
+  var bytes=await doc.save({useObjectStreams:true});
+  out('<p class="big">Page numbers added to '+pages.length+' pages.</p>'+download(bytes,baseName(fs[0].name)+'-numbered.pdf','Download PDF'));
+ }catch(e){fail(e);}
+}
+async function shrink(){
+ try{busy('Rewriting…');var fs=files();var doc=await loadPdf(fs[0]);
+  var outDoc=await PDFLib.PDFDocument.create();var copied=await outDoc.copyPages(doc,doc.getPageIndices());copied.forEach(function(p){outDoc.addPage(p);});
+  outDoc.setTitle('');outDoc.setAuthor('');outDoc.setSubject('');outDoc.setKeywords([]);outDoc.setProducer('Private PDF Fixer');outDoc.setCreator('Private PDF Fixer');
+  var bytes=await outDoc.save({useObjectStreams:true});
+  var before=fs[0].size,after=bytes.length,pct=before?Math.round((1-after/before)*100):0;
+  out('<p class="big">'+fmt(before)+' → '+fmt(after)+(pct>0?' ('+pct+'% smaller)':pct<0?' (slightly larger — this file was already tightly packed)':' (same size)')+'</p>'
+   +download(bytes,baseName(fs[0].name)+'-shrunk.pdf','Download PDF')
+   +'<p>'+(after<=limitMB()*1024*1024?'It now fits your '+limitMB()+' MB limit.':'Still over your '+limitMB()+' MB limit — scanned pages rarely shrink this way. Extract needed pages or split under the limit.')+' Metadata, bookmarks and attachments were stripped.</p>');
+ }catch(e){fail(e);}
+}
+async function splitUnder(){
+ try{busy('Splitting…');var fs=files();var doc=await loadPdf(fs[0]);var total=doc.getPageCount();var limit=limitMB()*1024*1024;
+  if(fs[0].size<=limit){out('<p class="big">Already fits.</p><p>'+fs[0].name+' is '+fmt(fs[0].size)+', under your '+limitMB()+' MB limit — no split needed.</p>');return;}
+  var perPart=Math.max(1,Math.floor(total*limit/fs[0].size*0.95));
+  var links='',part=0,notes='';
+  for(var start=0;start<total;start+=perPart){part++;
+   var idx=[];for(var i=start;i<Math.min(total,start+perPart);i++)idx.push(i);
+   var outDoc=await PDFLib.PDFDocument.create();var copied=await outDoc.copyPages(doc,idx);copied.forEach(function(p){outDoc.addPage(p);});
+   var bytes=await outDoc.save({useObjectStreams:true});
+   links+=download(bytes,baseName(fs[0].name)+'-part'+part+'.pdf','Part '+part+' — pages '+(start+1)+'–'+(start+idx.length));
+   if(bytes.length>limit)notes+='<p>Part '+part+' is still '+fmt(bytes.length)+' because its pages are heavier than average — run that part through this splitter again, or extract fewer pages.</p>';
+  }
+  out('<p class="big">Split '+total+' pages into '+part+' part(s) for a '+limitMB()+' MB limit.</p>'+links+notes+'<p>Download each part, then send them as separate attachments or emails.</p>');
+ }catch(e){fail(e);}
+}
+async function imagesToPdf(){
+ try{busy('Building PDF from images…');
+  var f=document.getElementById('imgs').files;if(!f||!f.length)throw new Error('Choose at least one image first.');
+  if(typeof PDFLib==='undefined')throw new Error('The PDF library did not load — check your connection and reload the page.');
+  var quality=+document.getElementById('quality').value,mode=document.getElementById('pageSize').value;
+  var doc=await PDFLib.PDFDocument.create();
+  for(var i=0;i<f.length;i++){
+   var bmp=await createImageBitmap(f[i]);
+   var scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+   var canvas=document.createElement('canvas');canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
+   canvas.getContext('2d').fillStyle='#ffffff';canvas.getContext('2d').fillRect(0,0,canvas.width,canvas.height);
+   canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);
+   var blob=await new Promise(function(res){canvas.toBlob(res,'image/jpeg',quality);});
+   var img=await doc.embedJpg(await blob.arrayBuffer());
+   var pw,ph;if(mode==='a4'){pw=595.28;ph=841.89;}else if(mode==='letter'){pw=612;ph=792;}else{pw=canvas.width*72/150;ph=canvas.height*72/150;}
+   var page=doc.addPage([pw,ph]);var margin=mode==='fit'?0:36;
+   var s=Math.min((pw-margin*2)/img.width,(ph-margin*2)/img.height);
+   page.drawImage(img,{x:(pw-img.width*s)/2,y:(ph-img.height*s)/2,width:img.width*s,height:img.height*s});
+  }
+  var bytes=await doc.save({useObjectStreams:true});
+  out('<p class="big">Made a '+f.length+'-page PDF from your images.</p>'+download(bytes,'images.pdf','Download PDF')+'<p>'+(bytes.length<=limitMB()*1024*1024?'It fits your '+limitMB()+' MB limit.':'It is over your '+limitMB()+' MB limit — try the Small file quality.')+'</p>');
+ }catch(e){fail(e);}
+}
+</script>
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · Your files stay on your device.</footer>
+<p class="tags">#PDF #MergePDF #SplitPDF #Privacy #NoUpload #FreeTools</p></div></body></html>

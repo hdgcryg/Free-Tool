@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar Inverter &amp; Battery Compatibility Checker</title><meta name="description" content="Free checker: will your solar inverter and battery work together? Voltage, charge and float settings, equalisation, BMS communication, charge and discharge current, usable kWh and runtime."><meta name="keywords" content="solar inverter battery compatibility checker,LiFePO4 inverter settings,48V battery inverter,BMS CAN RS485 compatibility,charge voltage float equalisation">
+<meta property="og:type" content="website"><meta property="og:title" content="Solar Inverter &amp; Battery Compatibility Checker"><meta property="og:description" content="A 48V label is not enough. Check charge voltage, float, equalisation, BMS talk and current limits before you connect."><meta property="og:url" content="https://tool.maliksubhan.top/solar-inverter-battery-compatibility-checker/"><meta property="og:image" content="https://tool.maliksubhan.top/og-inverter-battery.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Solar Inverter &amp; Battery Compatibility Checker"><meta name="twitter:description" content="Voltage, settings, BMS communication and current limits — checked in one free page before you connect."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-inverter-battery.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Solar Inverter and Battery Compatibility Checker","url":"https://tool.maliksubhan.top/solar-inverter-battery-compatibility-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Check solar inverter and battery compatibility: voltage class, charge, float and equalisation settings, BMS communication, current limits, usable energy and runtime."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff6ff;color:#172554;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#1e3a8a,#0369a1)}header h1{margin:0 0 10px;font-size:34px;line-height:1.2}.card{background:#fff;border:1px solid #bfdbfe;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #60a5fa;border-radius:9px;font-size:16px;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}button{background:#0369a1;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:16px 8px 0 0}button.alt{background:#334155}.result{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:25px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left;vertical-align:top}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#64748b;font-size:13px;margin-top:28px}a{color:#0369a1}.ok{color:#15803d;font-weight:bold}.warn{color:#b45309;font-weight:bold}.bad{color:#b91c1c;font-weight:bold}</style></head><body><div class="wrap">
+<header><h1>🔋 Solar Inverter &amp; Battery Compatibility Checker</h1><p>Both boxes say “48V” — that is only the first of four checks. Enter your inverter settings and your battery limits to see whether charge voltage, float, equalisation, BMS communication and current limits really line up <b>before</b> you connect anything.</p></header>
+<img class="hero" src="images/hero-inverter-battery.png" alt="Illustration of a solar inverter connected to a battery bank">
+<section class="card"><h2>The four things that must match</h2><div class="pics">
+<div><img src="images/inverter.png" alt="Illustration of a hybrid solar inverter"><p><b>Inverter settings</b><br>Charge, float, cut-off voltages</p></div>
+<div><img src="images/battery-bank.png" alt="Illustration of a lithium battery bank"><p><b>Battery limits</b><br>Chemistry, Ah, max charge/discharge</p></div>
+<div><img src="images/bms-cable.png" alt="Illustration of a BMS communication cable"><p><b>BMS talk</b><br>CAN / RS485 — and the right dialect</p></div></div></section>
+<section class="card"><h2>Check my inverter + battery</h2><div class="grid">
+<div><label>Inverter battery voltage class</label><select id="sysV"><option value="12">12V</option><option value="24">24V</option><option value="48" selected>48V</option></select></div>
+<div><label>Inverter continuous output (kW)</label><input id="kw" type="number" value="5" min="0" step="0.1"></div>
+<div><label>Inverter battery-type setting</label><select id="invType"><option value="lithium" selected>Lithium / LiFePO4 mode</option><option value="lead">Lead-acid mode (factory default on many)</option><option value="custom">Custom / user-defined voltages</option><option value="unknown">I do not know</option></select></div>
+<div><label>Battery chemistry</label><select id="chem"><option value="lifepo4-16" selected>LiFePO4 16S (51.2V nominal in 48V class)</option><option value="lifepo4-15">LiFePO4 15S (48.0V nominal in 48V class)</option><option value="flooded">Flooded / tubular lead-acid</option><option value="agm">AGM / gel lead-acid</option></select></div>
+<div><label>Battery capacity per pack/bank (Ah)</label><input id="ah" type="number" value="100" min="0" step="1"></div>
+<div><label>Number of packs/banks in parallel</label><input id="packs" type="number" value="1" min="1" step="1"></div>
+<div><label>Battery max charge current (A, per pack)</label><input id="maxChg" type="number" value="50" min="0" step="1"></div>
+<div><label>Battery max discharge current (A, per pack)</label><input id="maxDis" type="number" value="100" min="0" step="1"></div>
+<div><label>Inverter max battery charge current setting (A)</label><input id="invChg" type="number" value="50" min="0" step="1"></div>
+<div><label>Charge / absorption voltage setting (V)</label><input id="chgV" type="number" value="57.6" min="0" step="0.1"></div>
+<div><label>Float voltage setting (V, 0 = float off)</label><input id="floatV" type="number" value="54" min="0" step="0.1"></div>
+<div><label>Equalisation</label><select id="eq"><option value="off" selected>Off / disabled</option><option value="on">On</option><option value="unknown">I do not know</option></select></div>
+<div><label>Low-voltage cut-off setting (V)</label><input id="cutV" type="number" value="46" min="0" step="0.1"></div>
+<div><label>BMS communication</label><select id="bms"><option value="matched" selected>CAN/RS485 connected, battery model on inverter's approved list</option><option value="port">Both have CAN/RS485 ports, dialect/approved list not confirmed</option><option value="none">No communication cable (open loop, voltage only)</option><option value="na">Lead-acid — no BMS</option></select></div>
+<div><label>Typical load for runtime estimate (W)</label><input id="load" type="number" value="1000" min="0" step="50"></div>
+</div>
+<button onclick="calc()">Check compatibility</button><button class="alt" onclick="copyPlan()">Copy report</button><button class="alt" onclick="window.print()">Print report</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Your battery datasheet and inverter manual always win.</b> The voltage windows here are published reference ranges (see Sources) to catch the common fatal mismatches — a lead-acid factory default, equalisation left on for lithium, a charge current the pack cannot accept. They are not a substitute for the exact limits printed for your models, and this page cannot confirm that two specific brands have been tested together. If any check below is red, do not connect until an installer or the manufacturers confirm the settings.</p></section>
+<section class="card"><h2>How it works — with the default example</h2>
+<p>1. <b>Voltage class, not the label.</b> A “48V” LiFePO4 pack is usually 16 cells in series = <b>51.2V nominal</b>, charging towards about 57.6–58.4V; a 15S pack is 48.0V nominal and must charge lower, around 52.5–53.5V. A 48V lead-acid bank absorbs at roughly 56.4–58.8V, floats at 52.8–54.0V and flooded banks equalise at 61.9–64.8V — a voltage lithium must <b>never</b> receive.</p>
+<p>2. <b>Current is a separate match.</b> A 5 kW inverter on a 51.2V battery draws about 5,000 ÷ (51.2 × 0.92 efficiency) ≈ <b>106A</b> at full load. One 100Ah pack limited to 100A discharge is therefore slightly undersized for full inverter output — it can trip on a heavy load even though the voltage matches. Two packs in parallel halve the current each one carries.</p>
+<p>3. <b>Usable energy.</b> 51.2V × 100Ah = 5.12 kWh nameplate. At a sensible 80% depth of discharge for LiFePO4 that is about <b>4.1 kWh usable</b> — roughly 4 hours at a 1,000W load before inverter losses. Lead-acid is normally planned at about 50% depth of discharge, so the same nameplate gives far less usable energy.</p>
+<p>4. <b>BMS communication.</b> With a working CAN/RS485 link the battery tells the inverter its charge voltage, charge current and discharge current limits in real time (closed loop). Without it (open loop) the inverter guesses state of charge from voltage, which is a poor guide on LiFePO4 because its voltage curve is almost flat between about 20% and 80%. Ports alone prove nothing: brands use different dialects, so check the inverter maker's approved-battery list.</p></section>
+<section class="card"><h2>Reference voltage windows (48V class, 25°C)</h2>
+<table><tr><th>Setting</th><th>LiFePO4 16S (51.2V)</th><th>LiFePO4 15S (48.0V)</th><th>Lead-acid 48V bank</th></tr>
+<tr><td>Charge / absorption</td><td>about 56.8–58.4V (58.4V max)</td><td>about 52.5–53.5V</td><td>56.4–58.8V</td></tr>
+<tr><td>Float</td><td>Not needed; keep low or off per datasheet</td><td>Not needed</td><td>52.8–54.0V</td></tr>
+<tr><td>Equalisation</td><td><b>Never</b></td><td><b>Never</b></td><td>Flooded only, 61.9–64.8V; never AGM/gel</td></tr>
+<tr><td>Discharge floor</td><td>BMS trip near 40–44.8V; set cut-off above it</td><td>BMS trip about 44.5V</td><td>about 42.0V (1.75V/cell) is the deep limit, not a daily target</td></tr></table>
+<p>12V and 24V systems scale these windows down in proportion — the checker does that scaling for you. Always confirm against your own datasheets.</p></section>
+<section class="card"><h2>Check before connecting</h2>
+<p>☐ Battery model is on the inverter maker's approved list (for lithium), or settings are fully customisable.<br>
+☐ Battery-type setting changed away from the lead-acid factory default for lithium.<br>
+☐ Charge, float and low cut-off voltages set to the battery datasheet values.<br>
+☐ Equalisation disabled for lithium and AGM/gel.<br>
+☐ Inverter charge-current limit at or below the battery's accepted charge current.<br>
+☐ Full-load discharge current within the battery's limit (add parallel packs if not).<br>
+☐ Correct DC breaker/fuse, cable size and polarity; pre-charge or inrush protection if the manual requires it.<br>
+☐ BMS cable pinout and protocol/dialect confirmed, not just “both have a port”.</p></section>
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Can a lead-acid inverter charge a lithium battery?</b><br>Sometimes — if it has a lithium mode or fully custom voltages, equalisation can be turned off, and charge current can be limited. On unchangeable lead-acid defaults it will hold float and may equalise, which damages lithium. The checker flags exactly those settings.</p>
+<p><b>Why does my lithium pack disconnect on sunny afternoons?</b><br>A classic sign the charge voltage is set above the pack's limit: the BMS opens to protect the cells. A 15S pack on 16S/lead-acid voltages (56V+) is the usual cause.</p>
+<p><b>Is open loop (no BMS cable) acceptable?</b><br>For small systems with conservative voltage settings it can work, but state-of-charge readings will be rough and the BMS becomes a last-resort switch instead of a controller. Closed loop is strongly preferred for larger systems.</p>
+<p><b>Does this page know my exact brand combination?</b><br>No — and be wary of any page that claims to without the manufacturers' lists. Enter the numbers from your two datasheets; the physics checks here are the ones that decide compatibility.</p></section>
+<section class="card"><h2>Sources</h2><p>
+<a href="https://eneronix.com/battery-compatibility-with-different-inverter-types/" target="_blank" rel="noopener">Eneronix — lithium vs lead-acid compatibility, 48V reference windows</a><br>
+<a href="https://www.megabullpower.com/insights/inverter-and-battery-compatibility.html" target="_blank" rel="noopener">MegabullPower — inverter and battery compatibility rules</a><br>
+<a href="https://eneronix.com/hybrid-inverter-battery-compatibility/" target="_blank" rel="noopener">Eneronix — hybrid inverter battery compatibility, BMS limits</a><br>
+<a href="https://www.sungreatenergy.com/blog/how-to-match-a-hybrid-inverter-with-a-lifepo4-battery/" target="_blank" rel="noopener">Sungreat Energy — matching a hybrid inverter with LiFePO4</a></p></section>
+<script>
+function n(id){return +document.getElementById(id).value||0;}
+function v(id){return document.getElementById(id).value;}
+var last='';
+function calc(){
+ var sys=n('sysV'),kw=n('kw'),chem=v('chem'),ah=n('ah'),packs=Math.max(1,n('packs'));
+ var maxChg=n('maxChg'),maxDis=n('maxDis'),invChg=n('invChg'),chgV=n('chgV'),floatV=n('floatV'),cutV=n('cutV'),load=n('load');
+ var isLi=chem.indexOf('lifepo4')===0, scale=sys/48;
+ var nomV=isLi?(chem==='lifepo4-16'?51.2:48.0)*scale:sys;
+ var rows=[],score=100;
+ function add(level,title,msg){rows.push('<tr><td class="'+level+'">'+(level==='ok'?'✓ OK':level==='warn'?'! Check':'✗ Stop')+'</td><td><b>'+title+'</b><br>'+msg+'</td></tr>');if(level==='warn')score-=12;if(level==='bad')score-=30;}
+ // battery type setting
+ if(isLi&&v('invType')==='lead')add('bad','Battery-type setting','Inverter is in lead-acid mode with a lithium battery. Lead-acid defaults hold float and may equalise — change to lithium or custom settings first.');
+ else if(isLi&&v('invType')==='unknown')add('warn','Battery-type setting','Confirm the inverter is not still on its lead-acid factory default before connecting lithium.');
+ else if(!isLi&&v('invType')==='lithium')add('warn','Battery-type setting','Lithium mode on a lead-acid bank removes the float stage lead-acid needs. Use lead-acid or custom settings.');
+ else add('ok','Battery-type setting','Inverter mode matches the battery chemistry.');
+ // charge voltage window (48V reference, scaled)
+ var lo,hi,label;
+ if(chem==='lifepo4-16'){lo=56.8;hi=58.4;label='LiFePO4 16S charge window about 56.8–58.4V';}
+ else if(chem==='lifepo4-15'){lo=52.5;hi=53.5;label='LiFePO4 15S charge window about 52.5–53.5V';}
+ else{lo=56.4;hi=58.8;label='Lead-acid absorption about 56.4–58.8V';}
+ lo*=scale;hi*=scale;
+ if(chgV>hi+0.05)add('bad','Charge voltage '+chgV.toFixed(1)+'V','Above the reference window ('+label+'). '+(isLi?'The BMS will trip on over-voltage, or cells will be stressed. Lower it to the datasheet value.':'Overcharging will gas and damage the bank.'));
+ else if(chgV<lo-0.05)add('warn','Charge voltage '+chgV.toFixed(1)+'V','Below the reference window ('+label+'). The battery may never reach full charge and top capacity is lost.');
+ else add('ok','Charge voltage '+chgV.toFixed(1)+'V','Inside the reference window ('+label+'). Confirm the exact datasheet figure.');
+ // float
+ if(isLi&&floatV>54.5*scale)add('bad','Float voltage '+floatV.toFixed(1)+'V','Too high to hold a lithium pack at. LiFePO4 needs no float; keep it low or off as the datasheet says.');
+ else if(isLi&&floatV>0)add('warn','Float voltage '+floatV.toFixed(1)+'V','Lithium does not need a float stage and holding it high speeds ageing. Use the datasheet float value or switch float off if allowed.');
+ else if(!isLi&&(floatV<52.8*scale||floatV>54.0*scale))add('warn','Float voltage '+floatV.toFixed(1)+'V','Lead-acid float is normally about '+(52.8*scale).toFixed(1)+'–'+(54.0*scale).toFixed(1)+'V for this class. Outside that risks sulphation (too low) or water loss (too high).');
+ else add('ok','Float voltage '+(floatV?floatV.toFixed(1)+'V':'off'),'Float behaviour suits this chemistry.');
+ // equalisation
+ if(v('eq')==='on'&&chem!=='flooded')add('bad','Equalisation ON','Equalisation is a controlled overcharge for flooded lead-acid only. It must be OFF for '+(isLi?'lithium':'AGM/gel')+'.');
+ else if(v('eq')==='unknown'&&chem!=='flooded')add('warn','Equalisation unknown','Find this setting and confirm it is disabled — it is the single most damaging default for lithium.');
+ else add('ok','Equalisation','Equalisation setting is safe for this chemistry.');
+ // cut-off
+ var floor=(chem==='lifepo4-16'?44.8:chem==='lifepo4-15'?44.5:42.0)*scale;
+ if(cutV>0&&cutV<floor-0.05)add('warn','Low cut-off '+cutV.toFixed(1)+'V','Below the reference discharge floor of about '+floor.toFixed(1)+'V. The '+(isLi?'BMS will disconnect first, which is a protection event, not normal control.':'bank will be deeply discharged and wear fast.'));
+ else if(cutV>0)add('ok','Low cut-off '+cutV.toFixed(1)+'V','At or above the reference floor ('+floor.toFixed(1)+'V), so the inverter stops before the battery protection has to.');
+ // currents
+ var totalChg=maxChg*packs,totalDis=maxDis*packs;
+ if(invChg>totalChg)add('bad','Charge current','Inverter can push '+invChg+'A but the battery accepts '+totalChg+'A total ('+maxChg+'A × '+packs+'). Limit the inverter charge current to '+totalChg+'A or less.');
+ else add('ok','Charge current','Inverter charge setting '+invChg+'A is within the battery limit of '+totalChg+'A.');
+ var needA=kw>0?kw*1000/(nomV*0.92):0;
+ if(needA>totalDis)add('warn','Discharge current at full load','A '+kw+' kW inverter needs about '+Math.round(needA)+'A from a '+nomV.toFixed(1)+'V battery, above the '+totalDis+'A limit. Expect trips at full load — add a parallel pack or cap the load.');
+ else add('ok','Discharge current at full load','Full load needs about '+Math.round(needA)+'A, within the '+totalDis+'A battery limit.');
+ // BMS
+ if(isLi&&v('bms')==='matched')add('ok','BMS communication','Closed loop with an approved pairing: the battery sets charge/discharge limits in real time. This is the best arrangement.');
+ else if(isLi&&v('bms')==='port')add('warn','BMS communication','Ports alone do not prove compatibility — brands speak different CAN/RS485 dialects. Confirm your battery is on the inverter approved list and use the correct cable pinout.');
+ else if(isLi)add('warn','BMS communication','Open loop: no BMS link, so state of charge is guessed from voltage (unreliable on LiFePO4) and limits are not enforced dynamically. Use conservative settings.');
+ else add('ok','BMS communication','Lead-acid has no BMS; the inverter settings above are the only protection, so they matter even more.');
+ score=Math.max(0,score);
+ var kwh=nomV*ah*packs/1000, dod=isLi?0.8:0.5, usable=kwh*dod;
+ var runtime=load>0?usable*1000*0.92/load:0;
+ var verdict=score>=85?'Looks compatible — still confirm datasheet values':score>=55?'Workable only after fixing the flagged settings':'Do not connect yet — fix the red items first';
+ document.getElementById('out').innerHTML='<p class="big">'+score+'/100 — '+verdict+'</p><table>'+rows.join('')+'</table>'
+ +'<table><tr><td>Battery nameplate</td><td><b>'+kwh.toFixed(2)+' kWh</b> ('+nomV.toFixed(1)+'V × '+ah+'Ah × '+packs+')</td></tr>'
+ +'<tr><td>Usable energy (planned)</td><td><b>'+usable.toFixed(2)+' kWh</b> at '+(dod*100)+'% depth of discharge</td></tr>'
+ +(load>0?'<tr><td>Runtime at '+load+'W load</td><td>about <b>'+runtime.toFixed(1)+' hours</b> after inverter losses</td></tr>':'')
+ +'<tr><td>Full-load battery current</td><td>about <b>'+Math.round(needA)+'A</b> for '+kw+' kW at '+nomV.toFixed(1)+'V</td></tr></table>'
+ +'<p>Reference windows only — your datasheets and the inverter approved-battery list decide the final settings.</p>';
+ last='Inverter+battery check: '+score+'/100 — '+verdict+'. '+sys+'V class, '+kw+'kW, '+chem+', '+ah+'Ah x'+packs+', usable '+usable.toFixed(2)+' kWh, full-load current ~'+Math.round(needA)+'A.';
+}
+function copyPlan(){calc();if(navigator.clipboard)navigator.clipboard.writeText(last);alert('Report copied');}
+calc();
+</script>
+<footer>Free tool by Malik Subhan · <a href="/">More free tools</a> · Reference check only — datasheets and a qualified installer decide.</footer>
+<p class="tags">#Solar #Inverter #LiFePO4 #Battery #BMS #FreeTools</p></div></body></html>
