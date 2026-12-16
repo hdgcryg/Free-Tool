@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turkey Pension Increase Calculator (TL)</title><meta name="description" content="Calculate a Turkish pension increase in lira: SSK and Bag-Kur January/July inflation rises, civil-servant rates, the 23,552 TL minimum pension floor, monthly and yearly gain, and purchasing power."><meta name="keywords" content="Turkey pension increase calculator,emekli maasi zam hesaplama,SSK Bag-Kur pension increase,minimum pension Turkey 23552,January July pension rise">
+<meta property="og:type" content="website"><meta property="og:title" content="Turkey Pension Increase Calculator (TL)"><meta property="og:description" content="Enter your pension and the increase percentage — see the new monthly amount, yearly gain and minimum-floor top-up."><meta property="og:url" content="https://tool.maliksubhan.top/turkey-pension-increase-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-turkey-pension.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Turkey Pension Increase Calculator"><meta name="twitter:description" content="SSK, Bag-Kur and memur rises, minimum floor and purchasing power in TL."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-turkey-pension.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Turkey Pension Increase Calculator","url":"https://tool.maliksubhan.top/turkey-pension-increase-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":"Calculate Turkish SSK, Bag-Kur and civil-servant pension increases, minimum pension floor and purchasing power in lira."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff7ed;color:#431407;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#991b1b,#b45309)}header h1{margin:0 0 10px;font-size:33px;line-height:1.2}.card{background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #fdba74;border-radius:9px;font-size:16px;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}button{background:#b91c1c;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:18px}.result{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:24px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.note{background:#fefce8;border:1px solid #fde68a;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#9a3412;font-size:13px;margin-top:28px}a{color:#b91c1c}</style></head><body><div class="wrap">
+<header><h1>🇹🇷 Turkey Pension Increase Calculator</h1><p>Enter your current monthly pension in lira (₺ / TL) and an increase percentage — see your new pension, the extra per month and year, the minimum-pension floor, and what inflation does to its buying power.</p></header>
+<img class="hero" src="images/hero-turkey-pension.png" alt="Illustration about Turkish pension increases">
+<section class="card"><h2>How Turkish pensions rise</h2><div class="pics">
+<div><img src="images/pension-card.png" alt="Illustration of a pension card"><p><b>Your pension</b><br>Amount before the increase</p></div>
+<div><img src="images/inflation.png" alt="Illustration of inflation"><p><b>Inflation link</b><br>SSK / Bağ-Kur: six-month CPI</p></div>
+<div><img src="images/minimum.png" alt="Illustration of the minimum pension floor"><p><b>Minimum floor</b><br>₺23,552 from July 2026, set by law</p></div></div></section>
+
+<section class="card"><h2>Calculate your new pension</h2>
+<div class="grid">
+<div><label>Current monthly pension (₺)</label><input id="pension" type="number" value="20000" min="0" step="100"></div>
+<div><label>Pension type / increase preset</label><select id="preset" onchange="applyPreset()">
+<option value="12" selected>Example from the idea — 12%</option>
+<option value="12.19">SSK / Bağ-Kur — January 2026: 12.19%</option>
+<option value="17.76">SSK / Bağ-Kur — July 2026: 17.76%</option>
+<option value="18.60">Civil servant (memur) — January 2026: 18.60%</option>
+<option value="13.52">Civil servant (memur) — July 2026: 13.52%</option>
+<option value="custom">My own expected % (scenario)</option>
+</select></div>
+<div><label>Increase percentage (%)</label><input id="pct" type="number" value="12" min="-50" max="200" step="0.01"></div>
+<div><label>Minimum pension floor (₺)</label><select id="floor"><option value="23552" selected>₺23,552 — from July 2026</option><option value="20000">₺20,000 — January 2026</option><option value="16881">₺16,881 — before January 2026</option><option value="0">No floor / partial pension share</option></select></div>
+<div><label>Months paid at the new rate</label><input id="months" type="number" value="6" min="1" max="24" step="1"></div>
+<div><label>Inflation over the same period (%) — purchasing power</label><input id="infl" type="number" value="12" min="0" step="0.01"></div>
+<div><label>Second increase after that (%) — optional, compounds</label><input id="pct2" type="number" value="0" min="0" step="0.01"></div>
+<div><label>Monthly household spending (₺, optional)</label><input id="spend" type="number" value="0" min="0" step="100"></div>
+</div>
+<button onclick="calc()">Calculate new pension</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Scenario tool, not an official SGK calculation.</b> The next January increase is only known when TÜİK publishes December inflation in early January — any percentage you type for a future rise is a scenario, not a promise. The minimum floor is a total per file including the additional payment; survivor/partial shares and pensions under international agreements can be below it, so choose “No floor” for those.</p>
+</section>
+
+<section class="card"><h2>How it works</h2>
+<p><b>SSK and Bağ-Kur</b> pensions rise every <b>January and July</b> by consumer-price inflation (TÜİK CPI) over the previous six months, under Article 55 of Law No. 5510 — no separate decision is needed. Recent rises: <b>January 2026: 12.19%</b> and <b>July 2026: 17.76%</b>. Every pension rises by the same percentage, whatever its size.</p>
+<p><b>Civil servants (memur)</b> follow a different rule: a collectively agreed raise plus an inflation top-up (<i>enflasyon farkı</i>). They received <b>18.60% in January 2026</b> and <b>13.52% in July 2026</b>.</p>
+<p><b>Minimum pension.</b> The floor does not rise automatically with inflation — parliament sets it by law. It was <b>₺16,881</b>, then <b>₺20,000 from January 2026</b>, then <b>₺23,552 from July 2026</b> (Law No. 7590). If your increased pension is still below the floor, SGK tops it up from the Treasury.</p>
+<p><b>Example.</b> ₺20,000 + 12% = <b>₺22,400</b>, which is <b>+₺2,400 a month</b> and +₺28,800 over a full year at that rate. With the July 2026 floor applied, that same result would be topped up to ₺23,552 — try switching the floor above to see the difference.</p>
+<p><b>Purchasing power.</b> If prices rose by the same percentage as your pension, your buying power is unchanged in real terms. This page shows your new pension in “today’s prices” so you can see whether you are really ahead.</p>
+<table><tr><th>Period</th><th>SSK / Bağ-Kur</th><th>Memur</th><th>Minimum floor</th></tr>
+<tr><td>January 2026</td><td>12.19%</td><td>18.60%</td><td>₺20,000</td></tr>
+<tr><td>July 2026</td><td>17.76%</td><td>13.52%</td><td>₺23,552</td></tr>
+<tr><td>January 2027</td><td colspan="3">Not known until TÜİK publishes December 2026 inflation — use “My own expected %” as a scenario.</td></tr></table>
+</section>
+
+<section class="card"><h2>Frequently asked questions</h2>
+<p><b>Why is my increase smaller in lira than my neighbour’s?</b><br>The percentage is the same for SSK/Bağ-Kur, but a bigger pension gains more lira. The minimum floor is the exception: people below it can gain more than the percentage.</p>
+<p><b>Does the floor apply to survivor pensions?</b><br>The floor is per file including the additional payment, and shares are split between beneficiaries, so an individual share can be below ₺23,552. Choose “No floor” and compare with your SGK statement.</p>
+<p><b>When is the pension paid?</b><br>SGK and Bağ-Kur pensions are paid between the 17th and 26th of the month depending on the last digit of the allocation number.</p>
+<p><b>What about private pensions (BES)?</b><br>The voluntary BES system is separate and does not change your SGK pension or its January/July increases.</p>
+</section>
+
+<section class="card"><h2>Sources</h2><p>
+<a href="https://fincodelabs.com/en/blog/turkey-state-pension-retirement-age" target="_blank" rel="noopener">Turkey pension increases — Jan 2026 12.19%, Jul 2026 17.76%, minimum ₺23,552 (Law 5510)</a><br>
+<a href="https://cupure.com/en/news/business/turkey-minimum-wage-and-pension-raises-2027-4q4XNonp111" target="_blank" rel="noopener">Memur rises 18.60% / 13.52% and how January 2027 will be set</a><br>
+<a href="https://trbase.net/en/minimum-pension" target="_blank" rel="noopener">Minimum pension history — ₺20,000 Jan 2026, ₺23,552 Jul 2026</a></p></section>
+<p class="tags">#Turkey #Pension #Emekli #SSK #BagKur #FreeCalculator</p>
+<footer>Free tool from tool.maliksubhan.top — scenario estimate, check SGK for your official amount.</footer>
+</div>
+<script>
+function tl(n){return '₺'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function applyPreset(){var v=document.getElementById('preset').value;if(v!=='custom')document.getElementById('pct').value=v;calc();}
+function calc(){
+  var p=+document.getElementById('pension').value||0;
+  var pct=+document.getElementById('pct').value||0;
+  var floor=+document.getElementById('floor').value||0;
+  var months=+document.getElementById('months').value||6;
+  var infl=+document.getElementById('infl').value||0;
+  var pct2=+document.getElementById('pct2').value||0;
+  var spend=+document.getElementById('spend').value||0;
+  var raised=p*(1+pct/100);
+  var payable=floor>0?Math.max(raised,floor):raised;
+  var topup=payable-raised;
+  var gain=payable-p;
+  var real=payable/(1+infl/100);
+  var afterSecond=payable*(1+pct2/100);
+  var rows='';
+  rows+='<tr><td>Current pension</td><td>'+tl(p)+' / month</td></tr>';
+  rows+='<tr><td>After '+pct+'% increase</td><td>'+tl(raised)+' / month</td></tr>';
+  if(topup>0)rows+='<tr><td>Minimum-floor top-up to '+tl(floor)+'</td><td>+'+tl(topup)+' / month</td></tr>';
+  rows+='<tr><td><b>New payable pension</b></td><td><b>'+tl(payable)+' / month</b></td></tr>';
+  rows+='<tr><td>Extra income</td><td>+'+tl(gain)+' / month · +'+tl(gain*months)+' over '+months+' months · +'+tl(gain*12)+' over a full year at this rate</td></tr>';
+  rows+='<tr><td>Purchasing power</td><td>'+tl(real)+' in today\u2019s prices if inflation is '+infl+'% ('+(real>=p?'ahead by '+tl(real-p):'behind by '+tl(p-real))+' in real terms)</td></tr>';
+  if(pct2>0)rows+='<tr><td>After a second '+pct2+'% increase</td><td>'+tl(afterSecond)+' / month (compounded, before any new floor)</td></tr>';
+  if(spend>0)rows+='<tr><td>Against spending of '+tl(spend)+'</td><td>'+(payable>=spend?'Covers it with '+tl(payable-spend)+' left':'Short by '+tl(spend-payable)+' each month')+'</td></tr>';
+  document.getElementById('out').innerHTML='<p class="big">New pension: '+tl(payable)+' / month</p><table>'+rows+'</table><p>'+tl(p)+' × '+(1+pct/100).toFixed(4)+' = '+tl(raised)+(topup>0?', topped up to the '+tl(floor)+' minimum floor':'')+'. That is <b>+'+tl(gain)+' every month</b>.</p>';
+}
+calc();
+</script></body></html>
