@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan Winter Heating Cost Calculator (¥)</title><meta name="description" content="Compare air conditioner, kerosene fan heater, kotatsu, ceramic and oil heaters in Japan: yen per hour, per day and per month with your own electricity and kerosene prices."><meta name="keywords" content="japan heating cost calculator,kotatsu running cost,kerosene heater cost japan,aircon heating cost yen,electric heater cost per hour japan">
+<meta property="og:type" content="website"><meta property="og:title" content="Japan Winter Heating Cost Calculator (¥)"><meta property="og:description" content="Compare air conditioner, kerosene fan heater, kotatsu, ceramic and oil heaters in Japan: yen per hour, per day and per month with your own electricity and kerosene prices."><meta property="og:url" content="https://tool.maliksubhan.top/japan-winter-heating-cost-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-japan-heating.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Japan Winter Heating Cost Calculator (¥)"><meta name="twitter:description" content="Compare air conditioner, kerosene fan heater, kotatsu, ceramic and oil heaters in Japan: yen per hour, per day and per month with your own electricity and kerosene prices."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-japan-heating.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Japan Winter Heating Cost Calculator (¥)","url":"https://tool.maliksubhan.top/japan-winter-heating-cost-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"Compare Japanese winter heater running costs in yen with your own energy prices."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff6ff;color:#172554;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center}header h1{margin:0 0 10px;font-size:33px;line-height:1.2}.card{background:#fff;border:1px solid #bfdbfe;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #93c5fd;border-radius:9px;font-size:16px;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}button{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:18px 8px 0 0}.result{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:24px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#1e40af;font-size:13px;margin-top:28px}a{color:#1d4ed8}</style></head><body><div class="wrap">
+<header style="background:linear-gradient(135deg,#7f1d1d,#ea580c)"><h1>🇯🇵 Japan Winter Heating Cost Calculator</h1><p>Aircon, kerosene, kotatsu or electric heater — what does staying warm actually cost in yen? Compare two heaters side by side with your own prices.</p></header>
+<img class="hero" src="images/hero-japan-heating.png" alt="Illustration about winter heating in Japan">
+<section class="card"><h2>The main choices</h2><div class="pics">
+<div><img src="images/aircon.png" alt="Illustration of an air conditioner"><p><b>Air conditioner</b><br>Cheapest way to heat a whole room</p></div>
+<div><img src="images/kotatsu.png" alt="Illustration of a kotatsu table"><p><b>Kotatsu</b><br>Warms you, not the room — very cheap</p></div>
+<div><img src="images/kerosene.png" alt="Illustration of a kerosene fan heater"><p><b>Kerosene fan heater</b><br>Fast heat, fuel + ventilation needed</p></div></div></section>
+
+<section class="card"><h2>Compare your heaters</h2>
+<div class="grid">
+<div><label>Heater A</label><select id="ha"></select></div>
+<div><label>Heater B (to compare)</label><select id="hb"></select></div>
+<div><label>Hours per day</label><input id="hours" type="number" value="6" min="0" max="24" step="0.5"></div>
+<div><label>Days per month</label><input id="days" type="number" value="30" min="1" max="31" step="1"></div>
+<div><label>Your electricity price (¥/kWh)</label><input id="elec" type="number" value="31" min="0" step="0.1"></div>
+<div><label>Your kerosene price (¥/litre)</label><input id="kero" type="number" value="118" min="0" step="1"></div>
+<div><label>Monthly heating budget (¥, optional)</label><input id="budget" type="number" value="5000" min="0" step="100"></div>
+</div>
+<button onclick="calc()">Calculate costs</button><button onclick="copyResult()">Copy result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>About the preset prices:</b> ¥31/kWh is Japan's national guideline rate used by makers and the energy agency for estimates (set in 2022) — your real bill can be higher. For example TEPCO's standard plan from 1 November 2026 charges ¥29.85/kWh for the first 120 kWh, ¥36.45 up to 300 kWh and ¥40.54 above that, before monthly fuel adjustment and the ¥4.18/kWh renewable surcharge. ¥118/litre is the kerosene price in the energy agency's published estimates. Enter the prices from your own bill and fuel receipt for a true answer.</p>
+</section>
+
+<section class="card"><h2>How it works</h2>
+<p>Electric cost = watts ÷ 1,000 × hours × ¥/kWh. Kerosene heaters also burn fuel: litres per hour × ¥/litre, plus a little electricity for the fan. Presets use published typical figures: a 6-tatami air conditioner averaging about 465 W while holding temperature, a kotatsu averaging roughly 160 W once warm (its 500–600 W rating is the maximum, not the steady draw), ceramic fan heater 640 W low / 1,170 W high, oil-filled radiator 1,200 W, and a kerosene fan heater from 0.072 L/h + 52 W at minimum to 0.311 L/h + 98 W at maximum.</p>
+<p><b>Worked example:</b> ceramic heater on high (1,170 W), 6 hours a day, 30 days, ¥31/kWh = ¥36.27/hour and <b>¥6,528.60/month</b>. The same hours under a kotatsu at ~160 W cost about ¥892.80/month.</p>
+<p><b>Safety first:</b> kerosene and gas heaters need regular ventilation while running, and many Japanese leases ban them — check your contract before buying. Never leave a fuel heater running while you sleep.</p></section>
+
+<section class="card"><h2>Frequently asked questions</h2>
+<h3>What is the cheapest way to heat a room in Japan?</h3><p>Usually the air conditioner in heating mode — it moves heat instead of making it, so a small room can cost roughly ¥5–15/hour once warm. A kotatsu or electric blanket is cheaper still, but it warms you rather than the room.</p>
+<h3>Why is my electricity price not ¥31/kWh?</h3><p>¥31 is a comparison guideline, not a tariff. Real plans are tiered and add a monthly fuel adjustment plus the renewable surcharge, so winter heating often lands in the most expensive tier. Divide last month's bill by kWh used for your true average price.</p>
+<h3>Is a kerosene heater cheaper than an aircon?</h3><p>At minimum setting it can be close, but at maximum it is usually the most expensive option here — and it needs ventilation and fuel storage. Run both through the comparison above with your local kerosene price.</p>
+<h3>How many hours can I heat on my budget?</h3><p>Enter your monthly budget and the result shows how many hours per day each heater allows before the budget runs out.</p>
+</section>
+<p class="tags">#JapanWinter #Kotatsu #HeatingCost #KeroseneHeater #Aircon</p>
+<footer>Free tool from <a href="https://tool.maliksubhan.top/">tool.maliksubhan.top</a> · Estimates from published typical figures; check your own bill and appliance label.<br>
+Sources: <a href="https://daily-picks.life/en/2026/09/20/staying-warm-japanese-apartment-winter/">heater running-cost figures</a> · <a href="https://e-housing.jp/post/winter-without-central-heating-tokyo-kotatsu-aircon-costs">Tokyo heating costs &amp; ¥31 guideline</a> · <a href="https://apoul.jp/en/column/heater-types-tips/">energy-agency method &amp; ventilation</a> · <a href="https://www.energynews.jp/en/2026/11/25/why-electricity-bill-changes-monthly-how-to-estimate-unit-price-2026-12-en/">TEPCO tiers &amp; surcharges</a></footer>
+</div><script>
+var HEATERS=[
+ {name:'Air conditioner, 6 tatami (steady average)',w:465,fuel:0},
+ {name:'Kotatsu (steady average)',w:160,fuel:0},
+ {name:'Electric blanket (medium)',w:32,fuel:0},
+ {name:'Heated carpet, 2–3 tatami',w:240,fuel:0},
+ {name:'Ceramic fan heater — low',w:640,fuel:0},
+ {name:'Ceramic fan heater — high',w:1170,fuel:0},
+ {name:'Oil-filled radiator',w:1200,fuel:0},
+ {name:'Kerosene fan heater — minimum',w:52,fuel:0.072},
+ {name:'Kerosene fan heater — maximum',w:98,fuel:0.311}
+];
+function yen(n){return '¥'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function cost(h,hours,days,elec,kero){var perHour=h.w/1000*elec+h.fuel*kero;return{perHour:perHour,perDay:perHour*hours,perMonth:perHour*hours*days,kwh:h.w/1000*hours*days,litres:h.fuel*hours*days};}
+var lastText='';
+function row(h,c,budget,days){var bh=c.perHour>0?budget/(c.perHour*days):0;return '<tr><td><b>'+h.name+'</b></td><td>'+yen(c.perHour)+'</td><td>'+yen(c.perDay)+'</td><td><b>'+yen(c.perMonth)+'</b></td><td>'+yen(c.perMonth*4)+'</td><td>'+c.kwh.toFixed(1)+' kWh'+(c.litres>0?' + '+c.litres.toFixed(1)+' L':'')+'</td><td>'+(budget>0?bh.toFixed(1)+' h/day':'—')+'</td></tr>';}
+function calc(){
+ var a=HEATERS[+document.getElementById('ha').value],b=HEATERS[+document.getElementById('hb').value];
+ var hours=+document.getElementById('hours').value||0,days=+document.getElementById('days').value||30,elec=+document.getElementById('elec').value||0,kero=+document.getElementById('kero').value||0,budget=+document.getElementById('budget').value||0;
+ var ca=cost(a,hours,days,elec,kero),cb=cost(b,hours,days,elec,kero);
+ var cheap=ca.perMonth<=cb.perMonth?a:b,save=Math.abs(ca.perMonth-cb.perMonth);
+ lastText=a.name+': '+yen(ca.perMonth)+'/month vs '+b.name+': '+yen(cb.perMonth)+'/month ('+hours+' h/day, '+days+' days)';
+ document.getElementById('out').innerHTML='<p class="big">'+cheap.name+' is cheaper by '+yen(save)+' a month</p>'
+ +'<table><tr><th>Heater</th><th>Per hour</th><th>Per day</th><th>Per month</th><th>4-month winter</th><th>Energy / month</th><th>Budget allows</th></tr>'
+ +row(a,ca,budget,days)+row(b,cb,budget,days)+'</table>'
+ +'<p>At '+hours+' hours a day for '+days+' days, electricity at ¥'+elec+'/kWh and kerosene at ¥'+kero+'/litre. Whole-room heaters and under-the-kotatsu warmth are not the same comfort — compare the job each one does, not only the yen.</p>';
+}
+function copyResult(){if(!lastText)calc();if(navigator.clipboard)navigator.clipboard.writeText(lastText);alert(lastText);}
+['ha','hb'].forEach(function(id){var s=document.getElementById(id);HEATERS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h.name;s.appendChild(o);});});
+document.getElementById('ha').value=0;document.getElementById('hb').value=5;calc();
+</script></body></html>

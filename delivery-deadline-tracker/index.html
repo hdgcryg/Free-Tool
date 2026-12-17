@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Deadline & Waiting-Time Tracker</title><meta name="description" content="Estimate your delivery window from order date, processing and transit days, check delay against the promised date, and work out your return deadline."><meta name="keywords" content="delivery date calculator,when will my package arrive,business days delivery calculator,return deadline calculator,late delivery calculator">
+<meta property="og:type" content="website"><meta property="og:title" content="Delivery Deadline & Waiting-Time Tracker"><meta property="og:description" content="Estimate your delivery window from order date, processing and transit days, check delay against the promised date, and work out your return deadline."><meta property="og:url" content="https://tool.maliksubhan.top/delivery-deadline-tracker/"><meta property="og:image" content="https://tool.maliksubhan.top/og-delivery-deadline.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Delivery Deadline & Waiting-Time Tracker"><meta name="twitter:description" content="Estimate your delivery window from order date, processing and transit days, check delay against the promised date, and work out your return deadline."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-delivery-deadline.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Delivery Deadline & Waiting-Time Tracker","url":"https://tool.maliksubhan.top/delivery-deadline-tracker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate a delivery window, delay and return deadline from order, processing and transit days."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff6ff;color:#172554;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center}header h1{margin:0 0 10px;font-size:33px;line-height:1.2}.card{background:#fff;border:1px solid #bfdbfe;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #93c5fd;border-radius:9px;font-size:16px;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}button{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:18px 8px 0 0}.result{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:18px;margin-top:18px}.big{font-size:24px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#1e40af;font-size:13px;margin-top:28px}a{color:#1d4ed8}</style></head><body><div class="wrap">
+<header style="background:linear-gradient(135deg,#1e40af,#0ea5e9)"><h1>📦 Delivery Deadline &amp; Waiting-Time Tracker</h1><p>Ordered something and counting the days? Turn the seller's vague “3–5 business days” into real dates — expected window, delay check and return deadline.</p></header>
+<img class="hero" src="images/hero-delivery.png" alt="Illustration of a parcel on its way">
+<section class="card"><h2>Three dates that matter</h2><div class="pics">
+<div><img src="images/parcel.png" alt="Illustration of a parcel"><p><b>Ship date</b><br>After the seller's processing time</p></div>
+<div><img src="images/calendar.png" alt="Illustration of a calendar"><p><b>Delivery window</b><br>Earliest to latest, weekends counted honestly</p></div>
+<div><img src="images/return-box.png" alt="Illustration of a return box"><p><b>Return deadline</b><br>Counted from delivery, not ordering</p></div></div></section>
+
+<section class="card"><h2>Work out your dates</h2>
+<div class="grid">
+<div><label>Order date</label><input id="order" type="date"></div>
+<div><label>Seller processing time (days)</label><input id="proc" type="number" value="1" min="0" step="1"></div>
+<div><label>Transit time — fastest (days)</label><input id="tmin" type="number" value="3" min="0" step="1"></div>
+<div><label>Transit time — slowest (days)</label><input id="tmax" type="number" value="5" min="0" step="1"></div>
+<div><label>How are the days counted?</label><select id="mode"><option value="business" selected>Business days (Mon–Fri)</option><option value="business-sat">Business days + Saturday delivery</option><option value="calendar">Calendar days (every day)</option></select></div>
+<div><label>Extra customs / international days</label><input id="customs" type="number" value="0" min="0" step="1"></div>
+<div><label>Promised delivery date (optional)</label><input id="promised" type="date"></div>
+<div><label>Return window after delivery (days)</label><input id="ret" type="number" value="30" min="0" step="1"></div>
+</div>
+<button onclick="calc()">Calculate my dates</button><button onclick="downloadIcs()">Download calendar reminder (.ics)</button><button onclick="copyResult()">Copy result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Honest note:</b> this is an estimated countdown from the dates and times you enter — it is <b>not</b> live courier tracking and cannot see where your parcel is. Public holidays, weather and carrier delays can move the real date. Once the carrier scans your parcel, its own tracking page beats any calculator.</p>
+</section>
+
+<section class="card"><h2>How it works</h2>
+<p>Ship date = order date + processing days. Delivery window = ship date + fastest/slowest transit days (+ customs days for international orders). In business-day mode, Saturdays and Sundays are skipped — that is why “5 business days” ordered on a Friday can mean 9 calendar days of waiting. The delay check compares the latest expected date with the date the seller promised you, and the return deadline is counted from the latest delivery date so you do not lose return days while the parcel is still travelling.</p>
+<p><b>Worked example:</b> order Friday 18 December 2026, 1 business day processing, 3–5 business days transit → ships Monday 21 December, arrives Thursday 24 to Monday 28 December 2026.</p></section>
+
+<section class="card"><h2>Frequently asked questions</h2>
+<h3>What counts as a business day?</h3><p>Usually Monday to Friday, excluding public holidays. Some carriers deliver on Saturdays — choose “Business days + Saturday delivery” if yours does. Public holidays are not built in, so add a day or two around holiday weeks.</p>
+<h3>My parcel is late. What should I do?</h3><p>Check the carrier tracking first for a scan or a delivery attempt. If the promised date has passed with no scan, message the seller with your order number and the promised date — the copy button above gives you the dates in one line. Keep screenshots until it arrives.</p>
+<h3>When does my return window start?</h3><p>For most stores it starts on the day the parcel is delivered to you, not the order or ship date. Always check the store's own policy — some count from the delivery scan, and some items are excluded.</p>
+<h3>How long does international delivery really take?</h3><p>Transit time plus customs. Clearance can add anything from a day to several weeks depending on the country and paperwork, which is why the customs field is separate — enter what the seller quoted, then judge the window, not a single date.</p>
+</section>
+<p class="tags">#DeliveryCalculator #WhereIsMyPackage #BusinessDays #ReturnDeadline #OnlineShopping</p>
+<footer>Free tool from <a href="https://tool.maliksubhan.top/">tool.maliksubhan.top</a> · Estimates only, not live tracking.</footer>
+</div><script>
+function parseD(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function fmt(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function isCounted(d,mode){var w=d.getUTCDay();if(mode==='calendar')return true;if(mode==='business-sat')return w!==0;return w!==0&&w!==6;}
+function addDays(date,n,mode){var d=new Date(date);var left=n;while(left>0){d.setUTCDate(d.getUTCDate()+1);if(isCounted(d,mode))left--;}return d;}
+function diffDays(a,b){return Math.round((b-a)/86400000);}
+function businessBetween(a,b){var n=0,d=new Date(a);while(d<b){d.setUTCDate(d.getUTCDate()+1);if(isCounted(d,'business'))n++;}return n;}
+var last=null;
+function calc(){
+ var ov=document.getElementById('order').value; if(!ov){document.getElementById('out').innerHTML='Please choose your order date.';return;}
+ var order=parseD(ov),mode=document.getElementById('mode').value;
+ var proc=+document.getElementById('proc').value||0,tmin=+document.getElementById('tmin').value||0,tmax=+document.getElementById('tmax').value||0,customs=+document.getElementById('customs').value||0,ret=+document.getElementById('ret').value||0;
+ if(tmax<tmin){var t=tmin;tmin=tmax;tmax=t;}
+ var ship=addDays(order,proc,mode),early=addDays(ship,tmin+customs,mode),late=addDays(ship,tmax+customs,mode);
+ var retEarly=addDays(early,ret,'calendar'),retLate=addDays(late,ret,'calendar');
+ var today=new Date();today=new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()));
+ var wait=diffDays(today,late),waitEarly=diffDays(today,early);
+ var pv=document.getElementById('promised').value,delayHtml='';
+ if(pv){var promised=parseD(pv);var d=diffDays(promised,late);
+   delayHtml='<tr><td>Promised date</td><td>'+fmt(promised)+'</td></tr><tr><td>Delay check</td><td>'+(d>0?'Latest estimate is <b>'+d+' day(s) after</b> the promise — message the seller if it has not arrived by then.':d<0?'Latest estimate is <b>'+(-d)+' day(s) before</b> the promise. Good sign.':'Latest estimate lands exactly on the promised date.')+'</td></tr>';}
+ var status=wait<0?'The latest expected date has passed by '+(-wait)+' day(s). If it still has not arrived, contact the seller.':waitEarly<=0?'You are inside the delivery window now — it could arrive any day up to the latest date.':'About '+waitEarly+' to '+wait+' day(s) of waiting left.';
+ last={ship:ship,early:early,late:late,retLate:retLate,status:status};
+ document.getElementById('out').innerHTML='<p class="big">Expected: '+fmt(early)+' → '+fmt(late)+'</p><p>'+status+'</p><table>'
+ +'<tr><td>Order date</td><td>'+fmt(order)+'</td></tr>'
+ +'<tr><td>Estimated ship date</td><td>'+fmt(ship)+'</td></tr>'
+ +'<tr><td>Earliest delivery</td><td>'+fmt(early)+'</td></tr>'
+ +'<tr><td>Latest delivery</td><td>'+fmt(late)+'</td></tr>'
+ +'<tr><td>Total wait (order → latest)</td><td>'+diffDays(order,late)+' calendar days · '+businessBetween(order,late)+' business days</td></tr>'
+ +delayHtml
+ +'<tr><td>Return deadline</td><td>'+fmt(retEarly)+' (if delivered earliest) to <b>'+fmt(retLate)+'</b> (if delivered latest)</td></tr></table>';
+}
+function icsDate(d){return d.toISOString().slice(0,10).replace(/-/g,'');}
+function downloadIcs(){if(!last)calc();if(!last)return;
+ var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:'+icsDate(last.late)+'\r\nSUMMARY:Parcel latest expected delivery\r\nDESCRIPTION:Expected window '+fmt(last.early)+' to '+fmt(last.late)+'. Return deadline '+fmt(last.retLate)+'\r\nEND:VEVENT\r\nEND:VCALENDAR';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='delivery-reminder.ics';a.click();}
+function copyResult(){if(!last)calc();if(!last)return;var t='Expected delivery: '+fmt(last.early)+' to '+fmt(last.late)+' | Return by: '+fmt(last.retLate);if(navigator.clipboard)navigator.clipboard.writeText(t);alert(t);}
+document.getElementById('order').value=new Date().toISOString().slice(0,10);calc();
+</script></body></html>
