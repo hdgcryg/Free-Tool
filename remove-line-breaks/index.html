@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Line Breaks — Fix PDF & WhatsApp Text</title><meta name="description" content="Paste text copied from a PDF, WhatsApp or email and remove unwanted line breaks, keep paragraphs, join hyphen-split words and copy clean text. Private, in your browser."><meta name="keywords" content="remove line breaks,line break remover,remove line breaks from pdf text,join lines online,remove extra spaces,fix copied text">
+<meta property="og:type" content="website"><meta property="og:title" content="Remove Line Breaks — Fix PDF & WhatsApp Text"><meta property="og:description" content="Paste text copied from a PDF, WhatsApp or email and remove unwanted line breaks, keep paragraphs, join hyphen-split words and copy clean text. Private, in your browser."><meta property="og:url" content="https://tool.maliksubhan.top/remove-line-breaks/"><meta property="og:image" content="https://tool.maliksubhan.top/og-remove-line-breaks.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Remove Line Breaks — Fix PDF & WhatsApp Text"><meta name="twitter:description" content="Paste text copied from a PDF, WhatsApp or email and remove unwanted line breaks, keep paragraphs, join hyphen-split words and copy clean text. Private, in your browser."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-remove-line-breaks.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Remove Line Breaks — Fix PDF & WhatsApp Text","url":"https://tool.maliksubhan.top/remove-line-breaks/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Remove unwanted line breaks from copied PDF, WhatsApp and email text, keeping paragraphs."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff6ff;color:#172554;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center}header h1{margin:0 0 10px;font-size:33px;line-height:1.2}.card{background:#fff;border:1px solid #bfdbfe;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #93c5fd;border-radius:9px;font-size:16px;background:#fff;font-family:inherit}textarea{min-height:170px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}button{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:18px 8px 0 0}.result{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:18px;margin-top:18px;white-space:pre-wrap;word-break:break-word}.big{font-size:24px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#1e40af;font-size:13px;margin-top:28px}a{color:#1d4ed8}.checks label{font-weight:normal;display:inline-block;margin:8px 16px 0 0}.checks input{width:auto}</style></head><body><div class="wrap">
+<header style="background:linear-gradient(135deg,#0f766e,#14b8a6)"><h1>✂️ Remove Line Breaks</h1><p>Copied text from a PDF and every line ends in the middle of a sentence? Paste it here — get clean paragraphs back. Nothing is uploaded; it all happens in your browser.</p></header>
+<img class="hero" src="images/hero-line-breaks.png" alt="Illustration of broken lines becoming clean text">
+<section class="card"><h2>Where the broken text comes from</h2><div class="pics">
+<div><img src="images/pdf-copy.png" alt="Illustration of text copied from a PDF"><p><b>PDF copy</b><br>Hard break at every printed line</p></div>
+<div><img src="images/whatsapp-email.png" alt="Illustration of a message"><p><b>WhatsApp / email</b><br>Quote marks and extra spaces</p></div>
+<div><img src="images/list-comma.png" alt="Illustration of a list"><p><b>One-per-line lists</b><br>Turn them into one comma line</p></div></div></section>
+
+<section class="card"><h2>Paste your text</h2>
+<label>Your broken text</label>
+<textarea id="inp">This is a sample
+text copied from
+a PDF document.
+
+The second para-
+graph keeps its own
+blank line above it.</textarea>
+<div class="grid">
+<div><label>Mode</label><select id="mode">
+<option value="paragraphs" selected>Keep paragraphs (recommended)</option>
+<option value="oneline">One line — remove every break</option>
+<option value="comma">List to comma line</option>
+<option value="custom">Replace breaks with my text</option>
+<option value="empty">Only remove empty lines</option>
+</select></div>
+<div><label>Custom replacement (for custom mode)</label><input id="custom" value=" / "></div>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="hyphen" checked> Join hyphen-split words (para- + graph)</label>
+<label><input type="checkbox" id="quotes"> Remove email quote marks (&gt;)</label>
+<label><input type="checkbox" id="spaces" checked> Collapse extra spaces</label>
+<label><input type="checkbox" id="trim" checked> Trim each line</label>
+</div>
+<button onclick="calc()">Clean my text</button><button onclick="copyResult()">Copy result</button><button onclick="downloadTxt()">Download .txt</button>
+<p id="counts"></p>
+<label>Clean text</label>
+<textarea id="out" readonly></textarea>
+<p class="note"><b>Private by design:</b> your text never leaves this page — there is no upload and no account. Check lists, addresses, poems and code before copying: their line breaks carry meaning, and this tool will join them like ordinary sentences.</p>
+</section>
+
+<section class="card"><h2>How it works</h2>
+<p><b>Keep paragraphs</b> removes the single line breaks inside a paragraph and keeps the blank line between paragraphs — the right choice for PDF and article text. <b>One line</b> removes every break, for search boxes, forms and prompts. <b>List to comma line</b> turns one item per line into <i>apple, banana, mango</i>. The hyphen option rejoins words a PDF split across lines (<i>para-</i> + <i>graph</i> → <i>paragraph</i>) — switch it off if your text has real hyphenated compounds at line ends. Windows (CRLF), old Mac (CR) and Unix (LF) endings are all treated the same.</p>
+<p><b>Worked example:</b> the sample above becomes “This is a sample text copied from a PDF document.” then a blank line, then “The second paragraph keeps its own blank line above it.” — 6 lines in, 2 paragraphs out.</p></section>
+
+<section class="card"><h2>Frequently asked questions</h2>
+<h3>Why does copied PDF text have a break on every line?</h3><p>A PDF stores text as lines positioned on a page, not as flowing paragraphs. Copying brings a hard line break at the end of every printed line. Joining those lines with spaces restores normal paragraphs.</p>
+<h3>How do I keep paragraphs but remove the breaks inside them?</h3><p>Use Keep paragraphs mode. A blank line marks a new paragraph and is kept; single breaks inside the paragraph become spaces.</p>
+<h3>Is my text sent to a server?</h3><p>No. The cleaning runs in JavaScript in your browser. You can even load the page, switch off your connection, and it still works.</p>
+<h3>What about extra spaces and quote marks?</h3><p>Collapse extra spaces squeezes double spaces and tabs into one space. The quote option strips the &gt; marks at the start of forwarded email lines.</p>
+</section>
+<p class="tags">#RemoveLineBreaks #PDFText #TextCleaner #CopyPaste #FreeTools</p>
+<footer>Free tool from <a href="https://tool.maliksubhan.top/">tool.maliksubhan.top</a> · Your text stays in your browser.</footer>
+</div><script>
+function cleanText(text,mode,custom,opts){
+ var t=text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').replace(/\u2028/g,'\n').replace(/\u2029/g,'\n\n');
+ if(opts.quotes)t=t.split('\n').map(function(l){return l.replace(/^\s*>+\s?/,'');}).join('\n');
+ if(opts.hyphen)t=t.replace(/([A-Za-z])-[ \t]*\n[ \t]*([a-z])/g,'$1$2');
+ var lines=t.split('\n');
+ if(opts.trim)lines=lines.map(function(l){return l.trim();});
+ var out='';
+ if(mode==='empty'){out=lines.filter(function(l){return l!=='';}).join('\n');}
+ else if(mode==='comma'){out=lines.filter(function(l){return l!=='';}).join(', ');}
+ else if(mode==='custom'){out=lines.filter(function(l){return l!=='';}).join(custom);}
+ else if(mode==='oneline'){out=lines.filter(function(l){return l!=='';}).join(' ');}
+ else{var paras=[],cur=[];lines.forEach(function(l){if(l===''){if(cur.length){paras.push(cur.join(' '));cur=[];}}else cur.push(l);});if(cur.length)paras.push(cur.join(' '));out=paras.join('\n\n');}
+ if(opts.spaces)out=out.replace(/[ \t]+/g,' ').replace(/ \n/g,'\n').replace(/\n /g,'\n');
+ return out.trim();
+}
+function counts(s){var words=s.trim()?s.trim().split(/\s+/).length:0;return{chars:s.length,words:words,lines:s?s.split('\n').length:0};}
+function calc(){
+ var inp=document.getElementById('inp').value;
+ var out=cleanText(inp,document.getElementById('mode').value,document.getElementById('custom').value,{
+  hyphen:document.getElementById('hyphen').checked,quotes:document.getElementById('quotes').checked,
+  spaces:document.getElementById('spaces').checked,trim:document.getElementById('trim').checked});
+ document.getElementById('out').value=out;
+ var a=counts(inp),b=counts(out);
+ document.getElementById('counts').innerHTML='<b>'+a.lines+' lines, '+a.words+' words</b> in → <b>'+b.lines+' line(s), '+b.words+' words, '+b.chars+' characters</b> out.';
+ return out;
+}
+function copyResult(){var out=calc();if(navigator.clipboard)navigator.clipboard.writeText(out);alert('Copied '+out.length+' characters.');}
+function downloadTxt(){var out=calc();var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/plain'}));a.download='clean-text.txt';a.click();}
+['inp','mode','custom','hyphen','quotes','spaces','trim'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});
+calc();
+</script></body></html>
