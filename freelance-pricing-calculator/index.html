@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Pricing Calculator — Hourly & Project Rate</title><meta name="description" content="Work out your minimum and recommended freelance hourly rate from the income you want, expenses, tax, billable hours and profit margin — plus a fixed project price and revision charge."><meta name="keywords" content="freelance pricing calculator,freelance hourly rate calculator,what to charge freelance,project price calculator,logo design pricing,video editing pricing">
+<meta property="og:type" content="website"><meta property="og:title" content="Freelance Pricing Calculator — Hourly & Project Rate"><meta property="og:description" content="Minimum rate, recommended rate, fixed project price and revision charge — from your real income goal, not a guess."><meta property="og:url" content="https://tool.maliksubhan.top/freelance-pricing-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-freelance-pricing.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Freelance Pricing Calculator"><meta name="twitter:description" content="Minimum rate, recommended rate, project price and revision charge in one page."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-freelance-pricing.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance Pricing Calculator","url":"https://tool.maliksubhan.top/freelance-pricing-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate minimum and recommended freelance hourly rates, project prices and revision charges."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fdf4ff;color:#3b0764;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#7e22ce,#db2777)}header h1{margin:0 0 10px;font-size:33px;line-height:1.2}.card{background:#fff;border:1px solid #f5d0fe;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #e9d5ff;border-radius:9px;font-size:16px;background:#fff;font-family:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}button{background:#a21caf;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:18px 8px 0 0}.result{background:#fdf4ff;border:1px solid #f0abfc;border-radius:12px;padding:18px;margin-top:18px;white-space:pre-wrap}.big{font-size:24px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #f3e8ff;padding:9px;text-align:left}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#86198f;font-size:13px;margin-top:28px}a{color:#a21caf}</style></head><body><div class="wrap">
+<header><h1>💼 Freelance Pricing Calculator</h1><p>What should you charge? Start from the income you actually want to keep — then add expenses, tax and the hours you can really bill. No account, nothing uploaded.</p></header>
+<img class="hero" src="images/hero-freelance.png" alt="Illustration of a freelancer working out a price">
+<section class="card"><h2>Three prices every freelancer needs</h2><div class="pics">
+<div><img src="images/hourly-rate.png" alt="Illustration of a clock and coins"><p><b>Hourly rate</b><br>Your floor, and your recommended rate</p></div>
+<div><img src="images/project-price.png" alt="Illustration of a project folder"><p><b>Fixed project price</b><br>Logo, website, video or any job</p></div>
+<div><img src="images/revision.png" alt="Illustration of revision arrows"><p><b>Revision charge</b><br>Extra rounds are paid work</p></div></div></section>
+
+<section class="card"><h2>Your numbers</h2>
+<div class="grid">
+<div><label>Profession (sets a typical project size)</label><select id="prof" onchange="preset()">
+<option value="general">General freelance</option><option value="logo">Logo / graphic design</option>
+<option value="web">Web development</option><option value="video">Video editing</option><option value="writing">Writing</option></select></div>
+<div><label>Currency</label><select id="cur"><option value="$">USD $</option><option value="£">GBP £</option><option value="€">EUR €</option><option value="Rs ">PKR Rs</option><option value="₹">INR ₹</option><option value="R">ZAR R</option></select></div>
+<div><label>Income you want to keep per month</label><input id="income" type="number" value="3000" min="0"></div>
+<div><label>Business expenses per month</label><input id="expenses" type="number" value="300" min="0"></div>
+<div><label>Hours you work per week</label><input id="hours" type="number" value="40" min="1"></div>
+<div><label>Billable share of your time (%)</label><input id="billable" type="number" value="60" min="1" max="100"></div>
+<div><label>Weeks off per year</label><input id="weeksOff" type="number" value="4" min="0" max="51"></div>
+<div><label>Tax rate (%) — rough planning figure</label><input id="tax" type="number" value="20" min="0" max="90"></div>
+<div><label>Profit margin on top (%)</label><input id="margin" type="number" value="20" min="0"></div>
+<div><label>This project's hours</label><input id="projHours" type="number" value="20" min="0" step="0.5"></div>
+<div><label>Hours per extra revision round</label><input id="revHours" type="number" value="2" min="0" step="0.5"></div>
+<div><label>Deposit you ask for (%)</label><input id="deposit" type="number" value="50" min="0" max="100"></div>
+</div>
+<button onclick="calc()">Calculate my rate</button><button onclick="copyR()">Copy result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Honest note:</b> this is a planning estimate, not tax advice. Your real tax depends on your country and how your business is set up — check with an accountant. The minimum rate is a floor, not a ceiling: if clients happily pay more, charge more.</p>
+</section>
+
+<section class="card"><h2>How it works</h2>
+<p>Only billable hours earn money. The rest goes to proposals, admin, messages and finding the next client — commonly only 50–70% of working time can be billed. So the calculator works backwards:</p>
+<table><tr><th>Step</th><th>Formula</th></tr>
+<tr><td>Revenue needed (minimum)</td><td>Income ÷ (1 − tax rate) + expenses</td></tr>
+<tr><td>Billable hours / month</td><td>Hours per week × billable % × (52 − weeks off) ÷ 12</td></tr>
+<tr><td>Minimum hourly rate</td><td>Revenue needed ÷ billable hours</td></tr>
+<tr><td>Recommended rate</td><td>Minimum rate × (1 + profit margin)</td></tr>
+<tr><td>Project price</td><td>Recommended rate × project hours</td></tr></table>
+<p><b>Worked example:</b> keep 3,000/month, expenses 300, tax 20% → revenue needed = 3,000 ÷ 0.8 + 300 = 4,050/month. At 40 h/week, 60% billable, 4 weeks off → 96 billable hours/month. Minimum rate = 4,050 ÷ 96 = <b>42.19/hour</b>. With a 20% margin, recommended = <b>50.63/hour</b>, so a 20-hour project = <b>1,012.50</b>.</p>
+<p>Why not just divide a salary by 40 hours? An employer also paid for holidays, sick days, equipment, software and part of your taxes. A freelance rate is normally well above the employee hourly equivalent for exactly that reason.</p>
+</section>
+
+<section class="card"><h2>FAQ</h2>
+<h3>What billable percentage should I use?</h3><p>If you are unsure, start with 60%. New freelancers often bill less while they build a client base; established ones with repeat clients can reach 70% or more. Try 50% too and see how much the rate moves — that gap is the cost of unpaid admin time.</p>
+<h3>Should I quote hourly or fixed price?</h3><p>Quote fixed when the scope is clear (a logo, a landing page, one edited video) — clients prefer knowing the total. Quote hourly when the scope will change as you go. Either way, work the fixed price out from your hourly rate first, as this page does.</p>
+<h3>How do I charge for revisions?</h3><p>State how many rounds are included, then charge each extra round at your rate × the hours it takes. The revision charge above gives you that number to put in your quote before work starts, not after an argument.</p>
+<h3>Does the profession preset change my rate?</h3><p>No — it only fills in a typical project size in hours (for example a logo is usually a smaller job than a website). Your rate always comes from your own income, expenses and hours. There is no “correct” market rate built into this page.</p>
+<h3>What about platform fees?</h3><p>Add them to monthly expenses, or raise your margin. If a platform takes a percentage of every payment, that money has to come from somewhere — usually your rate.</p>
+</section>
+<p class="tags">#freelance #pricing #hourlyrate #smallbusiness #freelancer</p>
+<footer>Free tool by tool.maliksubhan.top · Formula: revenue needed ÷ billable hours, as explained above.</footer>
+</div><script>
+function preset(){var h={general:20,logo:8,web:40,video:6,writing:5};document.getElementById('projHours').value=h[document.getElementById('prof').value];calc();}
+function money(c,n){return c+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+var c=document.getElementById('cur').value;
+var income=+document.getElementById('income').value||0, exp=+document.getElementById('expenses').value||0;
+var hours=+document.getElementById('hours').value||0, bill=(+document.getElementById('billable').value||0)/100;
+var off=+document.getElementById('weeksOff').value||0, tax=(+document.getElementById('tax').value||0)/100;
+var margin=(+document.getElementById('margin').value||0)/100, proj=+document.getElementById('projHours').value||0;
+var rev=+document.getElementById('revHours').value||0, dep=(+document.getElementById('deposit').value||0)/100;
+var billableMonth=hours*bill*(52-off)/12;
+var revenueMin=income/(1-tax)+exp;
+var minRate=billableMonth>0?revenueMin/billableMonth:0;
+var recRate=minRate*(1+margin);
+var projPrice=recRate*proj, projMin=minRate*proj;
+var dayRate=recRate*(hours/5);
+var txt='RECOMMENDED HOURLY RATE: '+money(c,recRate)+'\n'+
+'Minimum acceptable rate (no margin): '+money(c,minRate)+' / hour\n'+
+'Day rate at recommended rate: '+money(c,dayRate)+'\n\n'+
+'Revenue you must bill: '+money(c,revenueMin*(1+margin))+' / month  ('+money(c,revenueMin*(1+margin)*12)+' / year)\n'+
+'  of which minimum to hit your goal: '+money(c,revenueMin)+' / month\n'+
+'Billable hours: '+billableMonth.toFixed(1)+' / month  ('+(billableMonth*12).toFixed(0)+' / year)\n\n'+
+'THIS PROJECT ('+proj+' hours)\n'+
+'  Recommended fixed price: '+money(c,projPrice)+'\n'+
+'  Never below: '+money(c,projMin)+'\n'+
+'  Deposit to ask for: '+money(c,projPrice*dep)+'  ·  Balance on delivery: '+money(c,projPrice*(1-dep))+'\n'+
+'  Each extra revision round ('+rev+' h): '+money(c,recRate*rev);
+document.getElementById('out').textContent=txt;
+return {minRate:minRate,recRate:recRate,projPrice:projPrice,billableMonth:billableMonth,revenueMin:revenueMin};
+}
+function copyR(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').textContent);}
+calc();
+</script></body></html>

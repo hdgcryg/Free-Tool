@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>South Africa Smart ID Checker — Documents & Fee</title><meta name="description" content="Check if you can get a South African Smart ID card, what documents to bring, what it costs (first ID free, re-issue R140) and whether a bank branch can help or you need Home Affairs."><meta name="keywords" content="smart id card south africa,smart id requirements,home affairs smart id,smart id cost R140,first id 16,replace green id book">
+<meta property="og:type" content="website"><meta property="og:title" content="South Africa Smart ID Checker — Documents & Fee"><meta property="og:description" content="First ID, green book swap or replacement — your documents, fee and where to apply, in one check."><meta property="og:url" content="https://tool.maliksubhan.top/south-africa-smart-id-checker/"><meta property="og:image" content="https://tool.maliksubhan.top/og-south-africa-smart-id.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="South Africa Smart ID Checker"><meta name="twitter:description" content="Documents, fee and where to apply for a Smart ID card."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-south-africa-smart-id.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"South Africa Smart ID Checker","url":"https://tool.maliksubhan.top/south-africa-smart-id-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"ZAR"},"description":"Check Smart ID eligibility, documents, fee and where to apply in South Africa."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f0fdf4;color:#052e16;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#007749,#0ea5a4)}header h1{margin:0 0 10px;font-size:33px;line-height:1.2}.card{background:#fff;border:1px solid #bbf7d0;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #86efac;border-radius:9px;font-size:16px;background:#fff;font-family:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}button{background:#007749;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:18px 8px 0 0}.result{background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:18px;margin-top:18px;white-space:pre-wrap}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #dcfce7;padding:9px;text-align:left}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#166534;font-size:13px;margin-top:28px}a{color:#007749}</style></head><body><div class="wrap">
+<header><h1>🇿🇦 South Africa Smart ID Checker</h1><p>First ID at 16, swapping the green ID book, or replacing a lost card? Check your documents, your fee and where you can apply — before you queue.</p></header>
+<img class="hero" src="images/hero-smart-id.png" alt="Illustration of a smart ID card">
+<section class="card"><h2>The three cases</h2><div class="pics">
+<div><img src="images/first-id.png" alt="Illustration of a birth certificate"><p><b>First ID (16+)</b><br>Free — Home Affairs office</p></div>
+<div><img src="images/green-book.png" alt="Illustration of a green ID book"><p><b>Green book swap</b><br>R140, free at 60+</p></div>
+<div><img src="images/replacement.png" alt="Illustration of a replacement card"><p><b>Lost / damaged</b><br>R140 re-issue</p></div></div></section>
+
+<section class="card"><h2>Check your case</h2>
+<div class="grid">
+<div><label>What do you need?</label><select id="kind">
+<option value="first">First ID — I have never had one</option>
+<option value="green">Swap my green bar-coded ID book for a Smart ID</option>
+<option value="lost">Replace a lost or stolen Smart ID / ID book</option>
+<option value="damaged">Replace a damaged Smart ID</option>
+<option value="change">New card because my details changed (marriage, divorce, surname)</option>
+</select></div>
+<div><label>Your age</label><input id="age" type="number" value="16" min="0" max="120"></div>
+<div><label>Your status</label><select id="status">
+<option value="citizen">South African citizen</option>
+<option value="naturalised">Naturalised citizen / permanent resident (visa-exempt country)</option>
+<option value="pr-other">Permanent resident (other country)</option>
+</select></div>
+<div><label>For a first ID: is a parent alive and able to come with you?</label><select id="parent">
+<option value="yes">Yes, one parent can come</option>
+<option value="guardian">No — a legal guardian / informant will come</option>
+<option value="na">Not a first ID</option>
+</select></div>
+<div><label>Has your marital status changed?</label><select id="marital">
+<option value="no">No</option><option value="married">Yes — I married / changed surname</option>
+<option value="divorced">Yes — I am divorced</option></select></div>
+<div><label>Do you urgently need ID before the card arrives?</label><select id="urgent">
+<option value="no">No</option><option value="yes">Yes — exam, bank, job, voting…</option></select></div>
+</div>
+<button onclick="calc()">Check my Smart ID</button><button onclick="copyR()">Copy checklist</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Plainly:</b> this is an independent guide, not the Department of Home Affairs, and it cannot apply for you or book an appointment. Never type your ID number into a page like this — this checker does not ask for it. Rules and fees below are from Home Affairs' own pages (checked December 2026); confirm on the official site before you travel.</p>
+</section>
+
+<section class="card"><h2>The official rules in short</h2>
+<table><tr><th>Case</th><th>Fee</th><th>Where</th></tr>
+<tr><td>First ID, age 16+</td><td><b>Free</b></td><td>Home Affairs office (not a bank — bank first-time applications only start in 2027)</td></tr>
+<tr><td>Green ID book → Smart ID</td><td>R140 — <b>free at 60+</b></td><td>Modernised Home Affairs office or participating bank branch</td></tr>
+<tr><td>Lost, stolen, damaged or changed details</td><td>R140 re-issue</td><td>Modernised office or participating bank branch</td></tr>
+<tr><td>Temporary Identity Certificate</td><td>R70, valid 2 months</td><td>Home Affairs, subject to fingerprint verification</td></tr></table>
+<p>An identity document is issued from age 16 under the Identification Act 68 of 1997. Smart ID cards are only applied for at <b>modernised offices</b> — Home Affairs offices with live capture (including offices in malls and mobile offices) and participating bank branches. You must apply <b>in person</b> so your photo and fingerprints can be captured, and you collect the card yourself.</p>
+<p><b>Green book deadline:</b> Home Affairs will stop producing green ID books by <b>31 March 2027</b>, and the green book stops being accepted as valid ID on <b>31 March 2028</b>. If you still carry one, swapping sooner beats joining the last-minute queue.</p>
+<p><b>Extended hours:</b> Home Affairs offices offering Smart ID services open 08:00–18:00 from 4 to 15 January 2027 (after the same extension on 7–18 December 2026), aimed especially at first-time applicants and Grade 12 learners.</p>
+<p><b>Naturalised citizens and permanent residents:</b> Smart ID cards are rolling out in phases. Phase 1 replaces green ID books for naturalised citizens and permanent residents from visa-exempt countries, at live-capture offices, bank branches and eHomeAffairs (fee R140, free at 60+). Phase 2, still being planned, will cover the remaining groups, including first-time applicants — so if you fall outside Phase 1, ask Home Affairs directly rather than assuming.</p>
+</section>
+
+<section class="card"><h2>FAQ</h2>
+<h3>Can I apply at my bank?</h3><p>For a green-book swap or a replacement, yes — at a participating bank branch, and Home Affairs says you do not need to bring documents there because your biometrics verify you; the R140 fee applies and the bank may add a convenience fee. A <b>first</b> ID must be done at a Home Affairs office for now; Home Affairs says first-time applications at bank branches start in 2027.</p>
+<h3>What if I lost my ID book or card?</h3><p>Apply for a re-issue (R140). At a Home Affairs office bring a copy of the old document if you have one, or an affidavit if it is lost. If you need proof of identity urgently, ask for a Temporary Identity Certificate (R70, valid two months, subject to positive fingerprint verification).</p>
+<h3>Do I need photos?</h3><p>No. Modernised offices capture your photo and fingerprints digitally — that is the point of live capture. Do not pay anyone outside the office for “ID photos” for a Smart ID application.</p>
+<h3>My surname changed when I married. What extra?</h3><p>Bring your marriage certificate; if you are divorced, your divorce decree. A card with changed details is a re-issue, so the R140 fee applies.</p>
+<h3>Is this page connected to Home Affairs?</h3><p>No. It is a free independent checker that summarises the official rules so you arrive with the right documents. Apply and book only through official Home Affairs channels — start at <a href="https://www.dha.gov.za/index.php/52-smartidcard">dha.gov.za — Smart ID card</a> and <a href="https://www.dha.gov.za/index.php/id-smart-card/smart-id-cards-for-naturalised-citizens-pr-holders">Smart ID for naturalised citizens &amp; PR holders</a>.</p>
+</section>
+<p class="tags">#southafrica #smartid #homeaffairs #idcard</p>
+<footer>Free tool by tool.maliksubhan.top · Sources: Department of Home Affairs identity documents &amp; Smart ID pages, and its 9 December 2026 extended-hours statement (dha.gov.za).</footer>
+</div><script>
+function calc(){
+var kind=document.getElementById('kind').value, age=+document.getElementById('age').value||0;
+var status=document.getElementById('status').value, parent=document.getElementById('parent').value;
+var marital=document.getElementById('marital').value, urgent=document.getElementById('urgent').value;
+var lines=[], fee='', where='', docs=[];
+if(age<16){lines.push('NOT YET: an identity document is issued from age 16. You can apply as soon as you turn 16 — a first ID is free.');}
+if(status==='pr-other'&&kind==='first'){
+ lines.push('CHECK WITH HOME AFFAIRS FIRST: Smart ID cards for permanent residents are rolling out in phases. Phase 1 covers green-book replacements for people from visa-exempt countries; first-time applicants outside that group are in Phase 2, still being planned.');
+}
+if(kind==='first'){
+ fee='FREE — no payment for a first ID';
+ where='A Home Affairs office with live capture (not a bank yet — bank first-time applications start in 2027)';
+ docs=['Certified copy of your birth certificate'];
+ if(parent==='yes'){docs.push('One parent must come with you (one is enough)','Certified copy of that parent\u2019s ID');}
+ else{docs.push('A legal guardian or informant must come with you','Certified copy of the guardian/informant\u2019s ID','Certified copy of a deceased parent\u2019s death certificate and certified ID copy, where a parent has died');}
+}else if(kind==='green'){
+ fee=age>=60?'FREE — converting from the green book is free at 60+':'R140';
+ where='A modernised Home Affairs office, or a participating bank branch (at a bank, Home Affairs says no documents are needed — your biometrics verify you; the bank may add a convenience fee)';
+ docs=['Copy of your green bar-coded ID book (or an affidavit if it is lost)'];
+}else if(kind==='lost'||kind==='damaged'){
+ fee='R140 re-issue'+(age>=60?' (the 60+ exemption is for green-book conversion — ask the office if it applies to you)':'');
+ where='A modernised Home Affairs office, or a participating bank branch';
+ docs=['Copy of your old/lost/damaged card or ID book, or an affidavit if you have no copy'];
+}else{
+ fee='R140 re-issue';
+ where='A Home Affairs office (name and detail changes are not done at bank branches)';
+ docs=['Copy of your current ID card or green ID book, or an affidavit if lost'];
+}
+if(marital==='married')docs.push('Marriage certificate (status/surname changed)');
+if(marital==='divorced')docs.push('Divorce decree');
+if(status==='naturalised')docs.push('Your green ID book details will be verified against the National Population Register');
+lines.push('FEE: '+fee);
+lines.push('WHERE: '+where);
+lines.push('BRING:');
+docs.forEach(function(d){lines.push('  ☐ '+d);});
+lines.push('STEPS: 1) Go in person — photo and fingerprints are captured there, no photos to bring. 2) Apply and pay any fee. 3) Collect the card yourself when Home Affairs notifies you.');
+if(urgent==='yes')lines.push('URGENT: ask for a Temporary Identity Certificate — R70, valid 2 months, subject to fingerprint verification.');
+if(kind==='green')lines.push('DEADLINE: green book production stops 31 March 2027 and it stops being valid ID on 31 March 2028 — do not leave the swap to the last month.');
+document.getElementById('out').textContent=lines.join('\n');
+return {fee:fee,where:where,docs:docs};
+}
+function copyR(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').textContent);}
+calc();
+</script></body></html>
