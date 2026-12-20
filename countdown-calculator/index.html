@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown Calculator — Days Until Any Date &amp; Time</title><meta name="description" content="Live countdown to any date and time in any time zone — days, hours, minutes and seconds, working days, progress bar, and a share link that shows the same moment to everyone."><meta name="keywords" content="countdown calculator,days until calculator,countdown timer to date,days until christmas,count up from date,shareable countdown link">
+<meta property="og:type" content="website"><meta property="og:title" content="Countdown Calculator — Days Until Any Date &amp; Time"><meta property="og:description" content="Days, hours, minutes and seconds to your big day — in the right time zone, with a link you can share."><meta property="og:url" content="https://tool.maliksubhan.top/countdown-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-countdown.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Countdown Calculator"><meta name="twitter:description" content="Live countdown to any date, in any time zone, with a shareable link."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-countdown.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Countdown Calculator","url":"https://tool.maliksubhan.top/countdown-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Live countdown or count-up to any date and time, with time-zone support and a shareable link."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff6ff;color:#172554;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}header h1{margin:0 0 10px;font-size:33px;line-height:1.2}.card{background:#fff;border:1px solid #bfdbfe;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #bfdbfe;border-radius:9px;font-size:16px;background:#fff;font-family:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}button{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:18px 8px 0 0}button.alt{background:#e0e7ff;color:#1e3a8a}.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;text-align:center}.clock div{background:#172554;color:#fff;border-radius:14px;padding:18px 4px}.clock b{display:block;font-size:38px;line-height:1.1}.clock span{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#bfdbfe}.result{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:18px;margin-top:18px;white-space:pre-wrap}.bar{height:18px;background:#dbeafe;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);width:0%}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}footer,.tags{text-align:center;color:#1e40af;font-size:13px;margin-top:28px}a{color:#1d4ed8}@media(max-width:560px){.clock b{font-size:26px}}</style></head><body><div class="wrap">
+<header><h1>⏳ Countdown Calculator</h1><p>Exactly how long until your big day — days, hours, minutes and seconds, ticking live. Pick the time zone once, share the link, and everyone counts down to the <b>same moment</b>, wherever they live.</p></header>
+<img class="hero" src="images/hero-countdown.png" alt="Illustration of a calendar and clock counting down">
+<section class="card"><h2>Three ways people use it</h2><div class="pics">
+<div><img src="images/calendar.png" alt="Illustration of a calendar page"><p><b>Big days</b><br>Wedding, holiday, exam, launch</p></div>
+<div><img src="images/globe.png" alt="Illustration of a globe with time zones"><p><b>Across time zones</b><br>One moment, same for everyone</p></div>
+<div><img src="images/share.png" alt="Illustration of sharing a link"><p><b>Share the link</b><br>Family and team watch together</p></div></div></section>
+
+<section class="card"><h2>Your countdown</h2>
+<div class="grid">
+<div><label>Event name</label><input id="name" type="text" value="New Year" maxlength="60"></div>
+<div><label>Date</label><input id="date" type="date"></div>
+<div><label>Time</label><input id="time" type="time" value="00:00"></div>
+<div><label>Time zone of the event</label><select id="tz"></select></div>
+<div><label>Wait started on (optional, for progress %)</label><input id="start" type="date"></div>
+</div>
+<button onclick="apply(true)">Start countdown</button><button class="alt" onclick="preset('newyear')">New Year</button><button class="alt" onclick="preset('christmas')">Christmas</button><button class="alt" onclick="copyLink()">Copy share link</button><button class="alt" onclick="downloadIcs()">Add to calendar (.ics)</button>
+<div class="clock"><div><b id="cd">0</b><span>Days</span></div><div><b id="ch">0</b><span>Hours</span></div><div><b id="cm">0</b><span>Minutes</span></div><div><b id="cs">0</b><span>Seconds</span></div></div>
+<div id="progWrap" style="display:none"><p id="progTxt" style="margin:16px 0 0"></p><div class="bar"><i id="progBar"></i></div></div>
+<div class="result" id="out"></div>
+<p class="note"><b>Past date?</b> No problem — the clock flips and counts <b>up</b> from that day (a birthday, an anniversary, days since you quit). Everything runs in your browser; the share link only holds what you typed.</p>
+</section>
+
+<section class="card"><h2>How it works</h2>
+<p>The page turns your date, time and time zone into one exact moment, then subtracts the current time every second:</p>
+<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #dbeafe">Figure</th><th style="text-align:left;padding:9px;border-bottom:1px solid #dbeafe">Meaning</th></tr>
+<tr><td style="padding:9px;border-bottom:1px solid #dbeafe">Days / hours / minutes / seconds</td><td style="padding:9px;border-bottom:1px solid #dbeafe">Complete 24-hour days left, then the hours, minutes and seconds after them</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid #dbeafe">Calendar days (“sleeps”)</td><td style="padding:9px;border-bottom:1px solid #dbeafe">How many times the date changes between today and the event, in the event's time zone</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid #dbeafe">Working days</td><td style="padding:9px;border-bottom:1px solid #dbeafe">Monday–Friday days in between (public holidays are not built in)</td></tr>
+<tr><td style="padding:9px">Progress %</td><td style="padding:9px">If you add the day the wait started, how much of the whole wait is already behind you</td></tr></table>
+<p><b>Why the time zone matters:</b> most countdown links store only a date and clock time, so a friend in another country counts down to midnight <i>where they are</i> — a different moment. This link stores the time zone too, so a launch at 9:00 in London is 9:00 London time for every viewer. Your own local time for the event is shown in the result.</p>
+<p><b>Worked example:</b> from 20 December 2026 to 1 January 2027 is 12 calendar days. At exactly midnight at the start of 20 December, the clock reads 12 days, 0 hours, 0 minutes, 0 seconds.</p>
+</section>
+
+<section class="card"><h2>FAQ</h2>
+<h3>Is today day zero or day one?</h3><p>Today is day zero: tomorrow is 1 calendar day away. The big clock counts complete 24-hour periods, so “1 day, 3 hours” can still be 2 sleeps away — both figures are shown so there is no argument.</p>
+<h3>Does daylight saving break it?</h3><p>No. The event is fixed as a real moment using the time zone rules in your browser, so a summer event in London is correctly counted in British Summer Time even if you set it up in winter.</p>
+<h3>Can I count up from a past date?</h3><p>Yes — pick any past date (the day you were born, started a job, or stopped a habit) and the clock counts up, with total days, weeks and working days since.</p>
+<h3>Will it remind me?</h3><p>The page has no alarm while closed. Use “Add to calendar” to save the event with a reminder in your own calendar app, and keep the share link for the live clock.</p>
+<h3>Is anything uploaded?</h3><p>No. The name, date and time zone live in the page and in the link you choose to copy. Nothing is sent to a server.</p>
+</section>
+<p class="tags">#countdown #daysuntil #countdowntimer #newyear #bigday</p>
+<footer>Free tool by tool.maliksubhan.top · Live countdown in your browser, time-zone aware.</footer>
+</div><script>
+/*CORE-START*/
+function tzOffsetMs(tz,date){var dtf=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});var p={};dtf.formatToParts(date).forEach(function(x){p[x.type]=x.value;});var asUTC=Date.UTC(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute,+p.second);return asUTC-date.getTime();}
+function zonedToUtc(dateStr,timeStr,tz){var d=dateStr.split('-').map(Number),t=(timeStr||'00:00').split(':').map(Number);var guess=Date.UTC(d[0],d[1]-1,d[2],t[0]||0,t[1]||0,0);var off=tzOffsetMs(tz,new Date(guess));var utc=guess-off;var off2=tzOffsetMs(tz,new Date(utc));if(off2!==off)utc=guess-off2;return utc;}
+function breakdown(ms){var s=Math.floor(Math.abs(ms)/1000);return{days:Math.floor(s/86400),hours:Math.floor(s%86400/3600),minutes:Math.floor(s%3600/60),seconds:s%60,totalHours:Math.floor(s/3600),totalMinutes:Math.floor(s/60),totalSeconds:s};}
+function dayNumberInTz(ms,tz){var dtf=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'});var p={};dtf.formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value;});return Math.round(Date.UTC(+p.year,+p.month-1,+p.day)/86400000);}
+function workingDays(fromDayNum,toDayNum){var a=Math.min(fromDayNum,toDayNum),b=Math.max(fromDayNum,toDayNum),n=0;for(var i=a+1;i<b;i++){var dow=new Date(i*86400000).getUTCDay();if(dow>=1&&dow<=5)n++;}return n;}
+/*CORE-END*/
+var target=null,timer=null;
+function el(id){return document.getElementById(id);}
+function fillTz(){var zones;try{zones=Intl.supportedValuesOf('timeZone');}catch(e){zones=['UTC','Europe/London','America/New_York','Asia/Karachi','Asia/Dubai','Asia/Kolkata','Australia/Sydney'];}
+if(zones.indexOf('UTC')<0)zones.unshift('UTC');var mine=Intl.DateTimeFormat().resolvedOptions().timeZone;
+el('tz').innerHTML=zones.map(function(z){return '<option'+(z===mine?' selected':'')+'>'+z+'</option>';}).join('');}
+function fmtLocal(ms){return new Date(ms).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function tick(){if(target===null)return;var now=Date.now(),diff=target-now,b=breakdown(diff);
+el('cd').textContent=b.days;el('ch').textContent=b.hours;el('cm').textContent=b.minutes;el('cs').textContent=b.seconds;
+var name=el('name').value.trim()||'Your event',tz=el('tz').value;
+var cal=dayNumberInTz(target,tz)-dayNumberInTz(now,tz);
+var wd=workingDays(dayNumberInTz(now,tz),dayNumberInTz(target,tz));
+var weeks=Math.floor(Math.abs(cal)/7),rem=Math.abs(cal)%7;
+var head=diff>=0?name+' is in '+b.days+' days, '+b.hours+' hours, '+b.minutes+' minutes and '+b.seconds+' seconds.'
+:name+' was '+b.days+' days, '+b.hours+' hours, '+b.minutes+' minutes and '+b.seconds+' seconds ago.';
+el('out').textContent=head+'\n\n'+
+'Calendar days (sleeps): '+Math.abs(cal)+'\n'+
+'That is '+weeks+' weeks and '+rem+' days · '+wd+' working days (Mon–Fri) in between\n'+
+'Total: '+b.totalHours.toLocaleString('en-GB')+' hours · '+b.totalMinutes.toLocaleString('en-GB')+' minutes · '+b.totalSeconds.toLocaleString('en-GB')+' seconds\n\n'+
+'Event: '+el('date').value+' '+el('time').value+' ('+tz+')\n'+
+'In your local time: '+fmtLocal(target);
+var st=el('start').value;
+if(st&&diff>0){var startMs=zonedToUtc(st,'00:00',tz);var pct=Math.min(100,Math.max(0,(now-startMs)/(target-startMs)*100));
+el('progWrap').style.display='block';el('progBar').style.width=pct.toFixed(1)+'%';
+el('progTxt').textContent='Progress: '+pct.toFixed(1)+'% of the wait is already done — keep going.';}
+else el('progWrap').style.display='none';}
+function apply(pushHash){var d=el('date').value;if(!d)return;target=zonedToUtc(d,el('time').value||'00:00',el('tz').value);
+if(pushHash){var q=new URLSearchParams({name:el('name').value,date:d,time:el('time').value,tz:el('tz').value,start:el('start').value});
+history.replaceState(null,'','#'+q.toString());}
+tick();if(timer)clearInterval(timer);timer=setInterval(tick,1000);}
+function preset(kind){var now=new Date(),y=now.getFullYear();var d;
+if(kind==='newyear'){d=new Date(y+1,0,1);el('name').value='New Year '+(y+1);}
+else{d=new Date(y,11,25);if(d<now)d=new Date(y+1,11,25);el('name').value='Christmas';}
+el('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+el('time').value='00:00';apply(true);}
+function copyLink(){apply(true);var url=location.href;
+if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){el('out').textContent='Share link copied:\n'+url+'\n\n'+el('out').textContent;});}
+function downloadIcs(){if(target===null)apply(false);var dt=new Date(target).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//tool.maliksubhan.top//countdown//EN','BEGIN:VEVENT','UID:'+target+'@tool.maliksubhan.top','DTSTAMP:'+dt,'DTSTART:'+dt,'SUMMARY:'+(el('name').value||'Event'),'DESCRIPTION:Countdown: '+location.href,'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='countdown-event.ics';a.click();}
+fillTz();
+(function(){var h=location.hash.slice(1);
+if(h){var q=new URLSearchParams(h);if(q.get('name'))el('name').value=q.get('name');if(q.get('date'))el('date').value=q.get('date');
+if(q.get('time'))el('time').value=q.get('time');if(q.get('tz'))el('tz').value=q.get('tz');if(q.get('start'))el('start').value=q.get('start');
+if(el('date').value){apply(false);return;}}
+preset('newyear');})();
+['name','date','time','tz','start'].forEach(function(id){el(id).addEventListener('change',function(){apply(true);});});
+</script></body></html>

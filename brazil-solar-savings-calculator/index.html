@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BD70WD6GVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BD70WD6GVM');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brazil Solar Savings Calculator — Bill, Size &amp; Payback</title><meta name="description" content="Enter your monthly electricity bill in reais (R$) and how much you want to cut it — get system size in kWp, panels, roof space, the bill after solar, and payback, with Brazil's fio B and minimum bill included."><meta name="keywords" content="brazil solar savings calculator,solar energy brazil cost,kWp calculator brazil,fio B 2026,conta de luz solar,payback energia solar">
+<meta property="og:type" content="website"><meta property="og:title" content="Brazil Solar Savings Calculator — Bill, Size &amp; Payback"><meta property="og:description" content="From your R$ bill to kWp, panels, roof space, new bill and payback — honestly, with fio B and the minimum charge."><meta property="og:url" content="https://tool.maliksubhan.top/brazil-solar-savings-calculator/"><meta property="og:image" content="https://tool.maliksubhan.top/og-brazil-solar.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Brazil Solar Savings Calculator"><meta name="twitter:description" content="System size, panels, roof space, bill after solar and payback from your monthly bill."><meta name="twitter:image" content="https://tool.maliksubhan.top/og-brazil-solar.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Brazil Solar Savings Calculator","url":"https://tool.maliksubhan.top/brazil-solar-savings-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"description":"Estimate solar system size, savings and payback in Brazil from a monthly electricity bill."}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f0fdf4;color:#14532d;line-height:1.6}.wrap{max-width:920px;margin:auto;padding:20px 16px 48px}header{color:#fff;border-radius:18px;padding:34px 26px;text-align:center;background:linear-gradient(135deg,#15803d,#ca8a04)}header h1{margin:0 0 10px;font-size:33px;line-height:1.2}.card{background:#fff;border:1px solid #bbf7d0;border-radius:16px;padding:24px;margin-top:18px;box-shadow:0 2px 10px #0000000d}label{font-weight:bold;display:block;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #bbf7d0;border-radius:9px;font-size:16px;background:#fff;font-family:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}button{background:#15803d;color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;margin:18px 8px 0 0}.result{background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:18px;margin-top:18px;white-space:pre-wrap}.note{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:12px}img.hero{width:100%;border-radius:14px;margin-top:18px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}.pics img{width:100%;border-radius:12px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #dcfce7;padding:9px;text-align:left}footer,.tags{text-align:center;color:#166534;font-size:13px;margin-top:28px}a{color:#15803d}</style></head><body><div class="wrap">
+<header><h1>☀️ Brazil Solar Savings Calculator</h1><p>How much could rooftop solar cut your electricity bill? Enter your monthly bill in reais and the reduction you want — get the system size, panels, roof space, your new bill and the payback. Independent: no installer form, no sales call.</p></header>
+<img class="hero" src="images/hero-brazil-solar.png" alt="Illustration of solar panels on a house roof in Brazil">
+<section class="card"><h2>What goes on the roof</h2><div class="pics">
+<div><img src="images/panels.png" alt="Illustration of solar panels"><p><b>Panels</b><br>550 W panels, counted for you</p></div>
+<div><img src="images/inverter.png" alt="Illustration of a solar inverter"><p><b>Inverter</b><br>Sized with the system</p></div>
+<div><img src="images/bill.png" alt="Illustration of an electricity bill"><p><b>Your bill</b><br>Before and after, side by side</p></div></div></section>
+
+<section class="card"><h2>Your bill and your target</h2>
+<div class="grid">
+<div><label>Monthly electricity bill (R$)</label><input id="bill" type="number" value="500" min="0"></div>
+<div><label>Reduction you want (%)</label><input id="target" type="number" value="70" min="1" max="100"></div>
+<div><label>Your tariff (R$ per kWh, all-in)</label><input id="tariff" type="number" value="0.90" min="0.01" step="0.01"></div>
+<div><label>Connection type (minimum bill)</label><select id="conn"><option value="30">Single-phase — minimum 30 kWh</option><option value="50" selected>Two-phase — minimum 50 kWh</option><option value="100">Three-phase — minimum 100 kWh</option></select></div>
+<div><label>Sun where you live (kWh per kWp / month)</label><select id="yield"><option value="110">South — about 110</option><option value="125" selected>Southeast / Centre-West — about 125</option><option value="130">North — about 130</option><option value="150">Northeast — about 150</option></select></div>
+<div><label>Daytime self-use (%)</label><input id="self" type="number" value="40" min="0" max="100"></div>
+<div><label>Installed price (R$ per Wp)</label><input id="priceWp" type="number" value="5" min="0" step="0.1"></div>
+<div><label>Or your installer's quote (R$, optional)</label><input id="quote" type="number" value="" min="0" placeholder="Leave blank to estimate"></div>
+<div><label>Fio B value (R$ per kWh, from your tariff)</label><input id="fioB" type="number" value="0.15" min="0" step="0.01"></div>
+<div><label>Year (fio B share)</label><select id="year"><option value="0.60" selected>2026 — 60% of fio B</option><option value="0.75">2027 — 75% of fio B</option><option value="0.90">2028 — 90% of fio B</option></select></div>
+</div>
+<button onclick="calc()">Calculate my saving</button><button onclick="copyR()">Copy result</button>
+<div class="result" id="out"></div>
+<p class="note"><b>Honest note:</b> this is a planning estimate, not a quote. Your real tariff, fio B value, roof shading and generation decide the true saving — get at least three installer quotes and compare them against these numbers. Public lighting charges and some taxes stay on the bill even with solar.</p>
+</section>
+
+<section class="card"><h2>How it works — Brazil's real rules</h2>
+<p><b>Worked example:</b> a R$500 bill at R$0.90/kWh means about 556 kWh/month. Cutting 70% means generating about 389 kWh/month, worth <b>R$350/month</b> before charges. At 125 kWh per kWp in the Southeast that is a <b>3.1 kWp</b> system — about 6 × 550 W panels and roughly 19 m² of roof. The result above then subtracts the two charges many calculators hide:</p>
+<table><tr><th>Charge</th><th>What it is</th></tr>
+<tr><td>Minimum bill (custo de disponibilidade)</td><td>You always pay for at least 30 kWh (single-phase), 50 kWh (two-phase) or 100 kWh (three-phase) a month just for being connected, plus public lighting and taxes (ANEEL).</td></tr>
+<tr><td>Fio B</td><td>Under Law 14.300/2022, energy you export and later take back as credit pays a rising share of the distribution wire charge: 60% in 2026, 75% in 2027, 90% in 2028. Energy you use the moment it is generated pays nothing — so daytime self-use is worth more.</td></tr>
+<tr><td>Credits</td><td>Surplus energy becomes credit valid for 60 months (Law 14.300/2022, art. 13).</td></tr></table>
+<p><b>Assumptions you can change:</b> the R$0.90/kWh starting tariff is a national-average planning figure — divide your bill by the kWh on it for your real all-in rate. Installed prices around R$5–7 per Wp are typical 2026 market ranges for homes; a 3–5 kWp system commonly costs about R$15,000–30,000. Published estimates put residential payback most often at about 3–6 years when paid in cash, longer when financed. Generation per kWp varies by city and roof — the region figures above are planning estimates, so ask installers for a month-by-month generation estimate for your roof.</p>
+<p>Sources: Law 14.300/2022 (fio B schedule, 60-month credits); ANEEL minimum-bill values (30/50/100 kWh); 2026 market price and payback ranges from Brazilian solar market reporting (ABSOLAR-cited ranges).</p>
+</section>
+
+<section class="card"><h2>FAQ</h2>
+<h3>Can solar take my bill to zero?</h3><p>No. The minimum availability charge (30/50/100 kWh), public lighting and some taxes remain, and exported energy now pays the fio B share. A realistic well-sized system cuts most of the energy part of the bill, not all of it.</p>
+<h3>Is a bigger system always better?</h3><p>Not necessarily. Extra generation you export earns credit minus fio B, and credits expire after 60 months. Sizing near your real consumption — this page's target % — usually pays back faster than oversizing.</p>
+<h3>What is my real tariff per kWh?</h3><p>Take a recent bill: total R$ ÷ kWh consumed. That all-in figure (energy + distribution + taxes) is what each solar kWh you use yourself actually saves.</p>
+<h3>How much roof do I need?</h3><p>Roughly 6 m² per kWp once spacing and access are included, so a 3 kWp system needs about 18 m² of usable, unshaded roof. The calculator shows the estimate for your size.</p>
+<h3>Does this page sell my details to installers?</h3><p>No. There is no enquiry form and nothing is uploaded. Take the numbers to installers yourself and compare quotes.</p>
+</section>
+<p class="tags">#solarbrazil #energiasolar #contadeluz #fiob #solarpayback</p>
+<footer>Free tool by tool.maliksubhan.top · Planning estimate using Law 14.300/2022 rules — not an installer quote.</footer>
+</div><script>
+/*CORE-START*/
+function calcSolar(o){
+var consumption=o.bill/o.tariff;
+var generation=consumption*o.target/100;
+var kwp=generation/o.yieldPerKwp;
+var panels=Math.ceil(kwp*1000/550);
+var roof=kwp*6;
+var exported=generation*(1-o.selfUse/100);
+var fioCharge=exported*o.fioB*o.fioShare;
+var remainingKwh=Math.max(o.availability,consumption-generation);
+var billAfter=remainingKwh*o.tariff+fioCharge;
+var saving=o.bill-billAfter;
+var grossSaving=generation*o.tariff;
+var cost=o.quote>0?o.quote:kwp*1000*o.priceWp;
+var paybackMonths=saving>0?cost/saving:Infinity;
+return{consumption:consumption,generation:generation,kwp:kwp,panels:panels,roof:roof,exported:exported,
+fioCharge:fioCharge,remainingKwh:remainingKwh,billAfter:billAfter,saving:saving,grossSaving:grossSaving,
+cost:cost,paybackMonths:paybackMonths,net10:saving*120-cost,net25:saving*300-cost,
+savingPct:o.bill>0?saving/o.bill*100:0};}
+/*CORE-END*/
+function brl(n){return 'R$'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(id){return +document.getElementById(id).value||0;}
+function calc(){
+var o={bill:num('bill'),target:num('target'),tariff:num('tariff')||0.9,availability:num('conn'),
+yieldPerKwp:num('yield')||125,selfUse:num('self'),priceWp:num('priceWp'),quote:num('quote'),
+fioB:num('fioB'),fioShare:num('year')};
+var r=calcSolar(o);
+var yrs=Math.floor(r.paybackMonths/12),mos=Math.round(r.paybackMonths%12);
+var txt='YOU COULD SAVE ABOUT '+brl(r.saving)+' / MONTH  ('+r.savingPct.toFixed(0)+'% of your bill)\n\n'+
+'Your use: about '+r.consumption.toFixed(0)+' kWh/month\n'+
+'System to generate '+o.target+'% of it: '+r.kwp.toFixed(2)+' kWp  ·  '+r.panels+' × 550 W panels  ·  about '+r.roof.toFixed(0)+' m² of roof\n'+
+'Generation: about '+r.generation.toFixed(0)+' kWh/month (worth '+brl(r.grossSaving)+' before charges)\n\n'+
+'BILL BEFORE: '+brl(o.bill)+' / month\n'+
+'BILL AFTER:  about '+brl(r.billAfter)+' / month\n'+
+'  (minimum/remaining '+r.remainingKwh.toFixed(0)+' kWh = '+brl(r.remainingKwh*o.tariff)+
+' + fio B charge '+brl(r.fioCharge)+' on '+r.exported.toFixed(0)+' exported kWh; public lighting/taxes extra)\n\n'+
+'Estimated system cost: '+brl(r.cost)+(o.quote>0?' (your quote)':' at R$'+o.priceWp.toFixed(2)+'/Wp')+'\n'+
+'Payback: about '+yrs+' years '+mos+' months ('+r.paybackMonths.toFixed(0)+' months)\n'+
+'Saving over 10 years after cost: '+brl(r.net10)+'  ·  over 25 years: '+brl(r.net25)+'\n'+
+'(Simple estimate at today\'s tariff — tariff rises would improve it, financing interest would worsen it.)';
+document.getElementById('out').textContent=txt;return r;}
+function copyR(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').textContent);}
+calc();
+</script></body></html>
